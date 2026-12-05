@@ -4,8 +4,8 @@ import { addDays, demoAnalyticsSeries, demoAnalyticsSummary, demoBalance, wibTod
 import { markSignedIn } from "./session-cookie";
 
 /**
- * Halaman sponsor "Kampanye saya" (daftar, detail + pratinjau, editor dengan pratinjau langsung, ?baru=1)
- * dan "Saldo & top-up" (rekening, formulir bukti, riwayat). Mode demo tidak memanggil API; dua test
+ * Halaman sponsor "Kampanye" (daftar, detail + pratinjau, editor dengan pratinjau langsung, ?baru=1)
+ * dan "Saldo" (rekening, formulir bukti, riwayat). Mode demo tidak memanggil API; dua test
  * terakhir memakai API tiruan untuk mengunci bentuk body sesuai kontrak strict.
  */
 async function demoSponsor(page: Page) {
@@ -30,7 +30,7 @@ test("demo sponsor: daftar kampanye, filter, detail dengan pratinjau & aksi jeda
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
   await demoSponsor(page);
   await page.goto("/hub/campaigns");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Kampanye saya");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Kampanye");
   const list = page.getByRole("list", { name: "Daftar kampanye" });
   await expect(list.getByRole("listitem")).toHaveCount(5);
   await page.getByRole("button", { name: /^Tayang/ }).click();
@@ -98,7 +98,7 @@ test("demo sponsor: ?baru=1 membuka editor dan alamat dibersihkan; banner dicek 
 test("demo sponsor: saldo — rekening tampil, kirim top-up menambah baris Menunggu", async ({ page }) => {
   await demoSponsor(page);
   await page.goto("/hub/balance");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Saldo & top-up");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Saldo");
   await expect(page.getByText("1234 5678 90")).toBeVisible();
   await expect(page.getByText("a.n. studenthub.id")).toBeVisible();
   const pending = page.locator(".topup-row").filter({ hasText: "Menunggu" });

@@ -1,54 +1,54 @@
 import type { Module, Role } from "./types";
 const moduleOf = (key: string, title: string, description: string, icon: string, group: string, paths: string[], primary?: string): Module => ({ key, title, description, icon, group, paths, primary });
 const school: Module[] = [
-  moduleOf("students", "Data siswa", "Setiap siswa, satu tempat untuk tumbuh.", "users", "SEKOLAH", ["/school/students"], "listSchoolStudents"),
-  moduleOf("attendance", "Kehadiran", "Pantau kehadiran dan mulai hari dengan lebih tenang.", "check", "SEKOLAH", ["/school/attendance", "/school/leave-requests"], "monitorAttendanceDaily"),
-  moduleOf("academics", "Akademik", "Susun tahun ajaran, kelas, dan mata pelajaran.", "book", "SEKOLAH", ["/school/academic-years", "/school/terms", "/school/active-term", "/school/classes", "/school/subjects"], "listSchoolClasses"),
-  moduleOf("reports", "Rapor siswa", "Catat proses belajar. Rayakan setiap kemajuan.", "report", "SEKOLAH", ["/school/report-cards"], "listReportCards"),
-  moduleOf("billing", "Tagihan & pembayaran", "Kelola SPP dan verifikasi pembayaran dengan mudah.", "wallet", "MANAJEMEN", ["/school/invoices", "/school/payment-submissions", "/school/payments"], "listSchoolInvoices"),
+  moduleOf("students", "Siswa", "Data siswa, akun, dan keluarga dalam satu daftar.", "graduation", "DATA SEKOLAH", ["/school/students"], "listSchoolStudents"),
+  moduleOf("attendance", "Kehadiran", "Siapa yang sudah absen hari ini, peta, rekap, dan anomali.", "check", "HARIAN", ["/school/attendance", "/school/leave-requests"], "monitorAttendanceDaily"),
+  moduleOf("academics", "Akademik", "Susun tahun ajaran, kelas, dan mata pelajaran.", "book", "DATA SEKOLAH", ["/school/academic-years", "/school/terms", "/school/active-term", "/school/classes", "/school/subjects"], "listSchoolClasses"),
+  moduleOf("reports", "Rapor", "Isi nilai, periksa, dan terbitkan rapor per semester.", "report", "DATA SEKOLAH", ["/school/report-cards"], "listReportCards"),
+  moduleOf("billing", "Tagihan", "Tagihan SPP, bukti transfer, dan pembayaran siswa.", "receipt", "KEUANGAN", ["/school/invoices", "/school/payment-submissions", "/school/payments"], "listSchoolInvoices"),
   // Analitik SPP per lingkup (2026-10-07): super admin (semua), Admin Pemda (wilayahnya), admin sekolah (sekolahnya).
-  moduleOf("spp-analytics", "Analitik SPP", "Lunas tepat waktu, telat, dan tunggakan per wilayah, sekolah, kelas, dan siswa.", "chart", "MANAJEMEN", ["/analytics/spp"], "getSppAnalytics"),
-  moduleOf("announcements", "Pengumuman", "Informasi yang tepat, untuk semua yang membutuhkan.", "megaphone", "MANAJEMEN", ["/school/announcements"], "listSchoolAnnouncements"),
-  moduleOf("calendar", "Kalender sekolah", "Rencanakan hari belajar dan hari libur bersama.", "calendar", "MANAJEMEN", ["/school/holidays"], "listSchoolHolidays"),
-  moduleOf("school-admins", "Admin & guru", "Akun masuk untuk guru dan wali kelas yang ikut mengelola sekolah.", "key", "MANAJEMEN", ["/school/admins"], "listSchoolAdmins"),
-  moduleOf("school-settings", "Pengaturan sekolah", "Profil, jadwal kehadiran, dan kesiapan sekolah.", "settings", "LAINNYA", ["/school/profile", "/school/settings"], "getSchoolProfile"),
-  moduleOf("school-theme", "Tema sekolah", "Warna aplikasi sesuai identitas sekolahmu.", "palette", "LAINNYA", ["/school/theme"], "getSchoolTheme"),
-  moduleOf("audit", "Riwayat aktivitas", "Jejak perubahan untuk pengelolaan yang transparan.", "history", "LAINNYA", ["/school/audit-logs"], "listSchoolAuditLogs"),
+  moduleOf("spp-analytics", "Analitik SPP", "Lunas tepat waktu, telat, dan tunggakan per wilayah, sekolah, kelas, dan siswa.", "chart", "KEUANGAN", ["/analytics/spp"], "getSppAnalytics"),
+  moduleOf("announcements", "Pengumuman", "Kabar sekolah untuk siswa, terkirim ke HP mereka.", "megaphone", "HARIAN", ["/school/announcements"], "listSchoolAnnouncements"),
+  moduleOf("calendar", "Kalender", "Hari libur sekolah; siswa tidak perlu absen pada hari libur.", "calendar", "DATA SEKOLAH", ["/school/holidays"], "listSchoolHolidays"),
+  moduleOf("school-admins", "Admin & guru", "Akun masuk untuk guru dan wali kelas yang ikut mengelola sekolah.", "key", "PENGATURAN", ["/school/admins"], "listSchoolAdmins"),
+  moduleOf("school-settings", "Pengaturan sekolah", "Profil, jadwal kehadiran, dan pengingat absen.", "settings", "PENGATURAN", ["/school/profile", "/school/settings"], "getSchoolProfile"),
+  moduleOf("school-theme", "Identitas sekolah", "Nama, logo, warna, bentuk, dan huruf tampilan sekolahmu.", "palette", "PENGATURAN", ["/school/theme", "/school/identity"], "getSchoolTheme"),
+  moduleOf("audit", "Riwayat aktivitas", "Siapa mengubah apa dan kapan di sekolah ini.", "history", "PENGATURAN", ["/school/audit-logs"], "listSchoolAuditLogs"),
 ];
 const platform: Module[] = [
-  moduleOf("schools", "Sekolah", "Hubungkan sekolah dan bangun ekosistem pendidikan.", "school", "PLATFORM", ["/platform/schools"], "listPlatformSchools"),
+  moduleOf("schools", "Sekolah", "Daftar sekolah, pendaftaran, lokasi, dan status aktif.", "school", "PLATFORM", ["/platform/schools"], "listPlatformSchools"),
   moduleOf("users", "Pengguna", "Semua akun per sekolah: ID login, status kata sandi, dan riwayat masuk.", "users", "PLATFORM", ["/platform/users"], "listPlatformUsers"),
-  moduleOf("sponsors", "Sponsor", "Kelola mitra dan persetujuan sponsor.", "heart", "PLATFORM", ["/platform/sponsors"], "listSponsors"),
-  moduleOf("ad-review", "Moderasi iklan", "Tinjau konten sebelum menjangkau siswa.", "image", "PLATFORM", ["/platform/ads"], "listPlatformAds"),
-  moduleOf("topups", "Verifikasi top-up", "Tinjau bukti transfer dan pengisian saldo sponsor.", "wallet", "PLATFORM", ["/platform/topups"], "listPlatformTopUps"),
-  moduleOf("national-calendar", "Libur nasional", "Satu kalender bersama untuk seluruh sekolah.", "calendar", "PLATFORM", ["/platform/holidays"], "listNationalHolidays"),
+  moduleOf("sponsors", "Sponsor", "Mitra sponsor dan persetujuannya.", "heart", "PLATFORM", ["/platform/sponsors"], "listSponsors"),
+  moduleOf("ad-review", "Tinjauan iklan", "Periksa iklan sponsor sebelum tampil ke siswa.", "image", "TINJAUAN", ["/platform/ads"], "listPlatformAds"),
+  moduleOf("topups", "Tinjauan top-up", "Periksa bukti transfer pengisian saldo sponsor.", "banknote", "TINJAUAN", ["/platform/topups"], "listPlatformTopUps"),
+  moduleOf("national-calendar", "Kalender nasional", "Libur nasional yang berlaku untuk semua sekolah.", "calendar", "PENGATURAN", ["/platform/holidays"], "listNationalHolidays"),
   // "App Setting" (pemilik 2026-10-07): semua pengaturan platform dalam satu menu -- identitas aplikasi + iklan + absensi.
-  moduleOf("platform-settings", "Pengaturan aplikasi", "Nama & logo aplikasi, tarif iklan, rekening top-up, dan penutupan absensi.", "settings", "LAINNYA", ["/platform/app-settings", "/platform/settings", "/platform/attendance"], "getAppSettings"),
-  moduleOf("platform-audit", "Audit platform", "Telusuri aktivitas pengelolaan platform.", "history", "LAINNYA", ["/platform/audit-logs"], "listPlatformAuditLogs"),
-  moduleOf("login-history", "Riwayat masuk", "Siapa yang masuk ke akun mana pun: perangkat, IP, perkiraan lokasi, dan alasan gagal.", "key", "LAINNYA", ["/platform/login-history"], "listLoginHistory"),
-  moduleOf("access-roles", "Peran & hak akses", "Atur peran, centang hak akses tiap fitur, dan pasang peran ke akun.", "shield", "LAINNYA", ["/access-roles"], "listAccessRoles"),
+  moduleOf("platform-settings", "Pengaturan aplikasi", "Nama & logo aplikasi, tarif iklan, rekening top-up, dan penutupan absensi.", "settings", "PENGATURAN", ["/platform/app-settings", "/platform/settings", "/platform/attendance"], "getAppSettings"),
+  moduleOf("platform-audit", "Riwayat aktivitas platform", "Jejak perubahan oleh super admin dan sistem.", "history", "PEMANTAUAN", ["/platform/audit-logs"], "listPlatformAuditLogs"),
+  moduleOf("login-history", "Riwayat masuk", "Siapa yang masuk ke akun mana pun: perangkat, IP, perkiraan lokasi, dan alasan gagal.", "log-in", "PEMANTAUAN", ["/platform/login-history"], "listLoginHistory"),
+  moduleOf("access-roles", "Peran & hak akses", "Atur peran, centang hak akses tiap fitur, dan pasang peran ke akun.", "shield", "PENGATURAN", ["/access-roles"], "listAccessRoles"),
 ];
 /** Admin Pemda (REGION_ADMIN, 2026-10-07): sekolah di wilayahnya, lalu modul sekolah BACA saja lewat pemilih sekolah. */
 const region: Module[] = [
   moduleOf("region-schools", "Sekolah wilayah", "Sekolah di provinsi/kota wilayah Anda beserta ringkasannya.", "school", "WILAYAH", ["/region/schools"], "listRegionSchools"),
 ];
 const sponsor: Module[] = [
-  moduleOf("campaigns", "Kampanye saya", "Ide baik layak menjangkau lebih banyak orang.", "megaphone", "SPONSOR", ["/sponsor/ads", "/sponsor/banners", "/sponsor/targeting"], "listOwnAds"),
-  moduleOf("analytics", "Analitik", "Pahami jangkauan dan performa kampanye Anda.", "chart", "SPONSOR", ["/sponsor/analytics"], "getAdAnalyticsSummary"),
-  moduleOf("balance", "Saldo & top-up", "Pantau saldo, pengisian, dan riwayat transaksi.", "wallet", "SPONSOR", ["/sponsor/balance", "/sponsor/topups", "/sponsor/ledger"], "getOwnSponsorBalance"),
-  moduleOf("company", "Profil perusahaan", "Lengkapi informasi dan kontak perusahaan.", "school", "LAINNYA", ["/sponsor/profile"], "getOwnSponsorProfile"),
+  moduleOf("campaigns", "Kampanye", "Buat, ajukan, dan pantau iklan di beranda siswa.", "target", "IKLAN", ["/sponsor/ads", "/sponsor/banners", "/sponsor/targeting"], "listOwnAds"),
+  moduleOf("analytics", "Analitik", "Pahami jangkauan dan performa kampanye Anda.", "chart", "IKLAN", ["/sponsor/analytics"], "getAdAnalyticsSummary"),
+  moduleOf("balance", "Saldo", "Saldo, isi saldo (top-up), dan riwayat transaksi.", "wallet", "IKLAN", ["/sponsor/balance", "/sponsor/topups", "/sponsor/ledger"], "getOwnSponsorBalance"),
+  moduleOf("company", "Profil perusahaan", "Lengkapi informasi dan kontak perusahaan.", "building", "AKUN", ["/sponsor/profile"], "getOwnSponsorProfile"),
 ];
 const student: Module[] = [
-  moduleOf("my-attendance", "Absensi", "Absen masuk dengan lokasi dan foto wajah dari HP.", "location", "RUANG SISWA", ["/student/attendance"], "getOwnAttendanceToday"),
-  moduleOf("my-leave", "Izin & sakit", "Ajukan izin atau sakit beserta lampirannya.", "calendar", "RUANG SISWA", ["/student/leave-requests"], "listOwnLeaveRequests"),
-  moduleOf("my-reports", "Rapor saya", "Lihat hasil belajar dan perkembanganmu.", "report", "RUANG SISWA", ["/student/report-cards"], "listOwnReportCards"),
-  moduleOf("my-billing", "Tagihan saya", "Lihat tagihan, kirim bukti bayar, dan unduh kuitansi.", "wallet", "RUANG SISWA", ["/student/invoices", "/student/payment-submissions", "/student/payments", "/student/payment-info"], "listOwnInvoices"),
-  moduleOf("my-calendar", "Kalender belajar", "Lihat hari belajar dan libur sekolahmu.", "calendar", "RUANG SISWA", ["/student/calendar"], "getStudentCalendar"),
-  moduleOf("my-profile", "Profil saya", "Informasi diri dan data sekolahmu.", "users", "LAINNYA", ["/student/profile"], "getOwnStudentProfile"),
+  moduleOf("my-attendance", "Kehadiran", "Absen masuk dan pulang dari HP, serta riwayatmu.", "check", "BELAJAR", ["/student/attendance"], "getOwnAttendanceToday"),
+  moduleOf("my-leave", "Izin & sakit", "Ajukan izin atau sakit beserta lampirannya.", "clipboard", "BELAJAR", ["/student/leave-requests"], "listOwnLeaveRequests"),
+  moduleOf("my-reports", "Rapor", "Hasil belajarmu per semester.", "report", "BELAJAR", ["/student/report-cards"], "listOwnReportCards"),
+  moduleOf("my-billing", "Tagihan", "Tagihan SPP, kirim bukti bayar, dan kuitansi.", "receipt", "BELAJAR", ["/student/invoices", "/student/payment-submissions", "/student/payments", "/student/payment-info"], "listOwnInvoices"),
+  moduleOf("my-calendar", "Kalender", "Hari belajar dan hari libur sekolahmu.", "calendar", "BELAJAR", ["/student/calendar"], "getStudentCalendar"),
+  moduleOf("my-profile", "Profil", "Data dirimu dan sekolahmu.", "user", "AKUN", ["/student/profile"], "getOwnStudentProfile"),
 ];
 const common: Module[] = [
-  moduleOf("notifications", "Notifikasi", "Semua kabar terbaru, tersimpan di sini.", "bell", "LAINNYA", ["/notifications"], "listNotifications"),
-  moduleOf("security", "Keamanan akun", "Kelola kata sandi, autentikasi, dan perangkat aktif.", "shield", "LAINNYA", ["/auth/change-password", "/auth/logout-all", "/me/sessions"], "listMySessions"),
+  moduleOf("notifications", "Notifikasi", "Semua kabar terbaru, tersimpan di sini.", "bell", "AKUN", ["/notifications"], "listNotifications"),
+  moduleOf("security", "Keamanan akun", "Kelola kata sandi, autentikasi, dan perangkat aktif.", "lock", "AKUN", ["/auth/change-password", "/auth/logout-all", "/me/sessions"], "listMySessions"),
   // /me/totp sengaja tidak di menu: TOTP super admin mati sejak 2026-10-02 (SUPER_ADMIN_TOTP); bila dinyalakan,
   // pendaftaran wajib tampil lewat kartu TotpTask di Keamanan akun (security-panel.tsx).
 ];
@@ -74,6 +74,7 @@ export const MODULE_ACTIONS: Readonly<Record<string, string>> = {
  */
 export const MODULE_ALT_ACTIONS: Readonly<Record<string, readonly string[]>> = {
   "platform-settings": ["sponsor.admin", "attendance.reclose", "attendance.test_mode"],
+  "school-theme": ["schools.identity.read"],
 };
 /**
  * permissions tidak dikirim / kosong (test lama, persona demo) = semua modul jenis akun. Akun sungguhan tidak
@@ -124,8 +125,8 @@ export function resolveSection(role: Role, restricted: boolean, section: string,
 export interface TabItem { readonly key: string; readonly label: string; readonly icon: string; readonly href: string }
 /** Tujuan utama tab bar HP per peran (selain beranda); sisanya lewat tombol Menu. */
 const TAB_KEYS: Record<Role, readonly [string, string][]> = {
-  STUDENT: [["my-attendance", "Absensi"], ["my-reports", "Rapor"], ["my-billing", "Tagihan"]],
-  SCHOOL_ADMIN: [["students", "Siswa"], ["attendance", "Kehadiran"], ["billing", "Tagihan"]],
+  STUDENT: [["my-attendance", "Kehadiran"], ["my-reports", "Rapor"], ["my-billing", "Tagihan"]],
+  SCHOOL_ADMIN: [["attendance", "Kehadiran"], ["students", "Siswa"], ["billing", "Tagihan"]],
   SPONSOR: [["campaigns", "Kampanye"], ["analytics", "Analitik"], ["balance", "Saldo"]],
   SUPER_ADMIN: [["schools", "Sekolah"], ["users", "Pengguna"], ["sponsors", "Sponsor"]],
   REGION_ADMIN: [["region-schools", "Sekolah"], ["spp-analytics", "SPP"], ["attendance", "Kehadiran"]],
