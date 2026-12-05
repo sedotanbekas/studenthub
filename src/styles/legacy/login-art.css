@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Ilustrasi gedung sekolah di halaman masuk (src/components/hub/school-art.tsx, 2026-10-07).
    Warna ikut tema sekolah: atap = ungu merek -> primer, rumput & semak = sekunder, dinding = primer muda.
    Hanya transform/opacity/fill yang dianimasikan (murah di HP). */
@@ -95,3 +97,4 @@
 .login-form-side { flex-direction: column; gap: 18px; }
 .login-copyright { font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); text-align: center; }
 @media (max-width: 760px) { .login-copyright { padding-bottom: calc(8px + env(safe-area-inset-bottom)); } }
+}

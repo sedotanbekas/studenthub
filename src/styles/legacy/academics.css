@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /*
  * Halaman Akademik: panduan pengaturan (wizard) + tampilan tab.
  * Kelas .setup-wizard / .wizard-* sengaja umum agar dipakai ulang wizard lain (impor siswa, tagihan, rapor).
@@ -125,3 +127,4 @@
   .acad-table .row-actions { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .wizard-pane { animation: none; } }
+}

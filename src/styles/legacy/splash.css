@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /*
  * Splash screen hub (src/components/hub/splash.ts + splash-screen.tsx). Fase di <html data-splash>:
  * - intro  (540 ms): logo StudentHub (S + toga, bergaya stiker) mekar, rumbai toga berayun, cincin &
@@ -141,4 +143,5 @@
 @media (prefers-reduced-motion: reduce) {
   .splash-ring, .splash-spark { display: none; }
   :root[data-splash] :is(.splash-mark, .splash-tassel) { animation: none; }
+}
 }

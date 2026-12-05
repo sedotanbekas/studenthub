@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Peran & hak akses (RBAC, 2026-10-07): daftar peran kiri + editor centang kanan; HP satu kolom. */
 .roles-page { display: flex; flex-direction: column; gap: 16px; }
 .roles-page .page-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -46,4 +48,5 @@
 }
 @media (max-width: 760px) {
   .sticky-actions { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
 }

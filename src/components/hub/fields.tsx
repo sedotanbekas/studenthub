@@ -9,6 +9,7 @@ import type { Row, Schema } from "@/lib/frontend/types";
 import { useHub } from "./context";
 import { Icon } from "./icon";
 import { NumericField } from "./numeric-input";
+import "@/styles/patterns/form-grid.css";
 import { PasswordInput } from "./password-input";
 import { NotificationCategoriesField } from "./notification-categories-field";
 

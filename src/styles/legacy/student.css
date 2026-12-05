@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Ruang siswa: beranda (kartu identitas + grid menu), halaman absensi, alur absen layar penuh. */
 .student-home { display: flex; flex-direction: column; gap: 20px; max-width: 640px; width: 100%; margin: 0 auto; }
 .id-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 18px; padding: 22px; border-radius: 8px; background: linear-gradient(145deg, var(--banner), var(--banner-2)); color: var(--on-banner); box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 18px 40px -18px color-mix(in srgb, var(--banner) 70%, transparent); --focus: var(--on-banner); }
@@ -130,4 +132,5 @@
   .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .today-card .button { width: 100%; }
+}
 }

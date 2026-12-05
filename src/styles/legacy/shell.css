@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Kerangka: identitas, login, sidebar, topbar, banner demo, toast. */
 /* Logo StudentHub: tanda "S + toga" (public/brand/mark.webp) + tulisan dua warna berfont bulat. Warna
    merek tetap (tidak ikut tema sekolah). */
@@ -10,9 +12,6 @@
 /* Logo unggahan super admin (Pengaturan aplikasi): gambar <img>, tanpa tanda bawaan di belakangnya. */
 .brand-logo.custom { background: none; object-fit: contain; }
 .brand-mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; background: var(--logo); color: var(--on-logo); box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 4px 12px -4px color-mix(in srgb, var(--logo) 60%, transparent); }
-.avatar { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius-sm); background: var(--secondary); color: var(--on-secondary); font-size: 15px; font-weight: 800; flex-shrink: 0; }
-.avatar.small { width: 40px; height: 40px; font-size: 14px; }
-.avatar.light { background: rgb(255 255 255 / 92%); color: var(--primary-ink); }
 .standalone { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; }
 
 /* Login */
@@ -66,7 +65,6 @@
 .demo-banner select { width: auto; min-height: 42px; margin-left: auto; }
 .demo-banner .text-button { color: var(--warning-ink); }
 .scope-select { display: flex; flex-direction: column; gap: 8px; max-width: 420px; font-weight: 700; }
-.toast { position: fixed; left: 50%; z-index: 100; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 14px 20px; color: #fff; font-weight: 600; }
 
 @media (max-width: 960px) {
   .app-shell { grid-template-columns: minmax(0, 1fr); }
@@ -95,3 +93,4 @@
 .login-box > .login-notice { margin: 4px 0 12px; color: var(--primary-ink); }
 .login-notice strong { display: block; }
 .login-notice small { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; }
+}

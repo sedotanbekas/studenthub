@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /*
  * Wizard berpanduan di dalam dialog (impor siswa, tagihan massal, rapor, daftarkan sekolah) dan kartu persiapan
  * Beranda. Melengkapi .setup-wizard / .wizard-* di academics.css.
@@ -65,4 +67,5 @@
 @media print {
   .wizard-steps-bar, .wizard-actions, .wizard-fallback, .wizard-step-intro .acad-why { display: none !important; }
   .wizard-table { max-height: none; overflow: visible; border: 0; }
+}
 }

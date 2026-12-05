@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Iklan: slot mitra di beranda siswa, kartu iklan native, dan pratinjau penempatan (tiruan layar HP).
    Nama kelas sengaja netral (`partner-*`), BUKAN `ad-*`: aturan generik pemblokir iklan (EasyList
    `##.ad-card`, `##.ad-title`, ...) menyembunyikannya di semua situs. Dijaga src/lib/frontend/adblock-rules.test.ts. */
@@ -65,4 +67,5 @@ button.partner-card-body:disabled { cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
   .partner-track { scroll-behavior: auto; }
   .partner-card-body, .partner-dots button::before { transition: none; }
+}
 }

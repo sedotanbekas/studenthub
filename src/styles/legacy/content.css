@@ -1,21 +1,12 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Isi halaman: judul, panel, statistik, tabel, dialog, detail, kalender, lembar nilai. */
 .page-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .page-heading p { margin-top: 6px; color: var(--ink-2); font-size: 16px; }
 .heading-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.panel { background: var(--paper); border: 2px solid var(--line-soft); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.panel-heading p { margin-top: 4px; color: var(--muted); }
-.section-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.empty-line { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: var(--muted); font-weight: 600; }
 
 /* Dasbor */
 .dashboard { display: flex; flex-direction: column; gap: 20px; }
-.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.stat-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; background: var(--paper); border: 2px solid var(--line-soft); border-radius: var(--radius); }
-.stat-card > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; color: var(--ink-2); }
-.stat-card strong { font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
-.stat-card small { color: var(--muted); font-weight: 600; }
-.stat-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); flex-shrink: 0; }
 .dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
 .attendance-visual { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .attendance-donut { width: 184px; height: 184px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
@@ -73,9 +64,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
 .table-detail:hover { border-color: var(--primary-line); color: var(--primary-ink); }
 .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 20px; font-weight: 600; color: var(--muted); }
 .pagination div { display: flex; gap: 8px; }
-.empty-state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 20px; text-align: center; }
-.empty-state p { color: var(--muted); max-width: 44ch; }
-.empty-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-sm); background: var(--bg); color: var(--ink-2); }
 .object-content { padding: 20px; }
 .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
 .detail-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -125,13 +113,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
 @media (max-width: 640px) { .security-form > .button, .security-card > .button { justify-self: stretch; align-self: stretch; } }
 .quick-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); flex-shrink: 0; }
 
-/* Dialog */
-.action-dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--radius); background: var(--paper); color: var(--ink); box-shadow: 0 24px 64px rgb(11 18 32 / 35%); }
-.action-dialog::backdrop { background: rgb(11 18 32 / 60%); }
-.action-dialog form { display: contents; }
-.dialog-heading { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 20px 16px; background: var(--paper); border-bottom: 2px solid var(--line-soft); }
-.dialog-body { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
-.dialog-footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 10px; padding: 16px 20px; background: var(--paper); border-top: 2px solid var(--line-soft); }
 
 /* Kabar & kalender */
 .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 20px; }
@@ -166,17 +147,13 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
 .grade-heading p, .grade-footer span { color: var(--muted); font-weight: 600; }
 .grade-sheet td input { max-width: 120px; }
 
-@media (max-width: 1100px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-columns, .role-card-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1100px) { .dashboard-columns, .role-card-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
-  .stat-card strong { font-size: 28px; }
-  .stat-grid { grid-template-columns: minmax(0, 1fr); }
   .details-grid { grid-template-columns: minmax(0, 1fr); }
   .heading-actions, .heading-actions > * { width: 100%; }
-  .dialog-footer { flex-direction: column-reverse; }
-  .dialog-footer .button { width: 100%; }
   .calendar-cell { min-height: 56px; padding: 4px; }
   .calendar-cell button, .calendar-cell small { display: none; }
-  .panel, .data-panel-top, .table-toolbar { padding-left: 16px; padding-right: 16px; }
+  .data-panel-top, .table-toolbar { padding-left: 16px; padding-right: 16px; }
 }
 
 /* Tema sekolah */
@@ -254,10 +231,8 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
   .report-identity, .report-bottom { grid-template-columns: minmax(0, 1fr); }
   .report-signs { gap: 8px; }
 }
-.action-dialog:has(.report-doc) { width: min(940px, calc(100vw - 24px)); }
 
 /* Workspace generik: tab tampilan, menu "Lainnya" berpenjelasan, dan baris tabel yang bisa diklik. */
-.view-tabs { overflow-x: auto; scrollbar-width: thin; }
 .action-menu { position: relative; }
 .action-menu-list { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 260px; max-width: min(360px, calc(100vw - 32px)); margin: 0; padding: 6px; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); background: var(--surface-strong); box-shadow: 0 0 0 1px var(--glass-edge), 0 18px 40px -16px rgb(15 23 42 / 35%); list-style: none; }
 .action-menu-list button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 10px 12px; border-radius: 6px; color: var(--ink); text-align: left; }
@@ -278,4 +253,5 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
   .heading-actions:has(> .button.secondary + .button.secondary) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heading-actions > .button.primary, .heading-actions > .action-menu { grid-column: 1 / -1; }
   .heading-actions > .button.secondary { min-width: 0; padding-right: 12px; padding-left: 12px; white-space: normal; text-align: center; }
+}
 }

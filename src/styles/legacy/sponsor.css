@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Beranda & analitik sponsor (src/components/hub/sponsor/sponsor-home.tsx, analytics-page.tsx, insights-*.tsx). */
 .brand-home, .brand-analytics { gap: 20px; }
 .account-notice { align-items: flex-start; }
@@ -144,4 +146,5 @@
   .perf-table tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
   .perf-table td { display: flex; flex-direction: column; min-width: 0; padding: 0 0 0 4px; border: 0; text-align: left; font-size: 14px; }
   .perf-table td::before { content: attr(data-label); font-size: 12px; font-weight: 700; color: var(--muted); }
+}
 }

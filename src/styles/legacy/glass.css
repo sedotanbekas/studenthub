@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /*
  * Material "liquid glass". Dimuat setelah shell/content/student.css.
  * Aturan kinerja: blur nyata (backdrop-filter) hanya pada permukaan yang dilewati konten bergulir —
@@ -209,4 +211,5 @@ body:has(.action-dialog[open]) .topbar, .app-shell:has(.sidebar.open) .topbar { 
   .glass-toggle input::after { background: CanvasText; }
   .glass-toggle input:checked { background: Highlight; }
   .env-switch[data-env="staging"], .env-back { outline: 2px solid CanvasText; }
+}
 }

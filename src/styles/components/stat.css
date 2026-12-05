@@ -1,0 +1,16 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer components {
+  .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--stack-gap); }
+  .stat-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--card-pad); background: var(--surface-1); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-lg); }
+  .stat-card > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-weight: var(--weight-semibold); color: var(--text-2); }
+  .stat-card strong { font-size: var(--text-3xl); line-height: var(--leading-3xl); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-tighter); white-space: nowrap; }
+  .stat-card small { color: var(--text-3); font-weight: var(--weight-semibold); }
+  .stat-card.is-link:hover { border-color: var(--primary-line); }
+  .stat-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary-ink); flex-shrink: 0; }
+  @media (max-width: 1100px) {
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .stat-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}

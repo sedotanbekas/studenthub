@@ -1,30 +1,6 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Grafik interaktif (src/components/hub/charts/*). Tanda data tipis, grid garis rambut, teks memakai tinta teks. */
-:root {
-  --chart-surface: var(--paper);
-  --chart-grid: #e5e8ee;
-  --chart-axis: #c3c8d2;
-  --chart-text: #5b6477;
-  /*
-   * Status kehadiran — SATU sumber untuk pin peta (huruf putih di atasnya), chip, pill, donat, dan tren.
-   * Urutan tumpukan = urutan ini. Divalidasi dataviz validate_palette (terang, permukaan putih): semua
-   * gerbang lolos; hijau↔oranye CVD 7,6 (pita 6–8) sah karena selalu ada penanda kedua (huruf H/T/I/S/A,
-   * legenda berlabel, celah antarsegmen). Kontras huruf putih: 4,4–8,6.
-   */
-  --att-hadir: #12805a; --att-hadir-soft: #dcf2e9; --att-hadir-ink: #0b5a3f;
-  --att-terlambat: #a86400; --att-terlambat-soft: #fbefd8; --att-terlambat-ink: #6b4000;
-  --att-izin: #2a78d6; --att-izin-soft: #e0ecfb; --att-izin-ink: #1b4f91;
-  --att-sakit: #4a3aa7; --att-sakit-soft: #e9e6f7; --att-sakit-ink: #33287a;
-  --att-alpha: #c62d2d; --att-alpha-soft: #fbe3e3; --att-alpha-ink: #8a1f1f;
-  --att-belum: #7a7f8c; --att-belum-soft: #eef0f3; --att-belum-ink: #444955;
-  /* Sel rekap bulanan (A3; = RECAP_TONE_COLORS di monthly-recap-rules.ts, dijaga test): kelas lain, libur,
-     non-sekolah, hari berjalan, belum ditutup, tidak wajib absen. Selalu disertai huruf/tanda, bukan warna saja. */
-  --att-other-soft: #e6eaf2; --att-other-ink: #3d4a63;
-  --att-holiday-soft: #f3ecdc; --att-holiday-ink: #5f5235;
-  --att-off-soft: #f1f2f5; --att-off-ink: #6b7080;
-  --att-pending-soft: #eef0f3; --att-pending-ink: #5b6070;
-  --att-unclosed-soft: #fff5cc; --att-unclosed-ink: #6e5200;
-  --att-none-soft: #fafbfc; --att-none-ink: #80869a;
-}
 
 .chart { position: relative; margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .chart.is-loading .chart-canvas { opacity: 0.45; transition: opacity 0.2s; }
@@ -108,9 +84,6 @@ button.bar-row { cursor: pointer; }
 .sparkline circle { fill: var(--primary); stroke: var(--chart-surface); stroke-width: 2; }
 
 /* Kontrol segmen */
-.segmented { display: inline-flex; gap: 4px; padding: 4px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 6%, transparent); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.segmented button { flex: none; min-height: 38px; padding: 6px 16px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-.segmented button.on { background: var(--paper); color: var(--ink); box-shadow: var(--elev-1); }
 
 @media (prefers-reduced-motion: reduce) {
   .bar-fill, .chart-columns g, .donut-figure path, .bar-tip { transition: none; }
@@ -118,4 +91,5 @@ button.bar-row { cursor: pointer; }
 @media (max-width: 640px) {
   .bar-row { grid-template-columns: minmax(72px, 36%) minmax(0, 1fr) auto; gap: 8px; }
   .donut { justify-content: center; }
+}
 }

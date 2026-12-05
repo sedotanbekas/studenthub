@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Peninjauan super admin: moderasi iklan & verifikasi top-up (antrean + detail, atau sheet di HP). */
 .review-page { gap: 16px; }
 .review-toolbar { display: flex; min-width: 0; }
@@ -141,4 +143,5 @@
   .review-sheet { animation: none; }
   .review-item, .review-item-go { transition: none; }
   .review-spinner { animation: none; border-top-color: var(--line); }
+}
 }

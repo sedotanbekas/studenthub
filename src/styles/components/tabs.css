@@ -1,0 +1,24 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer components {
+  .monitor-tabs { display: inline-flex; align-self: flex-start; gap: var(--space-1); max-width: 100%; padding: var(--space-1); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-control); background: var(--surface-2); }
+  .view-tabs { overflow-x: auto; scrollbar-width: thin; }
+  .monitor-tab { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4); border-radius: var(--radius-control); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); color: var(--text-2); white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .monitor-tab:hover:not([aria-selected="true"]) { background: var(--surface-3); }
+  .monitor-tab[aria-selected="true"] { background: var(--surface-1); color: var(--primary-ink); box-shadow: var(--shadow-1); }
+  .segmented { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--surface-2); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .segmented button { flex: none; min-height: var(--control-h-sm); padding: var(--space-1) var(--space-4); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-2); font: inherit; font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); cursor: pointer; white-space: nowrap; }
+  .segmented button.on { background: var(--surface-1); color: var(--text-1); box-shadow: var(--shadow-1); }
+  .filter-chips { flex-wrap: wrap; }
+  .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .chip { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--control-h-sm); padding: 0 var(--space-3); border: var(--border-w) solid var(--border-2); border-radius: var(--radius-control); background: var(--surface-1); color: var(--text-1); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-medium); }
+  .chip-remove { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: calc(var(--space-2) * -1); border-radius: var(--radius-control); color: var(--text-2); }
+  .chip-remove:hover { background: var(--surface-2); }
+  @media (max-width: 759px) {
+    .monitor-tabs { align-self: stretch; overflow-x: auto; scrollbar-width: none; }
+    .monitor-tabs::-webkit-scrollbar { display: none; }
+    .monitor-tab { flex: 1 0 auto; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+  }
+  @media (forced-colors: active) {
+    .monitor-tab[aria-selected="true"], .segmented button.on { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+}

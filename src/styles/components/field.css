@@ -1,0 +1,32 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer components {
+  .field { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); color: var(--text-1); }
+  .field-label { font-weight: var(--weight-semibold); }
+  .field-hint { font-weight: var(--weight-medium); color: var(--text-3); }
+  .field-error { color: var(--status-danger-solid); font-weight: var(--weight-semibold); }
+  .required { color: var(--status-danger-solid); }
+  .field:has([aria-invalid="true"]) :is(input, select, textarea) { border-color: var(--status-danger-line); }
+  .check-field { display: flex; align-items: flex-start; gap: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); grid-column: 1 / -1; }
+  .check-field small { display: block; font-weight: var(--weight-medium); color: var(--text-3); }
+  .switch-field { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); grid-column: 1 / -1; }
+  .switch-field small { display: block; font-weight: var(--weight-medium); color: var(--text-3); }
+  .switch-field input { position: relative; appearance: none; flex: none; width: 46px; height: 28px; min-height: 28px; padding: 0; border: 0; border-radius: var(--radius-full); background: var(--border-2); cursor: pointer; transition: background-color var(--dur-fast); }
+  .switch-field input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-1); transition: transform var(--dur-fast) var(--ease-out); }
+  .switch-field input:checked { background: var(--primary); }
+  .switch-field input:checked::after { transform: translateX(18px); }
+  .switch-field input:disabled { opacity: 0.55; cursor: not-allowed; }
+  .danger-confirm { padding: var(--space-4); border: var(--border-w) solid var(--status-danger-line); border-radius: var(--radius-md); background: var(--status-danger-soft); color: var(--status-danger-ink); }
+  .nested-field { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-4); margin: 0; padding: var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); }
+  .nested-field legend { padding: 0 var(--space-2); font-weight: var(--weight-heavy); }
+  .array-entry { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .array-entry > div { flex: 1; }
+  .lookup { display: flex; flex-direction: column; gap: var(--space-2); }
+  .password-input { position: relative; display: block; }
+  .password-input input { padding-right: 52px; }
+  .password-input button { position: absolute; right: var(--space-1); top: 50%; transform: translateY(-50%); width: var(--tap-min); height: var(--tap-min); display: grid; place-items: center; color: var(--text-2); }
+  .file-picker { position: relative; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4); border: var(--border-w) dashed var(--border-2); border-radius: var(--radius-md); font-weight: var(--weight-semibold); }
+  .file-picker small { display: block; font-weight: var(--weight-medium); color: var(--text-3); }
+  .file-picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .weekday-picker { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .weekday-picker label { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: var(--border-w) solid var(--border-2); border-radius: var(--radius-control); font-weight: var(--weight-semibold); }
+}

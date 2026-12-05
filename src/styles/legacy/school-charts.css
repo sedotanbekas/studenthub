@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /*
  * Grafik beranda admin sekolah (src/components/hub/school-charts/*). Desktop: donat hari ini | (kartu
  * bulan ini + tren), lalu per kelas selebar penuh. <= 1180px: satu kolom dengan urutan DOM yang sama.
@@ -74,4 +76,5 @@
   .sc-controls { width: 100%; }
   .sc-controls .segmented { flex: 1 1 100%; }
   .sc-controls .segmented button { flex: 1; }
+}
 }

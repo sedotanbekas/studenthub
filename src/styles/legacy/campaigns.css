@@ -1,3 +1,5 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
 /* Sponsor: "Kampanye saya" (daftar, detail, editor dengan pratinjau langsung) dan "Saldo & top-up". Dimuat sebelum glass.css. */
 
 /* ---------------------------------------------------------------- daftar kampanye */
@@ -252,4 +254,5 @@
 @media (forced-colors: active) {
   .camp-chip[aria-pressed="true"], .scope-option.on, .mini-chip[aria-pressed="true"] { outline: 2px solid Highlight; }
   .hero-meter span { background: CanvasText; }
+}
 }
