@@ -168,3 +168,16 @@ test("tab bar: label persis 6.2 per peran", () => {
   assert.deepEqual(labels("SUPER_ADMIN"), ["Beranda", "Sekolah", "Pengguna", "Sponsor"]);
   assert.deepEqual(labels("REGION_ADMIN"), ["Beranda", "Sekolah", "SPP", "Kehadiran"]);
 });
+
+test("Admin Pemda: modul sekolah dibatasi 8 modul baca-saja walau daftar hak kosong (tak bisa buka lewat URL)", () => {
+  const keys = modulesFor("REGION_ADMIN", []).map(m => m.key).sort();
+  assert.deepEqual(keys, [
+    "academics", "announcements", "attendance", "billing", "calendar", "notifications", "region-schools",
+    "reports", "school-settings", "security", "spp-analytics", "students",
+  ]);
+  for (const hidden of ["school-theme", "school-admins", "audit"]) {
+    assert.equal(sectionAllowed("REGION_ADMIN", hidden, []), false, hidden);
+    assert.equal(sectionAllowed("REGION_ADMIN", hidden, undefined), false, hidden);
+  }
+  assert.equal(sectionAllowed("REGION_ADMIN", "students", []), true);
+});

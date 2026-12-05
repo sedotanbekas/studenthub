@@ -31,6 +31,7 @@ export interface SwitchProps {
 }
 
 interface FieldContextValue {
+  readonly controlId: string;
   readonly describedBy: string | undefined;
   readonly invalid: boolean;
   readonly required: boolean;
@@ -44,9 +45,10 @@ function joinIds(...ids: ReadonlyArray<string | undefined>): string | undefined 
 }
 
 /** Atribut a11y dari Field terdekat, digabung dengan atribut yang diberikan pemanggil. */
-function useControlProps(describedBy: string | undefined, required: boolean | undefined) {
+function useControlProps(describedBy: string | undefined, required: boolean | undefined, id: string | undefined) {
   const ctx = useContext(FieldContext);
   return {
+    id: id ?? ctx?.controlId,
     "aria-describedby": joinIds(describedBy, ctx?.describedBy),
     "aria-invalid": ctx?.invalid ? true : undefined,
     required: required || ctx?.required || undefined,
@@ -57,27 +59,28 @@ export function Field({ label, hint, error, required, className, children }: Fie
   const uid = useId();
   const hintId = hint ? `${uid}-hint` : undefined;
   const errorId = error ? `${uid}-error` : undefined;
-  const value: FieldContextValue = { describedBy: joinIds(hintId, errorId), invalid: Boolean(error), required: Boolean(required) };
-  return <label className={cx("field", className)}>
-    <span className="field-label">{label}{required && <span className="required" aria-hidden="true"> *</span>}</span>
+  const controlId = `${uid}-control`;
+  const value: FieldContextValue = { controlId, describedBy: joinIds(hintId, errorId), invalid: Boolean(error), required: Boolean(required) };
+  return <div className={cx("field", className)}>
+    <label className="field-label" htmlFor={controlId}>{label}{required && <span className="required" aria-hidden="true"> *</span>}</label>
     <FieldContext.Provider value={value}>{children}</FieldContext.Provider>
     {hint && <small className="field-hint" id={hintId}>{hint}</small>}
     {error && <span className="field-error" id={errorId} role="alert">{error}</span>}
-  </label>;
+  </div>;
 }
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
-  const a11y = useControlProps(props["aria-describedby"], props.required);
+  const a11y = useControlProps(props["aria-describedby"], props.required, props.id);
   return <input {...props} {...a11y} />;
 }
 
 export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  const a11y = useControlProps(props["aria-describedby"], props.required);
+  const a11y = useControlProps(props["aria-describedby"], props.required, props.id);
   return <textarea {...props} {...a11y} />;
 }
 
 export function Select({ options, placeholder, ...props }: SelectProps) {
-  const a11y = useControlProps(props["aria-describedby"], props.required);
+  const a11y = useControlProps(props["aria-describedby"], props.required, props.id);
   return <select {...props} {...a11y}>
     {placeholder !== undefined && <option value="">{placeholder}</option>}
     {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}

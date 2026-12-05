@@ -40,15 +40,16 @@ export function Tabs<T extends string>({ options, value, onChange, label, varian
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (!options.length) return;
     const current = Math.max(0, options.findIndex(o => o.value === value));
-    const next = targetIndex(e.key, current, options.length, segmented);
+    const next = targetIndex(e.key, current, options.map(o => Boolean(o.disabled)), segmented);
     const option = next === null ? undefined : options[next];
     if (next === null || !option) return;
     e.preventDefault();
     if (option.value !== value) onChange(option.value);
     e.currentTarget.querySelectorAll<HTMLButtonElement>(`[role="${role}"]`)[next]?.focus();
   };
-  // Tanpa nilai terpilih, tab pertama tetap bisa difokus (roving tabindex).
-  const tabStop = options.some(o => o.value === value) ? value : options[0]?.value;
+  // Tab stop = opsi aktif bila tidak nonaktif; selain itu opsi pertama yang aktif (roving tabindex).
+  const selected = options.find(o => o.value === value);
+  const tabStop = selected && !selected.disabled ? selected.value : options.find(o => !o.disabled)?.value;
   return <div ref={ref} role={segmented ? "radiogroup" : "tablist"} aria-label={label} className={segmented ? cx("segmented", className) : cx("monitor-tabs view-tabs", className)} onKeyDown={onKey}>
     {options.map(o => {
       const active = o.value === value;

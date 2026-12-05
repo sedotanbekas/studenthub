@@ -102,7 +102,7 @@ test("ruleViolations menerima token, 0, 50%, inherit, dan !important di base/res
   assert.equal(ok("a { border-radius: 50%; } b { border-radius: inherit; } c { border-radius: 0; }"), 0);
   assert.equal(ok("a { font: inherit; width: 14px; }"), 0);
   assert.equal(ok("/* #fff 14px */ a { content: \"#fff\"; }"), 0);
-  assert.equal(ok("a { color: red !important; }", "src/styles/base/reset.css"), 0);
+  assert.equal(ok("a { display: none !important; }", "src/styles/base/reset.css"), 0);
 });
 
 test("layerViolations: baris urutan layer + satu blok layer sesuai folder", () => {
@@ -162,4 +162,27 @@ test("anggaran CSS (kritis <= 45 KB, total <= 160 KB)", { skip: existsSync(LEGAC
   const critical = allCss.filter(f => /src\/styles\/(layers\.css|tokens\/(primitives|school|semantic|modes|domain-brand)\.css|base\/|components\/|shell\/|pages\/login\.css|print\.css)/.test(rel(f)));
   assert.ok(budgetBytes(critical.map(read)) <= 45 * 1024, "CSS kritis melebihi 45 KB");
   assert.ok(budgetBytes(allCss.map(read)) <= 160 * 1024, "total CSS melebihi 160 KB");
+});
+
+test("ruleViolations menolak warna bernama, fungsi warna modern, fallback var() literal, dan PX huruf besar", () => {
+  const bad = (css: string): number => ruleViolations("src/styles/components/x.css", css).length;
+  for (const name of ["white", "black", "red", "green", "blue", "gray", "grey", "silver", "orange", "yellow", "purple", "pink", "WHITE"]) {
+    assert.equal(bad(`.a { color: ${name}; }`), 1, name);
+  }
+  assert.equal(bad(".a { border: 1px solid red; }"), 1);
+  for (const fn of ["oklch(0.5 0.1 200)", "oklab(0.5 0 0)", "lab(50% 0 0)", "lch(50% 0 0)", "hwb(200 0% 0%)", "hsl(200 50% 50%)", "hsla(200, 50%, 50%, 1)", "color(srgb 1 0 0)"]) {
+    assert.equal(bad(`.a { color: ${fn}; }`), 1, fn);
+  }
+  assert.equal(bad(".a { color: var(--text-1, red); }"), 1);
+  assert.equal(bad(".a { color: var(--text-1, #fff); }"), 1);
+  assert.equal(bad(".a { color: var(--x, var(--y, white)); }"), 1);
+  assert.equal(bad(".a { font-size: 14PX; }"), 1);
+});
+
+test("ruleViolations tetap menerima transparent, currentColor, inherit/initial/unset, dan token", () => {
+  const ok = (css: string): number => ruleViolations("src/styles/components/x.css", css).length;
+  assert.equal(ok(".a { color: transparent; background: currentColor; border-color: currentcolor; }"), 0);
+  assert.equal(ok(".a { color: inherit; background: initial; border-color: unset; }"), 0);
+  assert.equal(ok(".a { color: var(--text-1, var(--text-2)); background: var(--surface-1, transparent); }"), 0);
+  assert.equal(ok(".a { background-image: url(red.png); content: \"white\"; font-family: var(--font-sans); }"), 0);
 });
