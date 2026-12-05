@@ -1,0 +1,69 @@
+"use client";
+import { useEffect, useId, useRef, type ReactNode, type SyntheticEvent } from "react";
+import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
+import { cx } from "./cx";
+import { IconButton } from "./icon-button";
+
+export interface DialogProps {
+  readonly title: ReactNode;
+  readonly eyebrow?: string;
+  readonly onClose: () => void;
+  /** Esc/X/tutup native diabaikan selama busy. */
+  readonly busy?: boolean;
+  /** md = --dialog-w, lg = --dialog-w-lg, full = layar penuh di ≤760px. */
+  readonly size?: "md" | "lg" | "full";
+  /** sheet = lembar bawah di ≤760px (modal di layar lebar). */
+  readonly variant?: "modal" | "sheet";
+  readonly closeLabel?: string;
+  readonly role?: "dialog" | "alertdialog";
+  /** Class lama tambahan: "detail-dialog", "wizard-dialog", "acad-dialog". */
+  readonly className?: string;
+  readonly children: ReactNode;
+}
+
+export interface DialogBodyProps {
+  readonly className?: string;
+  readonly children: ReactNode;
+}
+
+export interface DialogFooterProps {
+  readonly wrap?: boolean;
+  readonly children: ReactNode;
+}
+
+/** `<dialog>` native: showModal saat mount, close saat unmount; Esc/tutup native menghormati `busy`. */
+export function Dialog({ title, eyebrow, onClose, busy = false, size = "md", variant = "modal", closeLabel = "Tutup", role, className, children }: DialogProps) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    const element = ref.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+  const onCancel = (e: SyntheticEvent<HTMLDialogElement>) => {
+    if (!isOwnDialogCancel(e)) return;
+    e.preventDefault();
+    if (!busy) onClose();
+  };
+  // Esc ganda Chrome menutup dialog tanpa `cancel`: saat sibuk buka lagi, selain itu tutup lewat pemanggil.
+  const onNativeClose = (e: SyntheticEvent<HTMLDialogElement>) => {
+    if (!isOwnDialogCancel(e)) return;
+    if (busy) ref.current?.showModal();
+    else onClose();
+  };
+  return <dialog ref={ref} className={cx("action-dialog", className)} data-size={size} data-variant={variant} aria-labelledby={titleId} role={role === "alertdialog" ? "alertdialog" : undefined} onCancel={onCancel} onClose={onNativeClose}>
+    <div className="dialog-heading">
+      <div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2 id={titleId}>{title}</h2></div>
+      <IconButton label={closeLabel} icon="close" disabled={busy} onClick={onClose} />
+    </div>
+    {children}
+  </dialog>;
+}
+
+export function DialogBody({ className, children }: DialogBodyProps) {
+  return <div className={cx("dialog-body", className)}>{children}</div>;
+}
+
+export function DialogFooter({ wrap, children }: DialogFooterProps) {
+  return <div className={cx("dialog-footer", wrap && "wrap")}>{children}</div>;
+}
