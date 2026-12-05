@@ -133,4 +133,7 @@
   .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .today-card .button { width: 100%; }
 }
+
+/* Dipindah dari glass.css (B1); dimigrasi C1 ke pages/attendance.css. */
+.gps-wait { display: block; width: 100%; font-weight: 600; opacity: 0.85; }
 }

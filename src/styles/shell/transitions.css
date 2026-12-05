@@ -1,0 +1,48 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  /* Transisi halaman hub — dijalankan page-slide.ts lewat data-page-slide: geser 420ms (--dur-page) di <=960px, pudar 240ms (--dur-base) di desktop. */
+  /* Yang digeser = .hub-view (banner demo + halaman) agar tak ada bagian atas muncul seketika; lapisan: hantu 15 / isi baru 16 / hantu kembali 17. */
+  :root { --page-parallax: -28%; --title-shift: 28px; --slide-edge: -14px 0 32px -14px color-mix(in srgb, var(--n-900) 25%, transparent); }
+
+  .hub-view, .hub-page { display: flex; flex-direction: column; gap: inherit; min-width: 0; }
+  .page-ghost { position: fixed; z-index: var(--z-ghost); display: flex; flex-direction: column; gap: inherit; min-width: 0; margin: 0; overflow: hidden; pointer-events: none; }
+  /* Latar kanvas PEKAT selama animasi (lapisan gradien satu warna) agar isi lama & baru tidak saling menembus. */
+  .page-ghost, :root[data-page-slide]:not([data-page-slide="fade"]) .hub-view { background: linear-gradient(var(--surface-canvas), var(--surface-canvas)); }
+  :root[data-page-slide]:not([data-page-slide="fade"]) .hub-view { position: relative; z-index: var(--z-page); min-height: 100dvh; }
+  :root[data-page-slide="back"] .page-ghost { z-index: var(--z-ghost-back); }
+  /* `clip` (bukan hidden) agar topbar sticky tetap menempel dan dokumen tak melebar saat isi di luar layar. */
+  :root[data-page-slide] .main-shell { overflow-x: clip; }
+
+  /* Pindah tab: bersebelahan, tanpa redup/bayangan. */
+  :root[data-page-slide="tab-forward"] .hub-view { animation: page-in-from-right var(--dur-page) var(--ease-page) both; }
+  :root[data-page-slide="tab-forward"] .page-ghost { animation: page-out-to-left var(--dur-page) var(--ease-page) both; }
+  :root[data-page-slide="tab-back"] .hub-view { animation: page-in-from-left var(--dur-page) var(--ease-page) both; }
+  :root[data-page-slide="tab-back"] .page-ghost { animation: page-out-to-right var(--dur-page) var(--ease-page) both; }
+
+  /* Halaman di dalam halaman utama: bertumpuk ala iOS. */
+  :root[data-page-slide="forward"] .hub-view { animation: page-in-from-right var(--dur-page) var(--ease-page) both; box-shadow: var(--slide-edge); }
+  :root[data-page-slide="forward"] .page-ghost { animation: page-under-to-left var(--dur-page) var(--ease-page) both; }
+  :root[data-page-slide="back"] .hub-view { animation: page-under-from-left var(--dur-page) var(--ease-page) both; }
+  :root[data-page-slide="back"] .page-ghost { animation: page-out-to-right var(--dur-page) var(--ease-page) both; box-shadow: var(--slide-edge); }
+  :root[data-page-slide="fade"] .hub-view { animation: page-fade-in var(--dur-base) var(--ease-out) both; }
+
+  :root:is([data-page-slide="forward"], [data-page-slide="tab-forward"]) .topbar-title { animation: title-in-from-right var(--dur-page) var(--ease-page) both; }
+  :root:is([data-page-slide="back"], [data-page-slide="tab-back"]) .topbar-title { animation: title-in-from-left var(--dur-page) var(--ease-page) both; }
+  :root[data-page-slide="fade"] .topbar-title { animation: title-fade-in var(--dur-base) var(--ease-out) both; }
+
+  /* Hanya transform/filter/opacity (murah untuk GPU); halaman tetap pekat. Geser penuh 100vw agar mulai/berakhir di luar layar. */
+  @keyframes page-in-from-right { from { transform: translateX(100vw); } to { transform: none; } }
+  @keyframes page-in-from-left { from { transform: translateX(-100vw); } to { transform: none; } }
+  @keyframes page-out-to-left { from { transform: none; } to { transform: translateX(-100vw); } }
+  @keyframes page-out-to-right { from { transform: none; } to { transform: translateX(100vw); } }
+  @keyframes page-under-to-left { from { transform: none; filter: none; } to { transform: translateX(var(--page-parallax)); filter: brightness(0.94); } }
+  @keyframes page-under-from-left { from { transform: translateX(var(--page-parallax)); filter: brightness(0.94); } to { transform: none; filter: none; } }
+  @keyframes page-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes title-in-from-right { from { opacity: 0; transform: translateX(var(--title-shift)); } to { opacity: 1; transform: none; } }
+  @keyframes title-in-from-left { from { opacity: 0; transform: translateX(calc(-1 * var(--title-shift))); } to { opacity: 1; transform: none; } }
+  @keyframes title-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-page-slide] .hub-view, :root[data-page-slide] .topbar-title, .page-ghost { animation: none; }
+  }
+}

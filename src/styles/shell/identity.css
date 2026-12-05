@@ -1,0 +1,24 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  /* Logo kata platform: tanda "S + toga" + tulisan; warna merek tetap (tidak ikut tema sekolah). */
+  .brand { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; font-family: var(--font-brand); font-size: var(--text-2xl); font-weight: var(--weight-bold); letter-spacing: var(--tracking-tight); line-height: 1; white-space: nowrap; color: var(--brand-ink); }
+  .brand-hub { color: var(--brand-hub); }
+  .brand-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .brand-long { font-size: var(--text-lg); }
+  .brand-logo { display: inline-block; flex: none; width: 42px; height: 42px; background: url("/brand/mark.webp") center / contain no-repeat; }
+  .brand-logo.custom { background: none; object-fit: contain; }
+  .brand-mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--logo); color: var(--on-logo); }
+  /* Logo sekolah di topbar HP menggantikan tanda platform (variabel dipasang appearanceBoot / applyAppearance). */
+  :root[data-school-logo] .topbar-mark .brand-logo:not(.custom) { background-image: var(--school-logo); }
+  .sidebar-head { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); }
+  .sidebar-caption { color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .school-switcher { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: var(--border-w) solid var(--border-2); border-radius: var(--radius-md); background: var(--surface-1); text-align: left; }
+  .school-switcher:hover { background: var(--surface-2); }
+  .school-switcher > span { display: flex; flex-direction: column; min-width: 0; }
+  .school-switcher small { color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-semibold); }
+  .school-switcher strong { font-size: var(--text-sm); line-height: var(--leading-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .school-options { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .school-option { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); width: 100%; min-height: var(--tap-min); padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); text-align: left; }
+  .school-option:hover { background: var(--primary-soft); border-color: var(--primary-line); }
+  .school-option small { color: var(--text-3); font-size: var(--text-sm); }
+}
