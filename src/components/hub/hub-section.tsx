@@ -7,7 +7,7 @@ import { Dashboard } from "./dashboard";
 import { HubLink } from "./hub-link";
 import { Icon } from "./icon";
 import { StudentHome } from "./student-home";
-import { ThemeSettings } from "./theme-settings";
+import { IdentitySettings } from "./identity/identity-settings";
 import { Workspace } from "./workspace";
 import { AcademicsPage } from "./academics/academics-page";
 import { AttendancePage } from "./attendance/attendance-page";
@@ -27,7 +27,7 @@ import { SppAnalyticsPage } from "./spp/spp-analytics-page";
 /** Halaman khusus per kunci modul; modul lain memakai Workspace generik berbasis katalog. */
 const DEDICATED: Record<string, (module: Module) => ReactNode> = {
   "my-attendance": () => <AttendancePage />,
-  "school-theme": () => <ThemeSettings />,
+  "school-theme": () => <IdentitySettings />,
   attendance: module => <AttendanceMonitorPage module={module} />,
   academics: module => <AcademicsPage module={module} />,
   campaigns: module => <CampaignsPage module={module} />,
