@@ -26,6 +26,7 @@ test("konfigurasi bernama sesuai rencana", () => {
     AD_IMPRESSION: { limit: 30, windowMs: MIN },
     EXPORT: { limit: 30, windowMs: 10 * MIN },
     WEB_PUSH: { limit: 20, windowMs: 10 * MIN },
+    PUBLIC_SCHOOL: { limit: 600, windowMs: MIN },
   };
   assert.deepEqual(RATE_LIMITS, expected);
 });

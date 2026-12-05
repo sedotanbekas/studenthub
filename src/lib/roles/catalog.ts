@@ -41,6 +41,8 @@ export const PERMISSION_CATALOG = {
   "schools.settings.update": p("Beranda & sekolah", "Ubah pengaturan sekolah", "Jam absen, hari sekolah, dan pengingat absen."),
   "schools.theme.read": p("Beranda & sekolah", "Lihat tema sekolah", "Warna tema sekolah."),
   "schools.theme.update": p("Beranda & sekolah", "Ubah tema sekolah", "Mengganti warna tema untuk seluruh admin & siswa sekolah."),
+  "schools.identity.read": p("Beranda & sekolah", "Lihat identitas sekolah", "Nama tampilan, logo, bentuk, dan huruf sekolah."),
+  "schools.identity.update": p("Beranda & sekolah", "Ubah identitas sekolah", "Mengganti nama tampilan, logo, bentuk, kepadatan, dan huruf (khusus admin utama)."),
   "schools.manage": p("Beranda & sekolah", "Kelola semua sekolah", "Daftarkan sekolah, lokasi & geofence, rekening SPP, aktif/nonaktif."),
   "students.read": p("Siswa", "Lihat data siswa", "Daftar & detail siswa beserta data keluarga."),
   "students.manage": p("Siswa", "Kelola siswa", "Tambah, ubah, aktifkan, pindahkan, dan reset kata sandi siswa."),

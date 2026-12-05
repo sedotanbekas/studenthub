@@ -4,6 +4,7 @@ import { prisma, type Tx } from "@/lib/db";
 import { notFound } from "@/lib/http/errors";
 import type { SchoolScope } from "@/lib/tenant/scope";
 import { lockKey, withTx } from "@/lib/tx";
+import { invalidatePublicSchools } from "./public-school-service";
 import { SCHOOL_NOT_FOUND_MESSAGE } from "./queries";
 import { schoolConfigLockKey } from "./service";
 import { EMPTY_STORED_THEME, SCHOOL_THEME_SELECT, storedThemeOf, toSchoolThemeDto, toThemeAudit, toThemeColumns } from "./theme-dto";
@@ -47,11 +48,13 @@ async function replaceTheme(tx: Tx, schoolId: string, next: StoredTheme, auditAc
 /** PUT: ganti utuh palet (warna sudah dinormalkan `#rrggbb` huruf kecil oleh skema). Audit `school.theme_update`. */
 export async function updateSchoolTheme(scope: SchoolScope, input: UpdateSchoolThemeInput, ctx: ActionContext): Promise<SchoolThemeDto> {
   await withTx((tx) => replaceTheme(tx, scope.schoolId, storedFromInput(input), "school.theme_update", ctx));
+  invalidatePublicSchools();
   return getSchoolTheme(scope);
 }
 
 /** DELETE: kembali ke tema bawaan (semua kolom NULL). Audit `school.theme_reset`; sudah bawaan -> no-op. */
 export async function resetSchoolTheme(scope: SchoolScope, ctx: ActionContext): Promise<SchoolThemeDto> {
   await withTx((tx) => replaceTheme(tx, scope.schoolId, EMPTY_STORED_THEME, "school.theme_reset", ctx));
+  invalidatePublicSchools();
   return getSchoolTheme(scope);
 }

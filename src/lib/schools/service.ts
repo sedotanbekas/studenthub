@@ -10,6 +10,7 @@ import type { SchoolScope } from "@/lib/tenant/scope";
 import { lockKey, withTx } from "@/lib/tx";
 import { SCHOOL_INCLUDE, toSnapshot } from "./dto";
 import { educationLevelChangeViolation } from "./education-level";
+import { invalidatePublicSchools } from "./public-school-service";
 import { getPlatformSchoolDetail, getSchoolDto, SCHOOL_NOT_FOUND_MESSAGE } from "./queries";
 import {
   DEFAULT_SCHOOL_CONFIG,
@@ -94,6 +95,7 @@ export async function createSchool(input: CreateSchoolInput, ctx: ActionContext)
     await writeAudit(tx, { action: "school.create", entityType: "School", entityId: created.id, schoolId: created.id, after: snapshot }, ctx);
     return created.id;
   }).catch(mapNpsnRace);
+  invalidatePublicSchools();
   return getPlatformSchoolDetail(id);
 }
 
@@ -163,6 +165,7 @@ export async function updateSchool(schoolId: string, patch: UpdateSchoolInput, c
     });
     await notifySchoolAdmins(tx, schoolId, event, ctx);
   }).catch(mapNpsnRace);
+  invalidatePublicSchools();
   return getPlatformSchoolDetail(schoolId);
 }
 
@@ -200,7 +203,7 @@ export async function deactivateSchool(
   reason: string,
   ctx: ActionContext,
 ): Promise<{ id: string; isActive: boolean; revokedSessions: number }> {
-  return withTx(async (tx) => {
+  const result = await withTx(async (tx) => {
     const updated = await tx.school.updateMany({ where: { id: schoolId, isActive: true }, data: { isActive: false } });
     if (updated.count === 0) {
       await assertSchoolExists(tx, schoolId);
@@ -214,11 +217,13 @@ export async function deactivateSchool(
     );
     return { id: schoolId, isActive: false, revokedSessions };
   });
+  invalidatePublicSchools();
+  return result;
 }
 
 /** Aktifkan kembali sekolah; pengguna sekolah perlu login ulang. */
 export async function reactivateSchool(schoolId: string, ctx: ActionContext): Promise<{ id: string; isActive: boolean }> {
-  return withTx(async (tx) => {
+  const result = await withTx(async (tx) => {
     const updated = await tx.school.updateMany({ where: { id: schoolId, isActive: false }, data: { isActive: true } });
     if (updated.count === 0) {
       await assertSchoolExists(tx, schoolId);
@@ -231,4 +236,6 @@ export async function reactivateSchool(schoolId: string, ctx: ActionContext): Pr
     );
     return { id: schoolId, isActive: true };
   });
+  invalidatePublicSchools();
+  return result;
 }

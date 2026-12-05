@@ -1,6 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { resetAllLimiters } from "@/lib/http/rate-limits";
+import { resolveIdentity } from "@/lib/schools/identity-rules";
 import { DEFAULT_THEME } from "@/lib/schools/theme-rules";
 import { createSessionToken } from "../helpers/auth";
 import { disconnect } from "../helpers/db";
@@ -53,6 +54,8 @@ test("siswa: data sekolah, siswa (kelas), izin; tanpa sponsor", async () => {
     name: schoolName,
     timezone: "WITA",
     theme: { preset: "nusantara", ...DEFAULT_THEME, isCustom: false, updatedAt: null },
+    identity: { ...resolveIdentity(null, schoolName), logoUrl: null },
+    loginPath: null,
   });
   assert.deepEqual(data.student, { id: student.id, nisn: student.nisn, nis: student.nis, status: "ACTIVE", className });
   assert.equal(data.sponsor, null);

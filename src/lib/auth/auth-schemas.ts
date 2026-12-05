@@ -13,6 +13,7 @@ import {
   USER_ROLES,
 } from "./constants";
 import { classifyIdentifier } from "./identifier";
+import { meSchoolIdentitySchema } from "@/lib/schools/identity-schemas";
 import { schoolThemeSchema } from "@/lib/schools/theme-schemas";
 
 /** Skema zod domain auth: body request (strictObject) dan respons (dipakai kontrak + OpenAPI). */
@@ -152,6 +153,10 @@ export const meSchema = z
         timezone: z.enum(TIMEZONES),
         /** Komponen SchoolTheme (selalu terisi; tema bawaan bila belum diatur admin). */
         theme: schoolThemeSchema,
+        /** Identitas tampilan (nama, tagline, bentuk, kepadatan, huruf, logo); bawaan bila belum diatur. */
+        identity: meSchoolIdentitySchema,
+        /** Halaman masuk sekolah `/s/<NPSN>`; null bila sekolah belum ber-NPSN. */
+        loginPath: z.string().nullable(),
       })
       .nullable(),
     student: z
