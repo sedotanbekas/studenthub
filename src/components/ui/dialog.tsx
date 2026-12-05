@@ -53,6 +53,8 @@ export function Dialog({ title, eyebrow, onClose, busy = false, size = "md", var
   // Esc ganda Chrome menutup dialog tanpa `cancel`: saat sibuk buka lagi, selain itu tutup lewat pemanggil.
   const onNativeClose = (e: SyntheticEvent<HTMLDialogElement>) => {
     if (!isOwnDialogCancel(e)) return;
+    // Close basi (cleanup StrictMode dev menutup lalu mount ulang membuka lagi): dialog sudah terbuka = abaikan.
+    if (ref.current?.open) return;
     if (busy) ref.current?.showModal();
     else onClose();
   };
