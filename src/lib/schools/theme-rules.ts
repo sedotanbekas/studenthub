@@ -41,6 +41,9 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
 
 const WHITE = "#ffffff";
 const BLACK = "#000000";
+/** Kanvas halaman (= token --n-50); teks aksen juga harus terbaca di atasnya. */
+const CANVAS = "#f8fafc";
+export const THEME_CANVAS = CANVAS;
 /** Warna teks gelap aplikasi (--ink). */
 const INK = "#0b1220";
 /** Kontras minimal teks isi (WCAG AA). */
@@ -127,6 +130,16 @@ export function sameTheme(a: SchoolThemeColors, b: SchoolThemeColors): boolean {
   return THEME_KEYS.every(key => normalizeHex(a[key]) === normalizeHex(b[key]));
 }
 
+function pressOf(surface: string, onSurface: string): string {
+  return onSurface === WHITE ? mixHex(surface, BLACK, 0.24) : mixHex(surface, WHITE, 0.32);
+}
+
+/** Teks aksen: >= 7:1 di putih, >= 4.5:1 di kanvas (dan, bila diberi, di atas latar lembutnya). */
+function accentInk(color: string, soft?: string): string {
+  const ink = inkFor(inkFor(color, WHITE, INK_CONTRAST), CANVAS, TEXT_CONTRAST);
+  return soft && contrastRatio(ink, soft) < TEXT_CONTRAST ? inkFor(ink, soft, TEXT_CONTRAST) : ink;
+}
+
 function hoverOf(surface: string, onSurface: string): string {
   return onSurface === WHITE ? mixHex(surface, BLACK, 0.14) : mixHex(surface, WHITE, 0.2);
 }
@@ -153,16 +166,18 @@ export function themeVariables(theme: SchoolThemeColors): Record<string, string>
   const onBanner = readableText(banner);
   const logo = surfaceColor(t.logoColor);
   const bannerEnd = bannerPartner(banner, onBanner, primary);
+  const primarySoft = mixHex(t.primaryColor, WHITE, 0.88);
   return {
     "--primary": primary,
     "--primary-hover": hoverOf(primary, onPrimary),
-    "--primary-ink": inkFor(t.primaryColor, WHITE, INK_CONTRAST),
-    "--primary-line": inkFor(t.primaryColor, WHITE, LINE_CONTRAST),
-    "--primary-soft": mixHex(t.primaryColor, WHITE, 0.88),
+    "--primary-press": pressOf(primary, onPrimary),
+    "--primary-ink": accentInk(t.primaryColor, primarySoft),
+    "--primary-line": inkFor(t.primaryColor, CANVAS, LINE_CONTRAST),
+    "--primary-soft": primarySoft,
     "--on-primary": onPrimary,
     "--secondary": secondary,
     "--secondary-soft": mixHex(t.secondaryColor, WHITE, 0.88),
-    "--secondary-ink": inkFor(t.secondaryColor, WHITE, INK_CONTRAST),
+    "--secondary-ink": accentInk(t.secondaryColor),
     "--on-secondary": readableText(secondary),
     "--banner": banner,
     "--banner-2": bannerEnd,

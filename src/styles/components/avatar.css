@@ -1,0 +1,20 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer components {
+  .avatar { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: var(--radius-md); background: var(--secondary); color: var(--on-secondary); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-heavy); flex-shrink: 0; }
+  .avatar.small { width: 40px; height: 40px; font-size: var(--text-xs); }
+  .avatar.large { width: 64px; height: 64px; font-size: var(--text-xl); }
+  .avatar.light { background: var(--surface-1); color: var(--primary-ink); }
+  .school-logo { display: inline-block; flex: none; object-fit: contain; border-radius: var(--radius-md); }
+  .school-logo.monogram { display: inline-grid; place-items: center; width: 48px; height: 48px; background: var(--logo); color: var(--on-logo); font-size: var(--text-md); line-height: var(--leading-md); font-weight: var(--weight-heavy); }
+  .school-logo.monogram[data-size="32"] { width: 32px; height: 32px; font-size: var(--text-xs); }
+  .school-logo.monogram[data-size="64"] { width: 64px; height: 64px; font-size: var(--text-xl); }
+  .school-logo.monogram[data-size="96"] { width: 96px; height: 96px; font-size: var(--text-3xl); }
+  .school-logo.monogram[data-size="128"] { width: 128px; height: 128px; font-size: var(--text-4xl); }
+  .identity-strip { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+  .identity-strip > span { display: flex; flex-direction: column; min-width: 0; }
+  .identity-strip strong { font-family: var(--font-heading); font-weight: var(--weight-heading); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .identity-strip small { color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-xs); }
+  .provider-credit { margin: 0; color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-xs); }
+  .provider-credit.on-banner { color: var(--on-banner-muted); }
+  .brand-word { font-family: var(--font-brand); font-weight: var(--weight-bold); color: inherit; }
+}
