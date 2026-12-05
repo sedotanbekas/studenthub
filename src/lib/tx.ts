@@ -12,6 +12,7 @@ import { log } from "./log";
  *   penyesuaian) mengunci baris Sponsor PALING AWAL (src/lib/sponsors/ledger.ts).
  *   Notification & AuditLog selalu ditulis TERAKHIR.
  *   Login: AppLock user -> Student -> User -> AuthSession -> LoginEvent (riwayat masuk super admin).
+ *   Identitas sekolah: AppLock school-config -> SchoolIdentity -> SchoolLogo -> AuditLog (sama dengan tema: kunci school-config).
  *   Preferensi notifikasi (N2): AppLock user -> NotificationMute -> AuditLog.
  *   Web Push (N3): AppLock user -> (User lewat FK) -> AuthSession -> WebPushSubscription; pencabutan sesi menghapus
  *   langganan SETELAH AuthSession diperbarui.
