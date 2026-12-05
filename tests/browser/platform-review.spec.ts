@@ -16,7 +16,7 @@ test("moderasi iklan: antrean 2 iklan, detail dengan banner & pratinjau, tolak b
   page.on("pageerror", e => errors.push(e.message));
   await demoSuperAdmin(page);
   await page.goto("/hub/ad-review");
-  await expect(page.getByRole("heading", { level: 1, name: "Moderasi iklan" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Tinjauan iklan" })).toBeVisible();
   await expect(page.getByRole("radio", { name: "Menunggu tinjauan (2)" })).toHaveAttribute("aria-checked", "true");
   const queue = page.getByRole("list", { name: "Antrean iklan" });
   await expect(queue.getByRole("listitem")).toHaveCount(2);
@@ -80,7 +80,7 @@ test("moderasi iklan: setujui memakai konfirmasi ringan; iklan tayang bisa ditur
 test("verifikasi top-up: bukti transfer besar, setujui wajib centang nominal sesuai", async ({ page }) => {
   await demoSuperAdmin(page);
   await page.goto("/hub/topups");
-  await expect(page.getByRole("heading", { level: 1, name: "Verifikasi top-up" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Tinjauan top-up" })).toBeVisible();
   const queue = page.getByRole("list", { name: "Antrean top-up" });
   await expect(queue.getByRole("listitem")).toHaveCount(2);
   const detail = page.getByRole("region", { name: "Detail top-up" });

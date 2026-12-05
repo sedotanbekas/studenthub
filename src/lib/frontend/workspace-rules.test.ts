@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { operations } from "./catalog";
 import type { Operation } from "./types";
 import { modulesFor } from "./modules";
-import { ACTION_LABELS, detailBase, HIDDEN_VIEWS, isDangerAction, isHiddenField, NESTED_DETAIL_BASES, PANEL_OPERATIONS, pageActions, splitActions, VIEW_LABELS, viewsFor } from "./workspace-rules";
+import { ACTION_LABELS, detailBase, HIDDEN_VIEWS, IMMEDIATE_ACTIONS, IMMEDIATE_SUCCESS, isDangerAction, isDirty, isHiddenField, keepsResultView, NESTED_DETAIL_BASES, PANEL_OPERATIONS, pageActions, quickFilterFor, runsImmediately, splitActions, VIEW_LABELS, viewsFor } from "./workspace-rules";
 
 const op = (id: string, method: string, path: string): Operation => ({ id, method, path, title: id, action: "", parameters: [], multipart: false });
 
@@ -116,4 +116,76 @@ test("operasi berkartu sendiri (pengingat absen, N5) bukan tab maupun tombol hal
   assert.deepEqual(viewsFor(ops, "getSchoolProfile").map((v) => v.id), ["getSchoolProfile"]);
   assert.deepEqual(pageActions(ops, "/school/profile").secondary.map((a) => a.id), ["updateSchoolSettings"]);
   assert.ok(PANEL_OPERATIONS.has("getAttendanceReminderSettings"));
+});
+
+const byId = (id: string): Operation => {
+  const found = operations.find((o) => o.id === id);
+  assert.ok(found, id);
+  return found;
+};
+
+test("quickFilterFor: status/review ber-enum 2..5 nilai -> chip berlabel; selain itu null", () => {
+  const leave = quickFilterFor(byId("listSchoolLeaveRequests"));
+  assert.equal(leave?.param, "status");
+  assert.deepEqual(leave?.options.map((o) => o.value), ["PENDING", "APPROVED", "REJECTED", "CANCELLED", "ALL"]);
+  assert.equal(leave?.options[0]?.label, "Menunggu");
+  assert.equal(quickFilterFor(byId("listSchoolStudents")), null, "status tanpa enum");
+  assert.equal(quickFilterFor(byId("monitorAttendanceDaily")), null, "enum 6 nilai");
+  assert.equal(quickFilterFor(byId("monitorAttendanceAnomalies"))?.param, "review");
+  assert.equal(quickFilterFor(undefined), null);
+  assert.equal(quickFilterFor(op("x", "GET", "/x")), null);
+});
+
+test("runsImmediately: hanya aksi ringan reversibel; aksi bahaya tidak pernah langsung", () => {
+  for (const id of ["markNotificationRead", "markAllNotificationsRead", "activatePlatformUser", "reactivatePlatformSchool", "activateSchoolAdmin", "reactivateSponsor"]) {
+    assert.ok(IMMEDIATE_ACTIONS.has(id), id);
+    assert.equal(runsImmediately(byId(id)), true, id);
+    assert.ok(IMMEDIATE_SUCCESS[id]?.endsWith("."), `toast ${id}`);
+  }
+  assert.equal(runsImmediately(byId("createSchoolStudent")), false);
+  assert.equal(runsImmediately(byId("deactivatePlatformUser")), false);
+  assert.equal(runsImmediately({ ...byId("markNotificationRead"), method: "DELETE" }), false, "bahaya menang");
+  assert.equal(IMMEDIATE_SUCCESS.markAllNotificationsRead, "Semua notifikasi ditandai dibaca.");
+  assert.equal(IMMEDIATE_SUCCESS.markNotificationRead, "Notifikasi ditandai dibaca.");
+});
+
+test("keepsResultView: GET, rahasia bersarang, dan impor siswa mempertahankan hasil; lainnya tidak", () => {
+  assert.equal(keepsResultView(op("a", "GET", "/x"), { id: "1" }), true);
+  assert.equal(keepsResultView(op("a", "POST", "/x"), { id: "1" }), false);
+  assert.equal(keepsResultView(op("a", "POST", "/x"), { id: "1", user: { temporaryPassword: "abc" } }), true);
+  assert.equal(keepsResultView(op("a", "POST", "/x"), { list: [{ otpauthUri: "otpauth://" }] }), true);
+  assert.equal(keepsResultView(op("a", "POST", "/x"), { Secret: "x" }), true);
+  assert.equal(keepsResultView(op("a", "POST", "/x"), { apiToken: "x" }), true);
+  assert.equal(keepsResultView(op("a", "POST", "/x"), null), false);
+  assert.equal(keepsResultView(op("importSchoolStudents", "POST", "/school/students/import"), { created: 3 }), true);
+});
+
+test("isDirty: banding dalam; kosong, undefined, dan null setara", () => {
+  assert.equal(isDirty({ a: "" }, {}), false);
+  assert.equal(isDirty({ a: null }, { a: undefined }), false);
+  assert.equal(isDirty({}, {}), false);
+  assert.equal(isDirty({ a: 1 }, { a: 2 }), true);
+  assert.equal(isDirty({ a: 1 }, { a: 1 }), false);
+  assert.equal(isDirty({ a: "" }, { a: "x" }), true);
+  assert.equal(isDirty({ a: [1, 2] }, { a: [1, 2] }), false);
+  assert.equal(isDirty({ a: [1, 2] }, { a: [2, 1] }), true);
+  assert.equal(isDirty({ a: [1] }, { a: [1, 2] }), true);
+  assert.equal(isDirty({ a: { b: { c: "" } } }, { a: { b: {} } }), false);
+  assert.equal(isDirty({ a: { b: 1 } }, { a: { b: 2 } }), true);
+  assert.equal(isDirty({ a: false }, { a: undefined }), true, "false bukan kosong");
+  assert.equal(isDirty({ a: 0 }, {}), true, "0 bukan kosong");
+});
+
+test("istilah pensiun (6.1) tidak ada di label tombol & tampilan", () => {
+  assert.equal(ACTION_LABELS.createSchoolHoliday?.label, "Libur baru");
+  assert.equal(ACTION_LABELS.createNationalHoliday?.label, "Libur baru");
+  assert.equal(ACTION_LABELS.correctStudentAttendanceDay?.label, "Koreksi absensi");
+  assert.equal(ACTION_LABELS.createSchoolInvoice?.label, "Tagihan baru");
+  assert.equal(ACTION_LABELS.bulkCreateSchoolInvoices?.label, "Tagihan SPP massal");
+  assert.equal(VIEW_LABELS.listPlatformAuditLogs, "Riwayat aktivitas platform");
+  assert.equal(VIEW_LABELS.listNationalHolidays, "Kalender nasional");
+  assert.equal(VIEW_LABELS.listOwnReportCards, "Rapor");
+  assert.equal(VIEW_LABELS.getOwnStudentProfile, "Profil");
+  const all = [...Object.values(ACTION_LABELS).map((a) => a.label), ...Object.values(VIEW_LABELS)];
+  for (const retired of ["Audit platform", "Libur nasional", "Rapor saya", "Profil saya", "Tagihan saya", "Kalender sekolah", "Tema sekolah", "Data siswa"]) assert.ok(!all.includes(retired), retired);
 });

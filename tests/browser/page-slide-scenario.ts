@@ -52,8 +52,8 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   await waitIdle(page);
   await expect(page).toHaveURL(/\/hub\/my-reports$/);
 
-  // Tab tujuan di kiri (Rapor -> Absensi): isi baru masuk dari kiri, isi lama keluar ke kanan.
-  await tab(page, "Absensi").click();
+  // Tab tujuan di kiri (Rapor -> Kehadiran): isi baru masuk dari kiri, isi lama keluar ke kanan.
+  await tab(page, "Kehadiran").click();
   await waitMode(page, "tab-back");
   const left = await sample(page);
   expect(left.pageX).toBeLessThan(0);
@@ -62,7 +62,7 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   expect(left.overflowX).toBe(false);
   await waitIdle(page);
 
-  // Tombol kembali membalik langkah tab sebagai tab (Absensi -> Rapor: Rapor di kanan).
+  // Tombol kembali membalik langkah tab sebagai tab (Kehadiran -> Rapor: Rapor di kanan).
   await page.goBack();
   await waitMode(page, "tab-forward");
   await waitIdle(page);

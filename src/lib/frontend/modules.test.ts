@@ -31,7 +31,8 @@ test("resolveSection: beranda, modul milik peran, modul peran lain = tidak ditem
 test("tab bar HP: beranda + 3 tujuan utama per peran, semuanya modul milik peran itu", () => {
   const expected: Record<string, string[]> = {
     STUDENT: ["dashboard", "my-attendance", "my-reports", "my-billing"],
-    SCHOOL_ADMIN: ["dashboard", "students", "attendance", "billing"],
+    SCHOOL_ADMIN: ["dashboard", "attendance", "students", "billing"],
+    REGION_ADMIN: ["dashboard", "region-schools", "spp-analytics", "attendance"],
     SPONSOR: ["dashboard", "campaigns", "analytics", "balance"],
     SUPER_ADMIN: ["dashboard", "schools", "users", "sponsors"],
   };
@@ -104,4 +105,66 @@ test("RBAC: modul tanpa hak tersembunyi; daftar hak kosong (persona demo) = semu
   assert.equal(resolveSection("SCHOOL_ADMIN", true, "billing", limited).module?.key, "security");
   assert.ok(modulesFor("SUPER_ADMIN").some(m => m.key === "access-roles"));
   assert.equal(modulesFor("SCHOOL_ADMIN").some(m => m.key === "access-roles"), false);
+});
+
+const TITLES: Readonly<Record<string, string>> = {
+  students: "Siswa", attendance: "Kehadiran", academics: "Akademik", reports: "Rapor", billing: "Tagihan", "spp-analytics": "Analitik SPP",
+  announcements: "Pengumuman", calendar: "Kalender", "school-admins": "Admin & guru", "school-settings": "Pengaturan sekolah", "school-theme": "Identitas sekolah",
+  audit: "Riwayat aktivitas", schools: "Sekolah", users: "Pengguna", sponsors: "Sponsor", "ad-review": "Tinjauan iklan", topups: "Tinjauan top-up",
+  "national-calendar": "Kalender nasional", "platform-settings": "Pengaturan aplikasi", "platform-audit": "Riwayat aktivitas platform", "login-history": "Riwayat masuk",
+  "access-roles": "Peran & hak akses", "region-schools": "Sekolah wilayah", campaigns: "Kampanye", analytics: "Analitik", balance: "Saldo", company: "Profil perusahaan",
+  "my-attendance": "Kehadiran", "my-leave": "Izin & sakit", "my-reports": "Rapor", "my-billing": "Tagihan", "my-calendar": "Kalender", "my-profile": "Profil",
+  notifications: "Notifikasi", security: "Keamanan akun",
+};
+const ICONS: Readonly<Record<string, string>> = {
+  students: "graduation", attendance: "check", academics: "book", reports: "report", billing: "receipt", "spp-analytics": "chart", announcements: "megaphone",
+  calendar: "calendar", "school-admins": "key", "school-settings": "settings", "school-theme": "palette", audit: "history", schools: "school", users: "users",
+  sponsors: "heart", "ad-review": "image", topups: "banknote", "national-calendar": "calendar", "platform-settings": "settings", "platform-audit": "history",
+  "login-history": "log-in", "access-roles": "shield", "region-schools": "school", campaigns: "target", analytics: "chart", balance: "wallet", company: "building",
+  "my-attendance": "check", "my-leave": "clipboard", "my-reports": "report", "my-billing": "receipt", "my-calendar": "calendar", "my-profile": "user",
+  notifications: "bell", security: "lock",
+};
+const ALL_ROLES = ["SCHOOL_ADMIN", "SUPER_ADMIN", "SPONSOR", "STUDENT", "REGION_ADMIN"] as const;
+
+test("glosarium (6.2): judul & ikon tiap modul persis spesifikasi; istilah pensiun tidak muncul", () => {
+  const seen = new Set<string>();
+  for (const role of ALL_ROLES) for (const m of modulesFor(role)) {
+    seen.add(m.key);
+    assert.equal(m.title, TITLES[m.key], `judul ${m.key}`);
+    assert.equal(m.icon, ICONS[m.key], `ikon ${m.key}`);
+    assert.doesNotMatch(m.title, /saya$/i, m.key);
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(TITLES).sort());
+  const retired = ["Data siswa", "Rapor siswa", "Tagihan & pembayaran", "Kalender sekolah", "Kalender belajar", "Tema sekolah", "Audit platform", "Moderasi iklan", "Verifikasi top-up", "Libur nasional", "Absensi", "Kampanye saya", "Saldo & top-up", "Profil saya"];
+  for (const role of ALL_ROLES) for (const m of modulesFor(role)) assert.ok(!retired.includes(m.title), m.title);
+});
+
+test("kunci, URL (paths), dan primary modul tidak berubah; Identitas sekolah punya jalur /school/identity", () => {
+  const theme = modulesFor("SCHOOL_ADMIN").find(m => m.key === "school-theme")!;
+  assert.deepEqual(theme.paths, ["/school/theme", "/school/identity"]);
+  assert.equal(theme.primary, "getSchoolTheme");
+  assert.equal(modulesFor("STUDENT").find(m => m.key === "my-attendance")!.primary, "getOwnAttendanceToday");
+  assert.deepEqual(modulesFor("SPONSOR").find(m => m.key === "campaigns")!.paths, ["/sponsor/ads", "/sponsor/banners", "/sponsor/targeting"]);
+});
+
+test("grup lama per modul sesuai 6.2 dan modul tertaut hak identitas sekolah", async () => {
+  const { MODULE_ALT_ACTIONS } = await import("./modules");
+  assert.deepEqual(MODULE_ALT_ACTIONS["school-theme"], ["schools.identity.read"]);
+  const groupOf = (role: "STUDENT" | "SCHOOL_ADMIN" | "SUPER_ADMIN" | "SPONSOR", key: string) => modulesFor(role).find(m => m.key === key)?.group;
+  assert.equal(groupOf("STUDENT", "my-attendance"), "BELAJAR");
+  assert.equal(groupOf("STUDENT", "my-profile"), "AKUN");
+  assert.equal(groupOf("SCHOOL_ADMIN", "attendance"), "HARIAN");
+  assert.equal(groupOf("SCHOOL_ADMIN", "billing"), "KEUANGAN");
+  assert.equal(groupOf("SUPER_ADMIN", "ad-review"), "TINJAUAN");
+  assert.equal(groupOf("SUPER_ADMIN", "platform-audit"), "PEMANTAUAN");
+  assert.equal(groupOf("SPONSOR", "balance"), "IKLAN");
+});
+
+test("tab bar: label persis 6.2 per peran", () => {
+  const labels = (role: "STUDENT" | "SCHOOL_ADMIN" | "SPONSOR" | "SUPER_ADMIN" | "REGION_ADMIN") => tabItems(role).map(t => t.label);
+  assert.deepEqual(labels("STUDENT"), ["Beranda", "Kehadiran", "Rapor", "Tagihan"]);
+  assert.deepEqual(labels("SCHOOL_ADMIN"), ["Beranda", "Kehadiran", "Siswa", "Tagihan"]);
+  assert.deepEqual(labels("SPONSOR"), ["Beranda", "Kampanye", "Analitik", "Saldo"]);
+  assert.deepEqual(labels("SUPER_ADMIN"), ["Beranda", "Sekolah", "Pengguna", "Sponsor"]);
+  assert.deepEqual(labels("REGION_ADMIN"), ["Beranda", "Sekolah", "SPP", "Kehadiran"]);
 });

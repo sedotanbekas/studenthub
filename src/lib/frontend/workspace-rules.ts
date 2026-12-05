@@ -1,3 +1,4 @@
+import { display } from "./format";
 import type { Operation } from "./types";
 
 /**
@@ -18,8 +19,8 @@ export const ACTION_LABELS: Readonly<Record<string, ActionText>> = {
   createSchoolStudent: { label: "Siswa baru" },
   createSchoolInvoice: { label: "Tagihan baru" },
   createSchoolAnnouncement: { label: "Pengumuman baru" },
-  createSchoolHoliday: { label: "Libur sekolah baru" },
-  createNationalHoliday: { label: "Libur nasional baru" },
+  createSchoolHoliday: { label: "Libur baru" },
+  createNationalHoliday: { label: "Libur baru" },
   createPlatformSchool: { label: "Sekolah baru" },
   createPlatformUser: { label: "Pengguna baru" },
   createSchoolAdmin: { label: "Akun admin baru", hint: "Untuk guru/wali kelas; masuk dengan email, kata sandi sementara tampil sekali." },
@@ -51,7 +52,7 @@ export const ACTION_LABELS: Readonly<Record<string, ActionText>> = {
   upsertReportCardGrades: { label: "Isi nilai per kelas", hint: "Masukkan nilai satu mapel untuk satu kelas sekaligus." },
   publishReportCards: { label: "Terbitkan rapor kelas", hint: "Rapor yang nilainya lengkap terbit dan bisa dilihat siswa." },
   unpublishReportCards: { label: "Tarik terbit rapor", hint: "Kembalikan rapor satu kelas ke draf untuk diperbaiki." },
-  correctStudentAttendanceDay: { label: "Koreksi absensi siswa", hint: "Ubah status absensi satu siswa pada satu tanggal (tercatat di riwayat)." },
+  correctStudentAttendanceDay: { label: "Koreksi absensi", hint: "Ubah status absensi satu siswa pada satu tanggal (tercatat di riwayat)." },
   monitorStudentAttendanceMonth: { label: "Riwayat bulanan siswa", hint: "Status absensi satu siswa sepanjang satu bulan." },
   monitorAttendanceStudentTrend: { label: "Tren kehadiran siswa", hint: "Persentase kehadiran satu siswa per bulan." },
   monitorAttendanceClassTrend: { label: "Tren kehadiran kelas", hint: "Kehadiran harian satu kelas." },
@@ -113,18 +114,18 @@ export const VIEW_LABELS: Readonly<Record<string, string>> = {
   listPlatformSchools: "Daftar sekolah",
   listPlatformUsers: "Daftar pengguna",
   listSponsors: "Daftar sponsor",
-  listNationalHolidays: "Libur nasional",
+  listNationalHolidays: "Kalender nasional",
   getAdSettings: "Pengaturan iklan",
   getAttendanceTestMode: "Mode uji absensi",
-  listPlatformAuditLogs: "Audit platform",
+  listPlatformAuditLogs: "Riwayat aktivitas platform",
   listLoginHistory: "Riwayat masuk",
   getOwnSponsorProfile: "Profil perusahaan",
   listOwnLeaveRequests: "Pengajuan saya",
-  listOwnReportCards: "Rapor saya",
+  listOwnReportCards: "Rapor",
   listOwnInvoices: "Tagihan",
   getOwnPaymentInfo: "Rekening sekolah",
   getStudentCalendar: "Kalender",
-  getOwnStudentProfile: "Profil saya",
+  getOwnStudentProfile: "Profil",
   monitorAttendanceDaily: "Harian",
   monitorAttendanceRecap: "Rekap kelas",
   monitorAttendanceAnomalies: "Perlu ditinjau",
@@ -229,3 +230,73 @@ export const VIEW_COLUMNS: Readonly<Record<string, readonly string[]>> = {
   "/platform/sponsors": ["companyName", "contactEmail", "status", "balance", "pendingAdReviews"],
   "/me/sessions": ["deviceName", "platform", "lastUsedAt", "isCurrent"],
 };
+
+/** Chip pintas di atas tabel: satu parameter status/review ber-enum kecil. */
+export interface QuickFilter {
+  readonly param: string;
+  readonly options: readonly { readonly value: string; readonly label: string }[];
+}
+
+const QUICK_FILTER_PARAMS: readonly string[] = ["status", "review"];
+const QUICK_FILTER_MIN = 2;
+const QUICK_FILTER_MAX = 5;
+
+/** Parameter query "status" (atau "review") ber-enum 2..5 nilai -> chip berlabel; selain itu null. */
+export function quickFilterFor(view: Operation | undefined): QuickFilter | null {
+  if (!view) return null;
+  for (const name of QUICK_FILTER_PARAMS) {
+    const values = view.parameters.find((p) => p.name === name && p.in === "query")?.schema.enum;
+    if (values && values.length >= QUICK_FILTER_MIN && values.length <= QUICK_FILTER_MAX) {
+      return { param: name, options: values.map((value) => ({ value: String(value), label: display(value, name) })) };
+    }
+  }
+  return null;
+}
+
+/** Aksi ringan yang bisa dibatalkan/diulang tanpa formulir: langsung jalan, hasilnya toast. */
+export const IMMEDIATE_ACTIONS: ReadonlySet<string> = new Set([
+  "markNotificationRead", "markAllNotificationsRead", "activatePlatformUser", "reactivatePlatformSchool", "activateSchoolAdmin", "reactivateSponsor",
+]);
+
+/** Toast sukses aksi langsung (kalimat lampau + akibat). */
+export const IMMEDIATE_SUCCESS: Readonly<Record<string, string>> = {
+  markAllNotificationsRead: "Semua notifikasi ditandai dibaca.",
+  markNotificationRead: "Notifikasi ditandai dibaca.",
+  activatePlatformUser: "Akun diaktifkan kembali.",
+  reactivatePlatformSchool: "Sekolah diaktifkan kembali.",
+  activateSchoolAdmin: "Akun admin diaktifkan kembali.",
+  reactivateSponsor: "Sponsor diaktifkan kembali.",
+};
+
+/** Jalan tanpa dialog bila aksinya ringan DAN bukan aksi bahaya. */
+export const runsImmediately = (op: Operation): boolean => IMMEDIATE_ACTIONS.has(op.id) && !isDangerAction(op);
+
+const SECRET_KEY = /password|secret|otpauth|token/i;
+const MAX_SCAN_DEPTH = 8;
+
+function hasSecretKey(value: unknown, depth: number): boolean {
+  if (depth > MAX_SCAN_DEPTH || value === null || typeof value !== "object") return false;
+  if (Array.isArray(value)) return value.some((item) => hasSecretKey(item, depth + 1));
+  return Object.entries(value).some(([key, inner]) => SECRET_KEY.test(key) || hasSecretKey(inner, depth + 1));
+}
+
+/** Hasil tetap tampil di dialog (bukan ditutup + toast): GET, respons berisi rahasia sekali-tampil, atau impor siswa. */
+export function keepsResultView(op: Operation, data: unknown): boolean {
+  return op.method === "GET" || op.id === "importSchoolStudents" || hasSecretKey(data, 0);
+}
+
+const isBlank = (value: unknown): boolean => value === undefined || value === null || value === "";
+
+function sameValue(a: unknown, b: unknown): boolean {
+  if (isBlank(a) || isBlank(b)) return isBlank(a) && isBlank(b);
+  if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((item, i) => sameValue(item, b[i]));
+  if (typeof a === "object" && typeof b === "object") {
+    const left = a as Record<string, unknown>;
+    const right = b as Record<string, unknown>;
+    return [...new Set([...Object.keys(left), ...Object.keys(right)])].every((key) => sameValue(left[key], right[key]));
+  }
+  return a === b;
+}
+
+/** Ada isian yang berubah dari nilai awal? Banding dalam; "" setara undefined dan null. */
+export const isDirty = (initial: Readonly<Record<string, unknown>>, current: Readonly<Record<string, unknown>>): boolean => !sameValue(initial, current);
