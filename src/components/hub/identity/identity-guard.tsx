@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
@@ -47,15 +47,8 @@ export function useUnsavedGuard(dirty: boolean) {
 
 interface UnsavedDialogProps { readonly onStay: () => void; readonly onLeave: () => void }
 
-/** Jendela (ms) setelah dibuka tempat event `close` susulan dari simulasi unmount StrictMode (dev) diabaikan. */
-const STRICT_MODE_CLOSE_WINDOW_MS = 150;
-
 export function UnsavedDialog({ onStay, onLeave }: UnsavedDialogProps) {
-  const openedAt = useRef(0);
-  useLayoutEffect(() => { openedAt.current = performance.now(); }, []);
-  // Dialog (ui) memanggil onClose untuk event native `close`; di dev StrictMode event itu datang tepat setelah dibuka.
-  const onClose = () => { if (performance.now() - openedAt.current > STRICT_MODE_CLOSE_WINDOW_MS) onStay(); };
-  return <Dialog title="Buang perubahan?" role="alertdialog" size="md" onClose={onClose}>
+  return <Dialog title="Buang perubahan?" role="alertdialog" size="md" onClose={onStay}>
     <DialogBody><p>Isian yang belum disimpan akan hilang.</p></DialogBody>
     <DialogFooter>
       <Button autoFocus onClick={onStay}>Kembali mengisi</Button>

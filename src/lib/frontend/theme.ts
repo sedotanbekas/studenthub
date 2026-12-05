@@ -18,25 +18,10 @@ interface KeyValueStorage {
   removeItem(key: string): void;
 }
 
-/** Pasangan [token, nilai]; nilai null = hapus token (kembali ke bawaan CSS). */
-export function themeStyleEntries(theme: SchoolThemeColors | null): [string, string | null][] {
-  const vars = theme ? themeVariables(resolveTheme(theme)) : null;
-  return THEME_VARIABLE_NAMES.map(name => [name, vars?.[name] ?? null]);
-}
-
 function setThemeColorMeta(content: string): void {
   let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.append(meta); }
   meta.content = content;
-}
-
-export function applyTheme(theme: SchoolThemeColors | null): void {
-  const root = document.documentElement;
-  for (const [name, value] of themeStyleEntries(theme)) {
-    if (value) root.style.setProperty(name, value);
-    else root.style.removeProperty(name);
-  }
-  setThemeColorMeta(themeVariables(theme ? resolveTheme(theme) : DEFAULT_THEME)[BANNER_VARIABLE]!);
 }
 
 export interface AppearanceEntries {

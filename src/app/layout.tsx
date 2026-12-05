@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   // Ikon bawaan lewat metadata (bukan berkas app/icon.png yang selalu menang): /hub menggantinya dengan logo unggahan.
   icons: { icon: [{ url: "/brand/icon-96.png", type: "image/png", sizes: "96x96" }], apple: [{ url: "/brand/apple-icon-180.png", sizes: "180x180" }] },
 };
-/** theme-color dikelola saat runtime oleh applyTheme (warna banner tema sekolah), bukan di sini. */
+/** theme-color dikelola saat runtime oleh applyAppearance (warna banner tema sekolah), bukan di sini. */
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Skrip boot (app/(shell)/layout.tsx) memasang data-splash, warna splash, dan tampilan sekolah di <html> sebelum hidrasi.
