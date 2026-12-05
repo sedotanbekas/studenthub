@@ -60,7 +60,7 @@ export function authorize(principal: Principal, action: Action): void {
     throw forbidden("IMPERSONATION_FORBIDDEN", "Tidak tersedia saat Masuk sebagai: keamanan akun hanya bisa diubah pemiliknya.");
   }
   if (rule.primarySchoolAdminOnly && principal.role === "SCHOOL_ADMIN" && !principal.isPrimarySchoolAdmin) {
-    throw forbidden("PRIMARY_ADMIN_ONLY", "Hanya admin utama sekolah yang dapat mengelola akun admin.");
+    throw forbidden("PRIMARY_ADMIN_ONLY", "Hanya admin utama sekolah yang dapat melakukan aksi ini.");
   }
   if (principal.mustChangePassword && !rule.allowDuringPasswordChange) {
     throw forbidden("PASSWORD_CHANGE_REQUIRED", "Ganti kata sandi Anda terlebih dahulu.");

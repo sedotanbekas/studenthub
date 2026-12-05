@@ -4,6 +4,7 @@ import { writeAudit } from "@/lib/audit";
 import type { ActionContext } from "@/lib/auth/principal";
 import { prisma, type Tx } from "@/lib/db";
 import type { IconVariant } from "@/lib/app-settings/icon-rules";
+import { imageSemaphore } from "@/lib/storage/sharp-runtime";
 import { processLogo, renderIcon, splashMaskGeometry, type ProcessedLogo } from "@/lib/app-settings/logo-image";
 import { notFound } from "@/lib/http/errors";
 import type { SchoolScope } from "@/lib/tenant/scope";
@@ -41,13 +42,13 @@ export interface SchoolLogoFile {
   readonly mimeType: string;
 }
 
-const variantCache = new Map<string, { version: number; files: Map<number, SchoolLogoFile> }>();
+const variantCache = new Map<string, { version: number; files: Map<number, Promise<SchoolLogoFile>> }>();
 
 function forgetVariants(schoolId: string): void {
   variantCache.delete(schoolId);
 }
 
-function cacheEntry(schoolId: string, version: number): Map<number, SchoolLogoFile> {
+function cacheEntry(schoolId: string, version: number): Map<number, Promise<SchoolLogoFile>> {
   const existing = variantCache.get(schoolId);
   if (existing?.version === version) return existing.files;
   variantCache.delete(schoolId);
@@ -55,7 +56,7 @@ function cacheEntry(schoolId: string, version: number): Map<number, SchoolLogoFi
     const oldest = variantCache.keys().next();
     if (!oldest.done) variantCache.delete(oldest.value);
   }
-  const files = new Map<number, SchoolLogoFile>();
+  const files = new Map<number, Promise<SchoolLogoFile>>();
   variantCache.set(schoolId, { version, files });
   return files;
 }
@@ -99,13 +100,14 @@ async function storeLogo(tx: Tx, schoolId: string, prepared: PreparedLogo, ctx: 
   if (before.hasLogo && before.sha256 === prepared.sha256) return;
   const { logo } = prepared;
   const bytes = new Uint8Array(logo.data);
+  // Urutan kunci (src/lib/tx.ts): SchoolIdentity -> SchoolLogo -> AuditLog.
+  const columns = { logoUpdatedAt: ctx.now, logoGeometry: prepared.geometry, logoWidth: logo.width, logoHeight: logo.height };
+  await tx.schoolIdentity.upsert({ where: { schoolId }, create: { schoolId, ...columns }, update: columns });
   await tx.schoolLogo.upsert({
     where: { schoolId },
     create: { schoolId, data: bytes, mimeType: logo.mimeType, sha256: prepared.sha256 },
     update: { data: bytes, mimeType: logo.mimeType, sha256: prepared.sha256 },
   });
-  const columns = { logoUpdatedAt: ctx.now, logoGeometry: prepared.geometry, logoWidth: logo.width, logoHeight: logo.height };
-  await tx.schoolIdentity.upsert({ where: { schoolId }, create: { schoolId, ...columns }, update: columns });
   const after: LogoAuditView = { hasLogo: true, logoUpdatedAt: ctx.now, sha256: prepared.sha256, width: logo.width, height: logo.height };
   await writeAudit(tx, { action: "school.logo_update", entityType: "SchoolIdentity", entityId: schoolId, schoolId, before, after }, ctx);
 }
@@ -125,11 +127,11 @@ async function dropLogo(tx: Tx, schoolId: string, ctx: ActionContext): Promise<v
   const before = await currentLogoView(tx, schoolId);
   const hasRows = before.hasLogo || before.sha256 !== null || before.logoUpdatedAt !== null;
   if (!hasRows) return;
-  await tx.schoolLogo.deleteMany({ where: { schoolId } });
   await tx.schoolIdentity.updateMany({
     where: { schoolId },
     data: { logoUpdatedAt: null, logoGeometry: Prisma.DbNull, logoWidth: null, logoHeight: null },
   });
+  await tx.schoolLogo.deleteMany({ where: { schoolId } });
   const after: LogoAuditView = { hasLogo: false, logoUpdatedAt: null, sha256: null, width: null, height: null };
   await writeAudit(tx, { action: "school.logo_remove", entityType: "SchoolIdentity", entityId: schoolId, schoolId, before, after }, ctx);
 }
@@ -162,7 +164,16 @@ export async function readPublicSchoolLogo(
   const version = updatedAt.getTime();
   const size = Number(query.size);
   const files = cacheEntry(schoolId, version);
-  const file = files.get(size) ?? (await renderVariant(schoolId, size));
-  files.set(size, file);
+  let pending = files.get(size);
+  if (!pending) {
+    // Janji disimpan SEBELUM menunggu: permintaan serentak berbagi satu render (dibatasi semafor gambar).
+    pending = imageSemaphore.run(() => renderVariant(schoolId, size));
+    files.set(size, pending);
+    const started = pending;
+    started.catch(() => {
+      if (files.get(size) === started) files.delete(size);
+    });
+  }
+  const file = await pending;
   return { file, cacheControl: query.v === String(version) ? IMMUTABLE_CACHE : REVALIDATE_CACHE };
 }

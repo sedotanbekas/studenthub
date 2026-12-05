@@ -21,7 +21,11 @@ export const APPEARANCE_STORAGE_KEY = "studenthub_identity";
 export const LOGO_PATH_PATTERN = /^\/api\/v1\/public\/schools\/[a-z0-9]+\/logo\?v=\d+$/;
 export const SCHOOL_NPSN_PATTERN = /^\d{8}$/;
 const LOGIN_PATH_PATTERN = /^\/s\/\d{8}$/;
-const CONTROL_PATTERN = /[\u0000-\u001F\u007F]/;
+/** NPSN cadangan untuk sekolah demo; tidak pernah dilayani halaman/rute publik. */
+export const RESERVED_PUBLIC_NPSN = "00000000";
+export const isPublicNpsn = (ref: string): boolean => SCHOOL_NPSN_PATTERN.test(ref) && ref !== RESERVED_PUBLIC_NPSN;
+/** Kontrol C0/C1, penimpa arah teks (bidi), dan karakter lebar-nol. */
+const CONTROL_PATTERN = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/;
 const ANGLE_PATTERN = /[<>]/;
 
 /** Nama variabel CSS tema (urutan = themeVariables). */
@@ -215,7 +219,7 @@ function validVars(raw: unknown): Record<string, string> | null {
 }
 
 function validName(raw: unknown): raw is string {
-  return typeof raw === "string" && raw.length >= 1 && raw.length <= DISPLAY_NAME_MAX && !CONTROL_PATTERN.test(raw);
+  return typeof raw === "string" && raw.length >= 1 && raw.length <= DISPLAY_NAME_MAX && !hasForbidden(raw);
 }
 
 /** Parse ketat; apa pun yang tidak sah -> null seluruhnya (gagal tertutup). */

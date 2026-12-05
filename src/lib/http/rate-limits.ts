@@ -15,6 +15,7 @@ import { createRateLimiter, type RateLimitConfig, type RateLimiter } from "./rat
  * - EXPORT           "export:<userId>"                 (hanya unduhan yang berhasil; dicek sebelum, dihitung sesudah)
  * - WEB_PUSH         "u:<userId>"                      (kontrak PUT langganan Web Push, N3)
  * - PUBLIC_SCHOOL    "ip:<ipKey>"                      (GET /public/schools/{ref}, tanpa login)
+ * - PUBLIC_SCHOOL_LOGO "ip:<ipKey>"                      (GET /public/schools/{ref}/logo, tanpa login)
  * `ipKey` = `rateLimitKeyForIp(clientIp(req))` (IPv6 dinormalisasi ke /64).
  */
 const MINUTE_MS = 60_000;
@@ -41,6 +42,8 @@ export const RATE_LIMITS = {
   WEB_PUSH: { limit: 20, windowMs: 10 * MINUTE_MS },
   // Data publik sekolah per NPSN (halaman /s/<npsn>, identitas sekolah 2026-12): baca ringan, di-cache; NAT sekolah.
   PUBLIC_SCHOOL: { limit: 600, windowMs: MINUTE_MS },
+  // Logo publik sekolah (variasi ukuran, tiap halaman /s/<npsn> memuat beberapa gambar): lebih longgar dari data JSON.
+  PUBLIC_SCHOOL_LOGO: { limit: 1200, windowMs: MINUTE_MS },
 } as const satisfies Record<string, RateLimitConfig>;
 
 export type RateLimitName = keyof typeof RATE_LIMITS;

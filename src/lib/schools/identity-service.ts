@@ -5,7 +5,7 @@ import { notFound } from "@/lib/http/errors";
 import type { SchoolScope } from "@/lib/tenant/scope";
 import { lockKey, withTx } from "@/lib/tx";
 import { SCHOOL_IDENTITY_SELECT, storedIdentityOf, toIdentityAudit, toSchoolIdentityDto } from "./identity-dto";
-import { sameStoredIdentity, type StoredIdentity } from "./identity-rules";
+import { DEFAULT_IDENTITY, sameStoredIdentity, type StoredIdentity } from "./identity-rules";
 import type { SchoolIdentityDto, UpdateSchoolIdentityInput } from "./identity-schemas";
 import { invalidatePublicSchools } from "./public-school-service";
 import { SCHOOL_NOT_FOUND_MESSAGE } from "./queries";
@@ -38,12 +38,20 @@ async function assertSchoolExists(tx: Tx, schoolId: string): Promise<void> {
   if (!school) throw notFound(SCHOOL_NOT_FOUND_MESSAGE, "SCHOOL_NOT_FOUND");
 }
 
+/** Bentuk/kepadatan/huruf kosong sama artinya dengan bawaan: tanpa baris SchoolIdentity pun PUT bawaan = tanpa perubahan. */
+const withDefaults = (s: StoredIdentity): StoredIdentity => ({
+  ...s,
+  shape: s.shape ?? DEFAULT_IDENTITY.shape,
+  density: s.density ?? DEFAULT_IDENTITY.density,
+  fontPair: s.fontPair ?? DEFAULT_IDENTITY.fontPair,
+});
+
 async function replaceIdentity(tx: Tx, schoolId: string, next: StoredIdentity, ctx: ActionContext): Promise<void> {
   await lockKey(tx, schoolConfigLockKey(schoolId));
   await assertSchoolExists(tx, schoolId);
   const row = await tx.schoolIdentity.findFirst({ where: { schoolId } });
   const current = storedIdentityOf(row);
-  if (row && sameStoredIdentity(current, next)) return;
+  if (sameStoredIdentity(withDefaults(current), withDefaults(next))) return;
   await tx.schoolIdentity.upsert({ where: { schoolId }, create: { schoolId, ...next }, update: next });
   await writeAudit(
     tx,

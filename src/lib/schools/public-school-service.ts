@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { notFound } from "@/lib/http/errors";
 import { log, safeErrorFields } from "@/lib/log";
 import { IDENTITY_COLUMNS_SELECT, storedIdentityOf } from "./identity-dto";
-import { SCHOOL_NPSN_PATTERN, resolveIdentity, schoolLoginPath, schoolLogoUrl } from "./identity-rules";
+import { isPublicNpsn, resolveIdentity, schoolLoginPath, schoolLogoUrl } from "./identity-rules";
 import type { PublicSchoolDto } from "./identity-schemas";
 import { SCHOOL_THEME_SELECT, toSchoolThemeDto } from "./theme-dto";
 
@@ -62,7 +62,7 @@ async function loadPublicSchool(npsn: string): Promise<PublicSchoolDto | null> {
 
 /** DTO publik atau null (tidak ada / nonaktif / format salah). Galat DB dilempar. */
 async function readPublicSchool(ref: string, now: number): Promise<PublicSchoolDto | null> {
-  if (!SCHOOL_NPSN_PATTERN.test(ref)) return null;
+  if (!isPublicNpsn(ref)) return null;
   const hit = cache.get(ref);
   if (hit && now - hit.at <= TTL_MS) return hit.value;
   const value = await loadPublicSchool(ref);
