@@ -8,11 +8,15 @@ import { appIdentityMetadata, iconUrlFor, splashGeometry } from "@/lib/app-setti
 import { appTitle, logoUrlFor } from "@/lib/app-settings/rules";
 import { getBrandingOrDefault } from "@/lib/app-settings/service";
 import { appEnvOfHost, demoAllowed } from "@/lib/frontend/app-env";
+import { appearanceBootScript } from "@/lib/frontend/appearance-rules";
 import { earlyDemoScript } from "@/lib/frontend/early-demo";
 import { readSessionHint } from "@/lib/frontend/session-hint";
 import { splashBootScript } from "@/lib/frontend/splash-rules";
 
 const SPLASH_BOOT = splashBootScript();
+// Tampilan sebelum lukisan pertama: kontras untuk semua; warna/bentuk/huruf/logo sekolah HANYA untuk yang sudah masuk.
+const APPEARANCE_BOOT_GUEST = appearanceBootScript(false);
+const APPEARANCE_BOOT_SIGNED_IN = appearanceBootScript(true);
 const EARLY_DEMO_CAPTURE = earlyDemoScript();
 const LOGO_IMAGE = "/brand/mark.webp";
 const SPLASH_IMAGES = ["/brand/splash-body.webp", "/brand/splash-tassel.webp", "/brand/splash-shape.webp"];
@@ -24,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Kerangka hub bertahan antarhalaman (sesi & tema tidak dimuat ulang saat pindah bagian). Skrip boot
+ * Kerangka (grup rute `(shell)`: /hub/* dan nanti /s/<NPSN>) bertahan antarhalaman (sesi & tema tidak dimuat ulang saat pindah bagian). Skrip boot
  * splash berjalan SEBELUM isi hub diurai/dilukis: memutuskan splash (sudah masuk dan terakhir dipakai
  * > 5 menit lalu; tamu tidak pernah) tanpa sempat memperlihatkan halaman lebih dulu
  * (src/lib/frontend/splash-rules.ts).
@@ -48,7 +52,7 @@ export default async function HubLayout({ children }: { children: ReactNode }) {
   return <>
     {/* React memindahkan preload ke <head>. */}
     {images.map(href => <link key={href} rel="preload" as="image" type="image/webp" href={href} fetchPriority="high" />)}
-    <script dangerouslySetInnerHTML={{ __html: SPLASH_BOOT }} />
+    <script dangerouslySetInnerHTML={{ __html: SPLASH_BOOT + (guest ? APPEARANCE_BOOT_GUEST : APPEARANCE_BOOT_SIGNED_IN) }} />
     {/* Tamu: tombol demo di halaman masuk (HTML server) bisa diketuk sebelum JS aktif — dicatat lalu dijalankan. Produksi tanpa demo. */}
     {guest && demoAllowed(env) && <script dangerouslySetInnerHTML={{ __html: EARLY_DEMO_CAPTURE }} />}
     <SplashScreen appName={branding.appName} logo={splash} />
