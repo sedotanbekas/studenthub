@@ -1596,6 +1596,15 @@ Semua paket BOLEH membaca seluruh repo. Berkas di luar kolom "boleh" yang ternya
   - D2: `legacy/spp.css` ~4 `.panel.spp-filters`.
   - D3/D4: `legacy/campaigns.css` ~80, ~229, ~233, `legacy/sponsor.css` ~129, `legacy/review.css` ~130 (dialog kampanye layar penuh di HP, tombol footer membungkus, padding).
   - Cabang fitur TIDAK boleh digabung ke master sebelum fase 4 selesai.
+- Serah-terima dari fase 2 (wajib dikerjakan pemiliknya di fase 3/4):
+  - C1: `.today-card.tone-action|warning|success|neutral` (border kiri 6px berwarna status), `.access-row.granted|blocked` (warna border), `.tile-icon` (latar ikon) — dulu di glass.css/shell.css, kini hilang; definisikan ulang di pages/student-home.css / pages/attendance.css. `tests/browser/page-slide-scenario.ts:36` ganti `--page-duration` → `--dur-page`.
+  - C2: `.quick-icon.tone-0..3` dan `.stat-card:nth-child(even) .stat-icon` → pages/dashboard.css.
+  - D2: `src/components/hub/spp/spp-analytics-page.tsx:71` memakai `scope-select spp-select`; `.scope-select` sudah tidak ada → definisikan `.spp-select` (flex kolom, gap var(--space-2), max-width 420px, label tebal) di pages/spp.css.
+  - C4/D3: `.dialog-body .table-scroll { background: var(--surface-1) }` (dulu di glass.css).
+  - D1: `legacy/monitor.css` ~110 masih memakai backdrop-filter & --glass-* → hapus saat migrasi.
+  - F3: komentar lama yang menyebut `app/hub/layout.tsx` (branding.tsx, env-switch.tsx, section-outlet.tsx, early-demo.ts, splash-rules.ts, docs/FRONTEND.md) → `app/(shell)/layout.tsx`.
+  - Penutup fase 4: anggaran CSS — shell/*.css ±19,9 KB (target ±8,5 KB tanpa splash) dan components/*.css ±21 KB (target 12 KB) perlu dipangkas; jangan menaikkan anggaran.
+  - Semua paket: uji browser dijalankan dengan `PW_FRONTEND_PORT=<port unik>` (B1: 3034; fase 3: C1 3041, C2 3042, C4 3043, C5 3044).
 - Kontrak antar-paket fase 2 tanpa impor silang: ID-2 membuka pengalih sekolah dengan
   `window.dispatchEvent(new CustomEvent("studenthub:open-school-switcher"))`; B1 mendengarkan event itu dan
   `openSchoolSwitcher()` (ekspor B1) mengirim event yang sama.
