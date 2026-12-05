@@ -8,13 +8,15 @@ import { GET as publicSchoolRoute } from "@/app/api/v1/public/schools/[ref]/rout
 import { PUT as putIdentityRoute } from "@/app/api/v1/school/identity/route";
 import { PUT as putThemeRoute } from "@/app/api/v1/school/theme/route";
 import { PATCH as patchPlatformSchool, } from "@/app/api/v1/platform/schools/[id]/route";
+import { POST as createSchoolRoute } from "@/app/api/v1/platform/schools/route";
+import { POST as reactivateRoute } from "@/app/api/v1/platform/schools/[id]/reactivate/route";
 import { POST as deactivateRoute } from "@/app/api/v1/platform/schools/[id]/deactivate/route";
 import { RATE_LIMITS, resetAllLimiters } from "@/lib/http/rate-limits";
 import { DEFAULT_THEME } from "@/lib/schools/theme-rules";
 import { disconnect, prisma } from "../helpers/db";
 import { createSchool, createSchoolAdmin } from "../helpers/factories";
 import { callRoute, type Envelope } from "../helpers/request";
-import { actor, setupTwoSchools, uniqNpsn, type Actor, type TwoSchools } from "./fixtures";
+import { actor, newSchoolBody, setupTwoSchools, uniqNpsn, type Actor, type TwoSchools } from "./fixtures";
 
 interface PublicBody {
   npsn: string;
@@ -115,12 +117,58 @@ describe("GET /public/schools/{ref}", () => {
     assert.equal((await getPublic(npsn)).status, 404, "nonaktif langsung hilang dari cache");
   });
 
-  test("hasil 404 ikut di-cache: sekolah baru muncul setelah dibuat lewat jalur resmi membersihkan cache", async () => {
+  test("hasil 404 ikut di-cache; sekolah dibuat lewat API resmi (POST /platform/schools) membersihkan cache -> 200", async () => {
     const npsn = uniqNpsn();
     assert.equal((await getPublic(npsn)).status, 404);
-    await createSchool({ data: { npsn } });
-    // Dibuat langsung lewat DB (tanpa layanan) -> masih 404 dari cache sampai TTL/invalidasi; ini perilaku yang dijamin.
+    const direct = uniqNpsn();
+    await createSchool({ data: { npsn: direct } });
+    assert.equal((await getPublic(direct)).status, 200, "disisipkan langsung ke DB tanpa cache lama -> terbaca");
+    const created = await callRoute<Envelope<{ id: string }>>(createSchoolRoute, {
+      method: "POST",
+      url: "/api/v1/platform/schools",
+      bearer: fx.sa.token,
+      json: newSchoolBody({ npsn }),
+    });
+    assert.equal(created.status, 201, JSON.stringify(created.body?.error));
+    const res = await getPublic(npsn);
+    assert.equal(res.status, 200, "404 lama di cache dibersihkan oleh layanan pembuatan sekolah");
+    assert.equal(res.body?.data.npsn, npsn);
+  });
+
+  test("sekolah ber-NPSN cadangan 00000000 (disisipkan langsung ke DB) -> 404 seragam, identik dengan NPSN tak dikenal", async () => {
+    const school = await createSchool({ data: { npsn: "00000000" } });
+    try {
+      const reserved = await getPublic("00000000");
+      const unknown = await getPublic(uniqNpsn());
+      assert.equal(reserved.status, 404);
+      assert.equal(reserved.body?.error?.code, "SCHOOL_NOT_FOUND");
+      const scrub = (r: typeof reserved) => JSON.stringify({ ...r.body, error: { ...r.body?.error, requestId: null } });
+      assert.equal(scrub(reserved), scrub(unknown));
+    } finally {
+      await prisma.school.delete({ where: { id: school.id } });
+    }
+  });
+
+  test("POST /platform/schools dengan NPSN 00000000 ditolak (NPSN_RESERVED)", async () => {
+    const res = await callRoute<Envelope>(createSchoolRoute, {
+      method: "POST",
+      url: "/api/v1/platform/schools",
+      bearer: fx.sa.token,
+      json: newSchoolBody({ npsn: "00000000" }),
+    });
+    assert.ok(res.status >= 400 && res.status < 500, String(res.status));
+    assert.ok(JSON.stringify(res.body).includes("NPSN_RESERVED"), JSON.stringify(res.body));
+  });
+
+  test("nonaktifkan lalu aktifkan kembali lewat API: 404 lalu 200 langsung (cache dibersihkan saat aktif kembali)", async () => {
+    const { schoolId, npsn } = await freshSchool();
+    assert.equal((await getPublic(npsn)).status, 200);
+    const off = await callRoute<Envelope>(deactivateRoute, { method: "POST", url: `/api/v1/platform/schools/${schoolId}/deactivate`, bearer: fx.sa.token, params: { id: schoolId }, json: { reason: "uji nonaktif" } });
+    assert.equal(off.status, 200, JSON.stringify(off.body?.error));
     assert.equal((await getPublic(npsn)).status, 404);
+    const on = await callRoute<Envelope>(reactivateRoute, { method: "POST", url: `/api/v1/platform/schools/${schoolId}/reactivate`, bearer: fx.sa.token, params: { id: schoolId } });
+    assert.equal(on.status, 200, JSON.stringify(on.body?.error));
+    assert.equal((await getPublic(npsn)).status, 200);
   });
 
   test("batas laju PUBLIC_SCHOOL: melewati limit per IP -> 429 RATE_LIMITED", async () => {

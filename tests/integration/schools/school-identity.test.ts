@@ -5,10 +5,11 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import sharp from "sharp";
+import { POST as impersonateRoute } from "@/app/api/v1/platform/users/[id]/impersonate/route";
 import { GET as publicLogoRoute } from "@/app/api/v1/public/schools/[ref]/logo/route";
 import { GET as getIdentity, PUT as putIdentityRoute } from "@/app/api/v1/school/identity/route";
 import { DELETE as deleteLogo, POST as uploadLogoRoute } from "@/app/api/v1/school/identity/logo/route";
-import { resetAllLimiters } from "@/lib/http/rate-limits";
+import { RATE_LIMITS, resetAllLimiters } from "@/lib/http/rate-limits";
 import { resolveIdentity } from "@/lib/schools/identity-rules";
 import { callMultipart } from "../ads/fixtures";
 import { me } from "../auth/helpers";
@@ -163,6 +164,8 @@ describe("PUT /school/identity", () => {
       { ...INPUT, displayName: "A" },
       { ...INPUT, displayName: "x".repeat(61) },
       { ...INPUT, displayName: "<b>x</b>" },
+      { ...INPUT, displayName: "Sekolah\u202Eabc" },
+      { ...INPUT, shortName: "Sekolah\u200Babc" },
       { ...INPUT, shortName: "x".repeat(25) },
       { ...INPUT, shape: "kotak" },
       { ...INPUT, density: "padat" },
@@ -300,7 +303,113 @@ describe("GET /auth/me memuat identitas", () => {
   });
 
   test("sekolah tanpa NPSN: loginPath null", async () => {
-    const res = await me(fx.adminA.token);
-    assert.equal((res.body?.data.school as unknown as { loginPath: string | null }).loginPath, fx.schoolA.npsn ? `/s/${fx.schoolA.npsn}` : null);
+    const school = await createSchool({ data: { npsn: null } });
+    const admin = await actor(await createSchoolAdmin(school.id));
+    const res = await me(admin.token);
+    assert.equal(res.status, 200);
+    assert.equal((res.body?.data.school as unknown as { loginPath: string | null }).loginPath, null);
+  });
+});
+
+async function impersonated(primary: Actor): Promise<string> {
+  const res = await callRoute<Envelope<{ accessToken: string }>>(impersonateRoute, {
+    method: "POST",
+    url: `/api/v1/platform/users/${primary.user.id}/impersonate`,
+    params: { id: primary.user.id },
+    bearer: fx.sa.token,
+  });
+  assert.equal(res.status, 200, JSON.stringify(res.body?.error));
+  return res.body!.data.accessToken;
+}
+
+async function uploadBlob(token: string, blob: Blob, name: string) {
+  const form = new FormData();
+  form.set("file", blob, name);
+  return callMultipart<Envelope<IdentityBody>>(uploadLogoRoute, { url: "/api/v1/school/identity/logo", form, bearer: token });
+}
+
+describe("pagar tambahan (review #1)", () => {
+  test("sesi 'Masuk sebagai' admin utama: PUT identitas, POST & DELETE logo -> 403 IMPERSONATION_FORBIDDEN, data tetap", async () => {
+    const { schoolId, primary } = await freshSchool();
+    const token = await impersonated(primary);
+    const putRes = await put(token, INPUT);
+    assert.equal(putRes.status, 403);
+    assert.equal(putRes.body?.error?.code, "IMPERSONATION_FORBIDDEN");
+    const post = await upload(token, 128, 128);
+    assert.equal(post.status, 403);
+    assert.equal(post.body?.error?.code, "IMPERSONATION_FORBIDDEN");
+    const del = await removeLogo(token);
+    assert.equal(del.status, 403);
+    assert.equal(del.body?.error?.code, "IMPERSONATION_FORBIDDEN");
+    assert.equal(await prisma.schoolIdentity.count({ where: { schoolId } }), 0);
+    assert.equal(await prisma.schoolLogo.count({ where: { schoolId } }), 0);
+  });
+
+  test("admin sekolah A dengan ?schoolId=B: PUT & unggah logo -> 403 SCOPE_MISMATCH, sekolah B tak berubah", async () => {
+    const { primary } = await freshSchool();
+    const query = `?schoolId=${fx.schoolB.id}`;
+    const putRes = await put(primary.token, INPUT, query);
+    assert.equal(putRes.status, 403);
+    assert.equal(putRes.body?.error?.code, "SCOPE_MISMATCH");
+    const post = await upload(primary.token, 128, 128, undefined, query);
+    assert.equal(post.status, 403);
+    assert.equal(post.body?.error?.code, "SCOPE_MISMATCH");
+    assert.equal(await prisma.schoolIdentity.count({ where: { schoolId: fx.schoolB.id } }), 0);
+    assert.equal(await prisma.schoolLogo.count({ where: { schoolId: fx.schoolB.id } }), 0);
+  });
+
+  test("unggah SVG & berkas teks -> 415; berkas > 2 MB -> 413 PAYLOAD_TOO_LARGE; tidak ada yang tersimpan", async () => {
+    const { schoolId, primary } = await freshSchool();
+    const svg = new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128"/></svg>'], { type: "image/svg+xml" });
+    const svgRes = await uploadBlob(primary.token, svg, "logo.svg");
+    assert.equal(svgRes.status, 415, JSON.stringify(svgRes.body?.error));
+    const text = await uploadBlob(primary.token, new Blob(["bukan gambar sama sekali"], { type: "text/plain" }), "catatan.txt");
+    assert.equal(text.status, 415, JSON.stringify(text.body?.error));
+    const big = await uploadBlob(primary.token, new Blob([new Uint8Array(2 * 1024 * 1024 + 16)], { type: "image/png" }), "besar.png");
+    assert.equal(big.status, 413, JSON.stringify(big.body?.error));
+    assert.equal(big.body?.error?.code, "PAYLOAD_TOO_LARGE");
+    assert.equal(await prisma.schoolLogo.count({ where: { schoolId } }), 0);
+  });
+
+  test("respons logo publik: nosniff, CSP sandbox, CORP same-origin", async () => {
+    const { schoolId, primary } = await freshSchool();
+    const up = await upload(primary.token, 128, 128);
+    const version = up.body!.data.logoUrl!.split("v=")[1]!;
+    const res = await publicLogo(schoolId, `?v=${version}&size=128`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+    assert.match(res.headers.get("content-security-policy") ?? "", /sandbox/);
+    assert.equal(res.headers.get("cross-origin-resource-policy"), "same-origin");
+  });
+
+  test("5 permintaan serentak ?size=512 -> semuanya 200 dengan byte identik (satu render dibagi)", async () => {
+    const { schoolId, primary } = await freshSchool();
+    const up = await upload(primary.token, 300, 300);
+    const version = up.body!.data.logoUrl!.split("v=")[1]!;
+    const results = await Promise.all(Array.from({ length: 5 }, () => publicLogo(schoolId, `?v=${version}&size=512`)));
+    const bodies = await Promise.all(results.map(async (r) => Buffer.from(await r.response.arrayBuffer()).toString("base64")));
+    for (const r of results) assert.equal(r.status, 200);
+    assert.equal(new Set(bodies).size, 1);
+    assert.ok(bodies[0]!.length > 0);
+  });
+
+  test("batas laju PUBLIC_SCHOOL_LOGO: 1200/menit per IP, berikutnya 429 RATE_LIMITED", async () => {
+    resetAllLimiters();
+    const { limit } = RATE_LIMITS.PUBLIC_SCHOOL_LOGO;
+    assert.equal(limit, 1200);
+    for (let i = 0; i < limit; i += 1) assert.equal((await publicLogo("tidak-ada", "?size=128")).status, 404);
+    const blocked = await publicLogo("tidak-ada", "?size=128");
+    assert.equal(blocked.status, 429);
+    assert.equal(blocked.body?.error?.code, "RATE_LIMITED");
+    resetAllLimiters();
+  });
+
+  test("PUT identitas bawaan pada sekolah tanpa baris SchoolIdentity -> tanpa baris baru & tanpa audit", async () => {
+    const { schoolId, primary } = await freshSchool();
+    const res = await put(primary.token, DEFAULT_INPUT);
+    assert.equal(res.status, 200, JSON.stringify(res.body?.error));
+    assert.equal(await prisma.schoolIdentity.count({ where: { schoolId } }), 0);
+    assert.equal(await auditCount(schoolId, "school.identity_update"), 0);
+    assert.equal(res.body?.data.isCustom, false);
   });
 });
