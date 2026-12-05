@@ -101,6 +101,7 @@ test("NPSN opsional, 8 digit", () => {
   assert.deepEqual(codes({ npsn: "2021912" }), ["NPSN_INVALID"]);
   assert.deepEqual(codes({ npsn: "2021912a" }), ["NPSN_INVALID"]);
   assert.deepEqual(codes({ npsn: "202191234" }), ["NPSN_INVALID"]);
+  assert.deepEqual(codes({ npsn: "00000000" }), ["NPSN_RESERVED"]);
 });
 
 test("rekening: semua atau tidak sama sekali, nomor 5..30 digit", () => {

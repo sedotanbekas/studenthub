@@ -27,6 +27,7 @@ test("konfigurasi bernama sesuai rencana", () => {
     EXPORT: { limit: 30, windowMs: 10 * MIN },
     WEB_PUSH: { limit: 20, windowMs: 10 * MIN },
     PUBLIC_SCHOOL: { limit: 600, windowMs: MIN },
+    PUBLIC_SCHOOL_LOGO: { limit: 1200, windowMs: MIN },
   };
   assert.deepEqual(RATE_LIMITS, expected);
 });

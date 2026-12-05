@@ -117,7 +117,8 @@ export const getPublicSchoolLogoContract = defineContract({
   response: z.unknown(),
   binary: true,
   binaryMediaTypes: ["image/webp"],
-  errors: ["LOGO_NOT_FOUND"],
+  rateLimit: { limiter: "PUBLIC_SCHOOL_LOGO", key: "ip" },
+  errors: ["LOGO_NOT_FOUND", "RATE_LIMITED"],
 });
 
 export const schoolIdentityContracts: readonly AnyContract[] = [

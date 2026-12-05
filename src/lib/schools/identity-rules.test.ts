@@ -10,6 +10,7 @@ import {
   FONT_PAIRS,
   LOGO_PATH_PATTERN,
   PUBLIC_LOGO_SIZES,
+  RESERVED_PUBLIC_NPSN,
   SCHOOL_NPSN_PATTERN,
   SHAPES,
   SHORT_NAME_MAX,
@@ -22,6 +23,7 @@ import {
   identityVariables,
   isDensity,
   isFontPair,
+  isPublicNpsn,
   isShape,
   monogram,
   normalizeDisplayName,
@@ -191,6 +193,24 @@ test("parseAppearance gagal tertutup", () => {
   assert.equal(parseAppearance(tampered((o) => { o.name = letters(61); })), null);
   assert.equal(parseAppearance(tampered((o) => { o.name = ""; })), null);
   assert.equal(parseAppearance(tampered((o) => { o.loginPath = "/s/12"; })), null);
+});
+
+test("teks identitas menolak kontrol C0/C1, bidi, lebar nol, dan <>", () => {
+  const bad = ["Sekolah\u202EX", "Sekolah\u200BX", "Sekolah\u0085X", "Sekolah\u2066X", "Sekolah\uFEFFX", "Sekolah\nX", "<b>Sekolah</b>"];
+  for (const value of bad) {
+    assert.equal(normalizeDisplayName(value), null, JSON.stringify(value));
+    assert.equal(normalizeShortName(value.slice(0, 20)), null, JSON.stringify(value));
+    assert.deepEqual(normalizeTagline(value), { ok: false }, JSON.stringify(value));
+    assert.equal(parseAppearance(tampered((o) => { o.name = value; })), null, JSON.stringify(value));
+  }
+});
+
+test("isPublicNpsn: 8 digit kecuali NPSN demo cadangan", () => {
+  assert.equal(RESERVED_PUBLIC_NPSN, "00000000");
+  assert.equal(isPublicNpsn("20219123"), true);
+  assert.equal(isPublicNpsn("00000000"), false);
+  assert.equal(isPublicNpsn("0000000"), false);
+  assert.equal(isPublicNpsn("abcdefgh"), false);
 });
 
 test("primaryClash", () => {

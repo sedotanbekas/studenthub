@@ -1,5 +1,6 @@
 import { formatMinute, type SchoolTz } from "@/lib/time/zone";
 import type { EducationLevel } from "./education-level";
+import { RESERVED_PUBLIC_NPSN } from "./identity-rules";
 
 /**
  * Aturan murni konfigurasi sekolah (tanpa Prisma). `validateSchoolConfig` mencerminkan PERSIS
@@ -161,6 +162,7 @@ function locationErrors(c: SchoolConfig): SchoolConfigError[] {
 function identityErrors(c: SchoolConfig): SchoolConfigError[] {
   const errors: SchoolConfigError[] = [];
   if (c.npsn !== null && !NPSN_PATTERN.test(c.npsn)) errors.push(err("npsn", "NPSN_INVALID", "NPSN harus 8 digit angka."));
+  else if (c.npsn === RESERVED_PUBLIC_NPSN) errors.push(err("npsn", "NPSN_RESERVED", "NPSN 00000000 dicadangkan untuk demo."));
   if (Number.isInteger(c.schoolDaysMask) && !inRange(c.schoolDaysMask, SCHOOL_DAYS_MASK_MIN, SCHOOL_DAYS_MASK_MAX)) {
     errors.push(err("schoolDaysMask", "SCHOOL_DAYS_MASK_OUT_OF_RANGE", "Pilih minimal satu hari sekolah (mask 1 sampai 127)."));
   }
