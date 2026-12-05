@@ -378,8 +378,10 @@ markup lagi (cek `grep -rn "<class>" src`) boleh dibuang tanpa salinan.
 Test (pesan galat menyebut berkas & isi):
 1. Berkas yang diperiksa = semua `.css` di `src/styles/**` dan `src/app/**` KECUALI `src/styles/legacy/**`,
    `src/styles/tokens/**`, `src/styles/print.css`.
-2. Aturan: tanpa literal hex (`#[0-9a-fA-F]{3,8}\b`), tanpa `rgb(`/`rgba(`/`hsl(`/`hsla(`; `font-size`/`font`
-   tanpa angka `px`; `border-radius`/`border-*-radius` hanya `0`, `50%`, `inherit`, atau `var(--…)`
+2. Aturan: tanpa literal hex (`#[0-9a-fA-F]{3,8}\b`), tanpa fungsi warna (`rgb(`/`rgba(`/`hsl(`/`hsla(`/`hwb(`/`lab(`/`lch(`/`oklab(`/`oklch(`/`color(`) dan tanpa nama warna
+   (`white`, `black`, `red`, `green`, `blue`, `gray`/`grey`, `silver`, `orange`, `yellow`, `purple`, `pink`; `transparent`,
+   `currentColor`, `inherit`/`initial`/`unset` DIIZINKAN), juga pada fallback `var(--x, <literal>)` (string & `url()` diabaikan); `font-size`/`font`
+   tanpa angka `px` (tak peka huruf besar: `14PX` pun ditolak); `border-radius`/`border-*-radius` hanya `0`, `50%`, `inherit`, atau `var(--…)`
    (satu atau beberapa nilai, semuanya memenuhi); `!important` hanya di `base/reset.css`.
 3. Setiap berkas (termasuk `tokens/`, tidak termasuk `legacy/` & `print.css`) diawali baris urutan layer persis
    §3.2 dan membungkus aturannya di layer yang sesuai foldernya.
@@ -517,13 +519,15 @@ Markup: `<dialog ref className={cx("action-dialog", className)} data-size={size}
 aria-labelledby={titleId} role={role === "alertdialog" ? "alertdialog" : undefined}>` →
 `<div className="dialog-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2 id={titleId}>{title}</h2></div><IconButton label={closeLabel} icon="close" disabled={busy} onClick={onClose} /></div>` → `children`.
 Perilaku (gabungan perilaku `ActionDialog`/`Modal`/`WizardDialog` sekarang):
-1. `useEffect`: `showModal()` saat mount; `close()` saat unmount.
+1. `useLayoutEffect` (bukan `useEffect`): simpan `opener = document.activeElement` SEBELUM `showModal()`; saat
+   cleanup (unmount) `close()` bila masih `open`, lalu `if (opener instanceof HTMLElement && opener.isConnected)
+   opener.focus({ preventScroll: true })`.
 2. `onCancel`: bila `!isOwnDialogCancel(e)` (`src/lib/frontend/dialog-events.ts`) → abaikan; selain itu
    `e.preventDefault()`; bila `!busy` → `onClose()`.
 3. Event native `close` saat komponen masih terpasang (mis. Esc ganda Chrome): bila `busy` → `showModal()` lagi;
    selain itu `onClose()`.
-4. Fokus awal = elemen `[autofocus]` pertama, selain itu bawaan browser. Saat tutup, fokus kembali ke pembuka
-   (bawaan `<dialog>`).
+4. Fokus awal = elemen `[autofocus]` pertama, selain itu bawaan browser. Saat tutup, fokus dikembalikan ke pembuka
+   oleh langkah 1 (tidak mengandalkan bawaan `<dialog>`, yang hilang bila dialog di-unmount).
 5. CSS: radius `--radius-lg`, `--shadow-4`, `::backdrop` `var(--overlay)`, kepala & kaki sticky, animasi masuk
    `opacity`+`translateY(8px)` dalam `--dur-base`; `[data-variant="sheet"]` di ≤760px: menempel bawah, lebar penuh,
    radius atas saja, `max-height: 92dvh`, masuk dari bawah. `.dialog-footer` di ≤640px kolom terbalik, tombol penuh.
@@ -542,11 +546,14 @@ export interface SwitchProps { readonly label: ReactNode; readonly hint?: ReactN
 export function Input(props: InputHTMLAttributes<HTMLInputElement>): JSX.Element;
 export function Textarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>): JSX.Element;
 ```
-Markup `Field`: `<label className={cx("field", className)}><span className="field-label">{label}{required &&
-<span className="required" aria-hidden="true"> *</span>}</span>{children}{hint && <small className="field-hint"
-id={hintId}>{hint}</small>}{error && <span className="field-error" id={errorId} role="alert">{error}</span>}</label>`.
-`FieldContext` (internal) membawa `{ describedBy, invalid, required }`; `Input/Select/Textarea` di dalam `Field`
-menggabungkan `aria-describedby`, `aria-invalid`, `required` dari konteks. `Checkbox`: `<label className="check-field">
+Markup `Field`: `<div className={cx("field", className)}><label className="field-label" htmlFor={controlId}>{label}{required &&
+<span className="required" aria-hidden="true"> *</span>}</label>{children}{hint && <small className="field-hint"
+id={hintId}>{hint}</small>}{error && <span className="field-error" id={errorId} role="alert">{error}</span>}</div>`.
+Label hanya berisi teks label (+ penanda wajib); hint & galat DI LUAR `<label>` dan dirujuk lewat `aria-describedby`
+(agar pembaca layar tidak membacanya dua kali). `FieldContext` (internal) membawa `{ controlId, describedBy,
+invalid, required }`; `Input/Select/Textarea` di dalam `Field` memakai `id={props.id ?? controlId}` dan
+menggabungkan `aria-describedby`, `aria-invalid`, `required` dari konteks. Bila pemanggil memberi `id` sendiri pada
+kontrol, `htmlFor` label tidak lagi cocok: jangan lakukan itu di dalam `Field`. `Checkbox`: `<label className="check-field">
 <input type="checkbox" …/><span>{label}{hint && <small>{hint}</small>}</span></label>`. `Switch`: `<label
 className="switch-field"><span>{label}{hint && <small>{hint}</small>}</span><input type="checkbox" role="switch"
 checked onChange={e => onChange(e.target.checked)} disabled /></label>` (CSS menggambar trek 46×28 + jempol;
@@ -564,7 +571,7 @@ export interface TabsProps<T extends string> {
   readonly className?: string;
 }
 // tabs-keys.ts (murni)
-export function targetIndex(key: string, index: number, count: number, vertical: boolean): number | null;
+export function targetIndex(key: string, index: number, disabled: readonly boolean[], vertical: boolean): number | null;
 ```
 - `variant="tabs"`: `<div role="tablist" aria-label className={cx("monitor-tabs view-tabs", className)}>`, tombol
   `role="tab" id aria-selected aria-controls={aktif ? panelId : undefined} tabIndex={aktif ? 0 : -1}
@@ -572,9 +579,12 @@ export function targetIndex(key: string, index: number, count: number, vertical:
 - `variant="segmented"`: `<div role="radiogroup" aria-label className={cx("segmented", className)}>`, tombol
   `role="radio" aria-checked tabIndex className={aktif ? "on" : undefined}`. Panah 4 arah + Home/End; pilihan aktif
   digulir ke tengah bila kontrol meluap (perilaku `Segmented` sekarang).
-- Keduanya: aktivasi otomatis (panah = pilih + pindah fokus), melingkar.
+- Keduanya: aktivasi otomatis (panah = pilih + pindah fokus), melingkar. Opsi `disabled` DILEWATI keyboard: Home →
+  opsi aktif pertama, End → opsi aktif terakhir, panah → opsi aktif berikutnya searah (melingkar); semua nonaktif → null.
+- Tab stop (roving `tabIndex={0}`): opsi terpilih bila tidak nonaktif; selain itu opsi aktif pertama.
 - Test `tabs-keys.test.ts`: Home→0, End→count-1, ArrowRight melingkar dari akhir ke 0, ArrowLeft dari 0 ke akhir,
-  ArrowUp/Down hanya bila `vertical`, tombol lain → null, `count=0` → null.
+  ArrowUp/Down hanya bila `vertical`, tombol lain → null, daftar kosong → null; kasus lewati-nonaktif: Home/End
+  melewati ujung nonaktif, panah melewati nonaktif & melingkar, semua nonaktif → null.
 
 ### 4.7 Badge & CountBadge — `badge.tsx`
 ```ts
@@ -759,6 +769,8 @@ export const PUBLIC_LOGO_SIZES = [128, 256, 512] as const;
 export const APPEARANCE_STORAGE_KEY = "studenthub_identity";
 export const LOGO_PATH_PATTERN = /^\/api\/v1\/public\/schools\/[a-z0-9]+\/logo\?v=\d+$/;
 export const SCHOOL_NPSN_PATTERN = /^\d{8}$/;
+export const RESERVED_PUBLIC_NPSN: readonly string[];   // ["00000000"] = sekolah demo, tak pernah milik sekolah nyata
+export function isPublicNpsn(value: string): boolean;     // 8 digit DAN bukan RESERVED_PUBLIC_NPSN
 export const THEME_VARIABLE_NAMES: readonly string[];   // = Object.keys(themeVariables(DEFAULT_THEME))
 export interface StoredIdentity { readonly displayName: string | null; readonly shortName: string | null; readonly tagline: string | null; readonly shape: string | null; readonly density: string | null; readonly fontPair: string | null }
 export interface SchoolIdentity { readonly displayName: string; readonly shortName: string; readonly tagline: string | null; readonly shape: Shape; readonly density: Density; readonly fontPair: FontPair }
@@ -783,7 +795,8 @@ export function parseAppearance(raw: string | null): Appearance | null;
 export function primaryClash(hex: string): boolean;
 ```
 Perilaku:
-- Teks (`displayName`, `shortName`): tolak bila mengandung karakter kontrol (`/[\u0000-\u001F\u007F]/`) atau `<`/`>`;
+- Teks (`displayName`, `shortName`): tolak bila mengandung karakter kontrol C0/C1 (U+0000–001F, U+007F–009F), override bidi (U+202A–202E, U+2066–2069),
+  karakter lebar-nol (U+200B–200F, U+2060, U+FEFF), atau `<`/`>`;
   rapatkan spasi beruntun jadi satu, `trim`; sah bila panjang dalam batas. `tagline`: berisi `\n`/`\r` → `{ok:false}`;
   kosong setelah dirapikan → `{ok:true, value:null}`; > 100 → `{ok:false}`; kontrol/`<>` → `{ok:false}`.
 - `defaultShortName(name)`: rapikan spasi; ≤ 24 → apa adanya; selain itu kumpulkan kata selama panjang ≤ 23 lalu
@@ -796,7 +809,7 @@ Perilaku:
 - `buildAppearance`: `name` = `identity.shortName` (selalu ≤ 24), `vars` = `identityVariables(colors)`, `shape`/
   `density`/`font` dari identitas.
 - `parseAppearance`: JSON tidak sah, `v !== 1`, enum salah, `vars` tidak memuat TEPAT semua `THEME_VARIABLE_NAMES`
-  bernilai `#rrggbb`, `logo` bukan `null`/`LOGO_PATH_PATTERN`, `name` bukan string 1–60 tanpa kontrol, atau
+  bernilai `#rrggbb`, `logo` bukan `null`/`LOGO_PATH_PATTERN`, `name` bukan string 1–60 tanpa karakter terlarang (pola yang sama; `<`/`>` ikut ditolak), atau
   `loginPath` bukan `null`/`^/s/\d{8}$` → **`null` seluruhnya** (gagal tertutup).
 - `primaryClash(hex)`: HSL; `true` bila `s ≥ 0.45`, `0.2 ≤ l ≤ 0.65`, dan `h ≤ 15 || h ≥ 345`; hex tidak sah → `false`.
 
@@ -951,14 +964,17 @@ Berkas: `identity-schemas.ts`, `identity-dto.ts`, `identity-service.ts` (GET/PUT
   entri tertua saat penuh), hasil 404 ikut di-cache. `invalidatePublicSchools()` mengosongkan seluruh cache; dipanggil
   SETELAH transaksi sukses pada: PUT identitas, unggah/hapus logo, `updateSchoolTheme`/`resetSchoolTheme`
   (`theme-service.ts`), dan perubahan sekolah oleh super admin di `src/lib/schools/service.ts` (ubah/nonaktif/aktifkan).
-- DTO publik hanya untuk sekolah `isActive` dengan `npsn` = ref persis (`SCHOOL_NPSN_PATTERN`); `"00000000"`,
+- DTO publik hanya untuk sekolah `isActive` dengan `npsn` = ref persis (`SCHOOL_NPSN_PATTERN`); `"00000000"` (juga ditolak saat membuat/mengubah sekolah: `isPublicNpsn`),
   format salah, tidak ada, nonaktif → 404 `SCHOOL_NOT_FOUND` "Sekolah tidak ditemukan." (seragam, tanpa membedakan).
   Respons sukses: `headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" }`.
   `getPublicSchoolOrNull(npsn)` (dipakai halaman `/s`) = sama tetapi galat DB → `log.error(...)` + `null`.
 - Logo publik: sekolah aktif + ada SchoolLogo, selain itu 404 `LOGO_NOT_FOUND` "Logo sekolah tidak ditemukan.".
   Varian per ukuran dirender sekali per versi (`logoUpdatedAt` ms) dan disimpan di memori (`Map<schoolId, { version;
   files: Map<size, IconFile> }>`, maks 200 sekolah). `v` = versi saat ini → `Cache-Control: public, max-age=31536000,
-  immutable`; selain itu `public, max-age=300`. Ubah `publicImageResponse(file, cacheControl = "public, max-age=86400")`
+  immutable`; selain itu `public, max-age=300`. Endpoint logo publik menggabungkan permintaan yang sedang berjalan
+  (in-flight request merging: `Map<kunci, Promise>`, dihapus saat selesai), merender lewat `imageSemaphore`, dan
+  memakai limiter sendiri `PUBLIC_SCHOOL_LOGO: { limit: 1200, windowMs: MINUTE_MS }` per IP (terpisah dari
+  `PUBLIC_SCHOOL`). Ubah `publicImageResponse(file, cacheControl = "public, max-age=86400")`
   di `src/lib/app-settings/image-response.ts` (parameter kedua opsional; pemanggil lama tidak berubah).
 - `pnpm openapi:export` (memperbarui `docs/openapi.json`) dan `pnpm frontend:sync` (memperbarui
   `src/lib/frontend/catalog.json`, agar proxy `/api/web` meneruskan route baru).
@@ -1189,6 +1205,9 @@ REGION_ADMIN `[["region-schools","Sekolah"],["spp-analytics","SPP"],["attendance
 | Sponsor | Beranda · **IKLAN**: Kampanye, Analitik, Saldo · **AKUN**: Profil perusahaan, Notifikasi, Keamanan akun |
 
 - Item yang tidak lolos `modulesFor(role, permissions)` disembunyikan; grup kosong tidak dirender.
+- Admin Pemda: `modulesFor` HANYA memuat modul wilayah + 8 modul sekolah SEKOLAH TERPILIH (`attendance`, `announcements`,
+  `students`, `reports`, `calendar`, `academics`, `billing`, `school-settings`) + `spp-analytics`, juga saat daftar hak kosong;
+  modul lain (mis. `/hub/school-theme`) tidak bisa dibuka lewat URL.
 - SA "SEKOLAH TERPILIH" terlipat & tombol lipatnya menampilkan "Pilih sekolah dulu" selama belum ada sekolah
   terpilih (kecuali demo); setelah memilih, terbuka. Label grup menampilkan nama singkat sekolah di baris kedua.
 - Status buka/tutup grup disimpan `localStorage.studenthub_nav_groups` (`{ [groupId]: boolean }`).
@@ -1570,6 +1589,13 @@ Semua paket BOLEH membaca seluruh repo. Berkas di luar kolom "boleh" yang ternya
 - `src/styles/legacy/student.css`: DS-1a (1) → B1 (2, tambah `.gps-wait`) → C1 (3).
 - `src/styles/legacy/content.css`: DS-1a (1) → C4 (3, pecah). ID-2 (2) hanya MENYALIN darinya (baca saja).
 - `src/components/hub/hub-section.tsx`: ID-2 (2) saja.
+- Aturan legacy yang kini kalah oleh `components/*` (pindahkan ke `pages/*.css` oleh pemiliknya; legacy tetap di `@layer base`, urutan layer TIDAK diubah):
+  - C4 (awal fase 3): `legacy/content.css` ~253-255 `.heading-actions > .button.secondary { padding; white-space: normal }` (tombol header meluap di 390px).
+  - C2: `legacy/school-charts.css` ~20 `.sc-month > .stat-card.stat-tile { padding:0; border:0; background:none }`.
+  - D1: `legacy/monitor.css` ~214, ~273 `.panel.recap-toolbar` (flex-direction/padding).
+  - D2: `legacy/spp.css` ~4 `.panel.spp-filters`.
+  - D3/D4: `legacy/campaigns.css` ~80, ~229, ~233, `legacy/sponsor.css` ~129, `legacy/review.css` ~130 (dialog kampanye layar penuh di HP, tombol footer membungkus, padding).
+  - Cabang fitur TIDAK boleh digabung ke master sebelum fase 4 selesai.
 - Kontrak antar-paket fase 2 tanpa impor silang: ID-2 membuka pengalih sekolah dengan
   `window.dispatchEvent(new CustomEvent("studenthub:open-school-switcher"))`; B1 mendengarkan event itu dan
   `openSchoolSwitcher()` (ekspor B1) mengirim event yang sama.
