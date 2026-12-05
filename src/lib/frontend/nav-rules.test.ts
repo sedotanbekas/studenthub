@@ -87,7 +87,7 @@ test("RBAC: admin tanpa billing.read tidak punya grup Keuangan; grup kosong tida
 });
 
 test("invarian: himpunan kunci menu = himpunan kunci modulesFor (tanpa hilang/ganda) dan semuanya dikenal", () => {
-  const cases: [Role, readonly string[] | undefined][] = [["SCHOOL_ADMIN", undefined], ["SUPER_ADMIN", undefined], ["SPONSOR", undefined], ["STUDENT", undefined], ["REGION_ADMIN", MONITORS]];
+  const cases: [Role, readonly string[] | undefined][] = [["SCHOOL_ADMIN", undefined], ["SUPER_ADMIN", undefined], ["SPONSOR", undefined], ["STUDENT", undefined], ["REGION_ADMIN", MONITORS], ["REGION_ADMIN", undefined], ["REGION_ADMIN", []]];
   for (const [role, perms] of cases) {
     const keys = navGroupsFor(role, perms, NONE).flatMap((g) => g.items.map((i) => i.key)).filter((k) => k !== "dashboard");
     assert.equal(new Set(keys).size, keys.length, `${role}: tanpa ganda`);

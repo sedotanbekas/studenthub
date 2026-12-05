@@ -32,6 +32,8 @@ const platform: Module[] = [
 const region: Module[] = [
   moduleOf("region-schools", "Sekolah wilayah", "Sekolah di provinsi/kota wilayah Anda beserta ringkasannya.", "school", "WILAYAH", ["/region/schools"], "listRegionSchools"),
 ];
+/** Modul sekolah yang boleh dibuka Admin Pemda (baca saja): Analitik SPP wilayah + 8 modul SEKOLAH TERPILIH (spec 6.3). */
+const REGION_SCHOOL_KEYS: ReadonlySet<string> = new Set(["spp-analytics", "attendance", "announcements", "students", "reports", "calendar", "academics", "billing", "school-settings"]);
 const sponsor: Module[] = [
   moduleOf("campaigns", "Kampanye", "Buat, ajukan, dan pantau iklan di beranda siswa.", "target", "IKLAN", ["/sponsor/ads", "/sponsor/banners", "/sponsor/targeting"], "listOwnAds"),
   moduleOf("analytics", "Analitik", "Pahami jangkauan dan performa kampanye Anda.", "chart", "IKLAN", ["/sponsor/analytics"], "getAdAnalyticsSummary"),
@@ -87,7 +89,7 @@ export function modulesFor(role: Role, permissions?: readonly string[]): Module[
 }
 function baseModules(role: Role): Module[] {
   if (role === "SUPER_ADMIN") return [...platform, ...school];
-  if (role === "REGION_ADMIN") return [...region, ...school];
+  if (role === "REGION_ADMIN") return [...region, ...school.filter(m => REGION_SCHOOL_KEYS.has(m.key))];
   return role === "SPONSOR" ? sponsor : role === "STUDENT" ? student : school;
 }
 /** Akun yang memilih sekolah lewat pemilih di atas halaman (super admin: semua sekolah; Admin Pemda: sekolah wilayahnya). */
