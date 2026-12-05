@@ -6,10 +6,12 @@ import { DEMO_PERSONAS, demoPersona } from "@/lib/frontend/demo-personas";
 import { nextLoginNotice, type LoginNotice, type LogoutReason } from "@/lib/frontend/identity-confirm-rules";
 import { demoHintCookie, initialSessionView, type SessionHint } from "@/lib/frontend/session-hint";
 import { readDemoTheme, writeDemoTheme } from "@/lib/frontend/theme";
+import { APPEARANCE_STORAGE_KEY } from "@/lib/schools/identity-rules";
 import type { SchoolThemeColors } from "@/lib/schools/theme-rules";
 import type { Identity } from "@/lib/frontend/types";
 import { unreadBadge } from "@/lib/frontend/unread-badge";
 import { loadSections } from "./sections";
+import { SCHOOL_STORAGE_KEY, parseSchoolRef, serializeSchoolRef, type SchoolRef } from "./shell/school-ref";
 import { forgetResume, playLogoutSplash } from "./splash";
 import { forgetWebPush } from "./web-push";
 
@@ -20,7 +22,6 @@ import { forgetWebPush } from "./web-push";
  */
 const DEMO_FLAG = "studenthub_demo";
 const DEMO_ROLE = "studenthub_demo_role";
-const SCHOOL_KEY = "studenthub_school";
 
 function demoIdentity(key: string): Identity {
   const identity = demoPersona(key).identity;
@@ -39,9 +40,14 @@ function restoredDemoKey(): string | null {
 }
 
 function clearDemoStorage() {
-  for (const key of [DEMO_FLAG, DEMO_ROLE, SCHOOL_KEY]) sessionStorage.removeItem(key);
+  for (const key of [DEMO_FLAG, DEMO_ROLE, SCHOOL_STORAGE_KEY]) sessionStorage.removeItem(key);
   writeDemoTheme(sessionStorage, null);
   writeDemoHint(false);
+}
+
+/** Keluar: cache tampilan sekolah dilupakan (halaman masuk umum tetap bermerek studenthub.id, tanpa kedip warna sekolah). */
+function forgetAppearance() {
+  try { localStorage.removeItem(APPEARANCE_STORAGE_KEY); } catch { /* penyimpanan diblokir: tidak ada cache untuk dihapus */ }
 }
 
 /** Penanda demo untuk render server /hub (src/lib/frontend/session-hint.ts). */
@@ -63,6 +69,7 @@ async function legacySession(): Promise<Identity | null> {
 export async function leaveEnvironment(): Promise<void> {
   unreadBadge.stop(); // N1: tidak ada polling terhadap sesi yang sedang dicabut
   clearDemoStorage();
+  forgetAppearance();
   forgetResume();
   await endServerSession();
 }
@@ -76,11 +83,14 @@ export interface HubSession {
   readonly me: Identity | null;
   readonly ready: boolean;
   readonly demo: boolean;
+  /** Sekolah terpilih (super admin / admin Pemda). */
+  readonly school: SchoolRef | null;
   readonly schoolId: string;
   readonly notice: string;
   /** Penjelasan di halaman masuk (mis. setelah "Bukan saya", A2); tidak hilang sendiri. */
   readonly loginNotice: LoginNotice | null;
   setNotice: (text: string) => void;
+  setSchool: (ref: SchoolRef | null) => void;
   setSchoolId: (id: string) => void;
   /** `covered`: identitas baru dipasang setelah tirai splash login menutup layar. */
   login: (covered?: Promise<void>) => Promise<void>;
@@ -100,7 +110,7 @@ function useSessionState(hint: SessionHint, demoEnabled: boolean) {
   const [me, setMe] = useState<Identity | null>(null);
   const [ready, setReady] = useState(() => initialSessionView(hint) === "login");
   const [demo, setDemo] = useState(false);
-  const [schoolId, setSchoolIdState] = useState("");
+  const [school, setSchoolState] = useState<SchoolRef | null>(null);
   const [notice, setNotice] = useState("");
   const [loginNotice, setLoginNotice] = useState<LoginNotice | null>(null);
   const account = hint.account;
@@ -122,7 +132,7 @@ function useSessionState(hint: SessionHint, demoEnabled: boolean) {
       Promise.resolve().then(() => { if (active) setReady(true); });
       legacySession().then(identity => { if (active && identity) setMe(identity); }).catch(() => {});
     }
-    Promise.resolve().then(() => { if (active) setSchoolIdState(sessionStorage.getItem(SCHOOL_KEY) ?? ""); });
+    Promise.resolve().then(() => { if (active) setSchoolState(parseSchoolRef(sessionStorage.getItem(SCHOOL_STORAGE_KEY))); });
     return () => { active = false; };
   }, [account, demoHinted, demoEnabled]);
   useEffect(() => {
@@ -131,7 +141,7 @@ function useSessionState(hint: SessionHint, demoEnabled: boolean) {
     return () => window.removeEventListener("studenthub:expired", expired);
   }, []);
   useEffect(() => { if (!notice) return; const timer = setTimeout(() => setNotice(""), 4500); return () => clearTimeout(timer); }, [notice]);
-  return { me, setMe, ready, setReady, demo, setDemo, schoolId, setSchoolIdState, notice, setNotice, loginNotice, setLoginNotice };
+  return { me, setMe, ready, setReady, demo, setDemo, school, setSchoolState, notice, setNotice, loginNotice, setLoginNotice };
 }
 
 type SessionState = ReturnType<typeof useSessionState>;
@@ -144,7 +154,7 @@ type SessionState = ReturnType<typeof useSessionState>;
 function useLogout(state: SessionState): (reason?: LogoutReason) => Promise<void> {
   const router = useRouter();
   const leaving = useRef(false);
-  const { demo, setDemo, setMe, setSchoolIdState, setLoginNotice } = state;
+  const { demo, setDemo, setMe, setSchoolState, setLoginNotice } = state;
   return useCallback(async (reason?: LogoutReason) => {
     if (leaving.current) return;
     leaving.current = true;
@@ -152,22 +162,23 @@ function useLogout(state: SessionState): (reason?: LogoutReason) => Promise<void
       unreadBadge.stop(); // N1 (keputusan integrasi 8): hentikan poller SEBELUM sesi dicabut -> tanpa "Sesi berakhir" palsu
       const covered = playLogoutSplash();
       clearDemoStorage();
+      forgetAppearance();
       forgetResume(); // keluar = sesi kerja selesai: halaman terakhir tidak dilanjutkan
       const ended = demo ? true : await api("/auth/logout", { method: "POST" }).then(() => true, () => endServerSession());
       if (!demo) void forgetWebPush(); // N3: langganan browser, badge ikon & notifikasi tampil dilepas (tanpa menunggu)
       await covered;
-      setDemo(false); setSchoolIdState(""); setMe(null);
+      setDemo(false); setSchoolState(null); setMe(null);
       setLoginNotice(n => nextLoginNotice(n, { kind: "LOGOUT", reason, ended }));
       router.replace("/hub", { scroll: false }); // posisi gulir diatur scroll-memory.ts
     } finally {
       leaving.current = false;
     }
-  }, [demo, router, setDemo, setLoginNotice, setMe, setSchoolIdState]);
+  }, [demo, router, setDemo, setLoginNotice, setMe, setSchoolState]);
 }
 
 export function useHubSession(hint: SessionHint, demoEnabled = true): HubSession {
   const state = useSessionState(hint, demoEnabled);
-  const { me, setMe, ready, setReady, demo, setDemo, schoolId, setSchoolIdState, notice, setNotice, loginNotice, setLoginNotice } = state;
+  const { me, setMe, ready, setReady, demo, setDemo, school, setSchoolState, notice, setNotice, loginNotice, setLoginNotice } = state;
   const logout = useLogout(state);
 
   const reloadMe = useCallback(async () => { const result = await api("/auth/me"); setMe(result.data as Identity); setReady(true); }, [setMe, setReady]);
@@ -177,22 +188,27 @@ export function useHubSession(hint: SessionHint, demoEnabled = true): HubSession
     clearDemoStorage();
     const identity = (await api("/auth/me")).data as Identity;
     await covered;
-    setDemo(false); setSchoolIdState(""); setMe(identity); setReady(true); setLoginNotice(n => nextLoginNotice(n, { kind: "LOGIN" }));
-  }, [setDemo, setLoginNotice, setMe, setReady, setSchoolIdState]);
+    setDemo(false); setSchoolState(null); setMe(identity); setReady(true); setLoginNotice(n => nextLoginNotice(n, { kind: "LOGIN" }));
+  }, [setDemo, setLoginNotice, setMe, setReady, setSchoolState]);
 
   const startDemo = useCallback((key: string, covered: Promise<void> = Promise.resolve()) => {
     void loadSections();
     void endServerSession(); // pastikan tidak ada sesi akun sungguhan yang tersisa di balik mode demo
     sessionStorage.setItem(DEMO_FLAG, "true"); sessionStorage.setItem(DEMO_ROLE, key); writeDemoHint(true);
-    void covered.then(() => { setDemo(true); setSchoolIdState(""); setMe(demoIdentity(key)); setLoginNotice(n => nextLoginNotice(n, { kind: "DEMO" })); });
-  }, [setDemo, setLoginNotice, setMe, setSchoolIdState]);
+    void covered.then(() => { setDemo(true); setSchoolState(null); setMe(demoIdentity(key)); setLoginNotice(n => nextLoginNotice(n, { kind: "DEMO" })); });
+  }, [setDemo, setLoginNotice, setMe, setSchoolState]);
 
   const switchPersona = useCallback((key: string) => {
     sessionStorage.setItem(DEMO_ROLE, key);
     setMe(demoIdentity(key));
   }, [setMe]);
 
-  const setSchoolId = useCallback((id: string) => { setSchoolIdState(id); sessionStorage.setItem(SCHOOL_KEY, id); }, [setSchoolIdState]);
+  const setSchool = useCallback((ref: SchoolRef | null) => {
+    setSchoolState(ref);
+    const raw = serializeSchoolRef(ref);
+    if (raw) sessionStorage.setItem(SCHOOL_STORAGE_KEY, raw); else sessionStorage.removeItem(SCHOOL_STORAGE_KEY);
+  }, [setSchoolState]);
+  const setSchoolId = useCallback((id: string) => setSchool(id ? { id, name: "" } : null), [setSchool]);
 
   const saveDemoTheme = useCallback((theme: SchoolThemeColors | null) => {
     writeDemoTheme(sessionStorage, theme);
@@ -200,5 +216,5 @@ export function useHubSession(hint: SessionHint, demoEnabled = true): HubSession
     if (key) setMe(demoIdentity(key));
   }, [setMe]);
 
-  return { me, ready, demo, schoolId, notice, loginNotice, setNotice, setSchoolId, login, logout, reloadMe, startDemo, switchPersona, saveDemoTheme };
+  return { me, ready, demo, school, schoolId: school?.id ?? "", notice, loginNotice, setNotice, setSchool, setSchoolId, login, logout, reloadMe, startDemo, switchPersona, saveDemoTheme };
 }

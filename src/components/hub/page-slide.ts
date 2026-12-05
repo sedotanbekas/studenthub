@@ -7,7 +7,7 @@ import { rememberStep, slideMode, tabDirection, traverseDirection, traverseKind,
  * mengabaikan z-index dan halaman baru sempat tampil di tempat sebelum animasi mulai, sehingga dua
  * halaman tumpang tindih. Di sini: saat navigasi dimulai, isi lama (.hub-view: banner demo + halaman)
  * disalin menjadi "hantu" statis; setelah halaman baru dirender (layout effect, sebelum dilukis) hantu &
- * isi baru dianimasikan dengan CSS biasa (src/styles/transitions.css) — urutan lapisan memakai z-index
+ * isi baru dianimasikan dengan CSS biasa (src/styles/shell/transitions.css) — urutan lapisan memakai z-index
  * biasa, sama di semua browser. Listener popstate dipasang saat modul dievaluasi (sebelum listener Next)
  * agar isi lama masih utuh saat disalin ketika tombol kembali ditekan. Jenis & arah geser (tab bottom nav
  * vs halaman di dalamnya): src/lib/frontend/page-slide-rules.ts.
@@ -99,7 +99,7 @@ function finishSlide(): void {
 }
 
 function slideDurationMs(): number {
-  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-duration")) || 420;
+  return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur-page")) || 420;
 }
 
 /** Dipanggil kerangka hub setiap path berganti — dalam layout effect, sebelum halaman baru dilukis. */

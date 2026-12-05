@@ -1,0 +1,21 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  .app-shell { min-height: 100dvh; display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+  .main-shell { min-width: 0; display: flex; flex-direction: column; }
+  .page-content { flex: 1; width: 100%; max-width: calc(var(--content-max) + var(--space-6) * 2); margin: 0 auto; padding: var(--space-6) var(--space-6) var(--space-12); display: flex; flex-direction: column; gap: var(--space-5); }
+  .standalone { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-6); text-align: center; }
+  .demo-banner { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--status-warning-line); border-radius: var(--radius-md); background: var(--status-warning-soft); color: var(--status-warning-ink); font-weight: var(--weight-bold); }
+  .demo-banner span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .demo-banner select { width: auto; margin-left: auto; }
+  .demo-banner .text-button { color: var(--status-warning-ink); }
+  /* Fokus tidak tertutup bar menempel (WCAG 2.4.11): gulir menyisakan ruang topbar & tab bar. */
+  @media (max-width: 960px) {
+    html { scroll-padding-top: calc(var(--topbar-h-mobile) + var(--space-4)); }
+    .app-shell { grid-template-columns: minmax(0, 1fr); }
+    .page-content { padding: var(--space-4) var(--space-4) var(--space-10); gap: var(--space-4); }
+  }
+  @media (max-width: 760px) {
+    html { scroll-padding-bottom: calc(var(--tab-bar-h) + var(--space-4) + env(safe-area-inset-bottom)); }
+    .page-content { padding-bottom: calc(var(--tab-bar-h) + var(--space-8) + env(safe-area-inset-bottom)); }
+  }
+}

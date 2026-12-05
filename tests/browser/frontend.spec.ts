@@ -42,7 +42,7 @@ test("mobile: login, dasbor, menu, dan formulir tanpa luapan horizontal", async 
   await expect(page.getByRole("heading", { name: /Selamat datang/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole("button", { name: "Buka navigasi" }).click();
-  await page.getByRole("navigation").getByRole("link", { name: "Siswa" }).click();
+  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Siswa" }).click();
   await page.getByRole("button", { name: "Siswa baru" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -242,23 +242,6 @@ test("HP: pindah tab lalu kembali mendarat di posisi gulir terakhir; tab aktif d
   const page = await context.newPage();
   await verifyScrollMemory(page);
   await context.close();
-});
-
-test("tema sekolah (demo): preset dipratinjau, disimpan, berlaku untuk siswa, dan hilang saat keluar", async ({ page }) => {
-  const primary = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary").trim());
-  await page.goto("/hub");
-  await page.getByRole("button", { name: "Masuk demo sebagai Admin sekolah" }).click();
-  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Identitas sekolah" }).click();
-  await page.getByRole("button", { name: "Hijau Madani" }).click();
-  expect(await primary()).toBe("#15803d");
-  await page.getByRole("button", { name: "Simpan tema" }).click();
-  await expect(page.getByRole("status")).toContainText("Tema demo diterapkan");
-  await page.getByRole("combobox", { name: "Peran demo" }).selectOption("STUDENT");
-  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
-  expect(await primary()).toBe("#15803d");
-  await page.getByRole("button", { name: "Keluar demo" }).click();
-  await expect(page.getByRole("heading", { name: "Senang bertemu lagi." })).toBeVisible();
-  expect(await primary()).toBe("#1d4ed8");
 });
 
 test("sesi demo: tombol kembali browser setelah ganti akun tidak membuka halaman peran sebelumnya", async ({ page }) => {

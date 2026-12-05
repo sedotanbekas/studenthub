@@ -19,7 +19,13 @@ import "../styles/components/stat.css";
 import "../styles/components/state.css";
 import "../styles/components/tabs.css";
 import "../styles/components/toast.css";
-import "../styles/legacy/shell.css";
+import "../styles/shell/app-shell.css";
+import "../styles/shell/sidebar.css";
+import "../styles/shell/topbar.css";
+import "../styles/shell/tab-bar.css";
+import "../styles/shell/identity.css";
+import "../styles/shell/transitions.css";
+import "../styles/legacy/login.css";
 import "../styles/legacy/content.css";
 import "../styles/legacy/student.css";
 import "../styles/legacy/charts.css";
@@ -33,10 +39,8 @@ import "../styles/legacy/accounts.css";
 import "../styles/legacy/school-charts.css";
 import "../styles/legacy/academics.css";
 import "../styles/legacy/wizards.css";
-import "../styles/legacy/glass.css";
 import "../styles/legacy/login-art.css";
 import "../styles/legacy/roles.css";
-import "../styles/legacy/transitions.css";
 import "../styles/legacy/splash.css";
 import "../styles/legacy/install.css";
 import "../styles/print.css";
@@ -54,6 +58,6 @@ export const metadata: Metadata = {
 /** theme-color dikelola saat runtime oleh applyTheme (warna banner tema sekolah), bukan di sini. */
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // Skrip boot splash (app/hub/layout.tsx) memasang data-splash & warna splash di <html> sebelum hidrasi.
+  // Skrip boot (app/(shell)/layout.tsx) memasang data-splash, warna splash, dan tampilan sekolah di <html> sebelum hidrasi.
   return <html lang="id" className={FONT_CLASSNAMES} suppressHydrationWarning><body>{children}</body></html>;
 }
