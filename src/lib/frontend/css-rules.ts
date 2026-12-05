@@ -89,9 +89,24 @@ function topLevelParts(value: string): string[] {
   return parts;
 }
 
+const NAMED_COLOR = /(?<![\w-])(?:white|black|red|green|blue|gray|grey|silver|orange|yellow|purple|pink)(?![\w-])/i;
+const COLOR_FUNCTION = /(?<![\w-])(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
+const HEX_COLOR = /#[0-9a-fA-F]{3,8}\b/;
+
+/** Nilai tanpa string dan url(...) agar nama warna di dalamnya tidak dianggap literal. */
+function withoutQuotedAndUrls(value: string): string {
+  return value.replace(/"[^"]*"|'[^']*'|url\([^)]*\)/gi, "");
+}
+
+/** Warna literal (hex, fungsi warna, nama warna) di mana pun dalam nilai, termasuk fallback var(--x, <literal>). */
+function hasColorLiteral(value: string): boolean {
+  const text = withoutQuotedAndUrls(value);
+  return HEX_COLOR.test(text) || COLOR_FUNCTION.test(text) || NAMED_COLOR.test(text);
+}
+
 function declarationProblem(file: string, { property, value }: CssDeclaration): string | null {
-  if (/#[0-9a-fA-F]{3,8}\b/.test(value) || /\b(?:rgba?|hsla?)\(/.test(value)) return `warna literal (pakai token): ${property}: ${value}`;
-  if ((property === "font-size" || property === "font") && /\d(?:\.\d+)?px\b/.test(value)) return `${property} dalam px (pakai --text-*): ${value}`;
+  if (hasColorLiteral(value)) return `warna literal (pakai token): ${property}: ${value}`;
+  if ((property === "font-size" || property === "font") && /\d(?:\.\d+)?px\b/i.test(value)) return `${property} dalam px (pakai --text-*): ${value}`;
   if (RADIUS_PROPERTY.test(property) && !topLevelParts(value).every(part => ALLOWED_RADIUS.has(part) || part.startsWith("var(--"))) {
     return `${property} literal (pakai --radius-*): ${value}`;
   }

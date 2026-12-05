@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, type ReactNode, type SyntheticEvent } from "react";
+import { useId, useLayoutEffect, useRef, type ReactNode, type SyntheticEvent } from "react";
 import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
 import { cx } from "./cx";
 import { IconButton } from "./icon-button";
@@ -35,10 +35,15 @@ export interface DialogFooterProps {
 export function Dialog({ title, eyebrow, onClose, busy = false, size = "md", variant = "modal", closeLabel = "Tutup", role, className, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  useEffect(() => {
+  // Layout effect: opener diambil sebelum fokus pindah; saat ditutup fokus dikembalikan ke pemicu bila masih ada.
+  useLayoutEffect(() => {
     const element = ref.current;
+    const opener = document.activeElement;
     element?.showModal();
-    return () => element?.close();
+    return () => {
+      if (element?.open) element.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
+    };
   }, []);
   const onCancel = (e: SyntheticEvent<HTMLDialogElement>) => {
     if (!isOwnDialogCancel(e)) return;
