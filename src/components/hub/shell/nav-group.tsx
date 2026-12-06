@@ -30,13 +30,15 @@ function NavItems({ group, currentKey, unread, onNavigate }: Pick<NavGroupViewPr
 export function NavGroupView(props: NavGroupViewProps) {
   const { group, open, subtitle, onToggle } = props;
   const listId = useId();
+  const labelId = `${listId}-label`;
+  const subId = `${listId}-sub`;
   if (!group.label) return <NavItems {...props} />;
   if (!group.collapsible) {
     return <div className="nav-group"><span className="nav-label">{group.label}{group.readOnly && <Badge tone="neutral">Baca saja</Badge>}</span><NavItems {...props} /></div>;
   }
   return <div className="nav-group">
-    <button type="button" className="nav-group-toggle" aria-expanded={open} aria-controls={listId} onClick={onToggle}>
-      <span className="nav-label">{group.label}{subtitle && <small>{subtitle}</small>}</span><Icon name="down" size={16} />
+    <button type="button" className="nav-group-toggle" aria-expanded={open} aria-controls={listId} aria-labelledby={labelId} aria-describedby={subtitle ? subId : undefined} onClick={onToggle}>
+      <span className="nav-label"><span id={labelId}>{group.label}</span>{subtitle && <small id={subId}>{subtitle}</small>}</span><Icon name="down" size={16} />
     </button>
     <div id={listId} className="nav-group-items" hidden={!open}><NavItems {...props} /></div>
   </div>;

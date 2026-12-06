@@ -81,19 +81,46 @@ function useSectionGuard(me: Identity | null, section: string) {
   useEffect(() => { if (forbidden) { cancelPageSlide(); router.replace("/hub", { scroll: false }); } }, [forbidden, router]);
 }
 
-/** Laci navigasi HP: fokus pindah ke laci, Escape menutup, fokus kembali ke tombol pembuka. */
-function useDrawer() {
+/**
+ * Laci navigasi HP: fokus pindah ke laci (sidebar.tsx), Escape menutup, fokus kembali ke tombol pembuka setelah
+ * laci tertutup dan tak terlihat lagi. Pindah halaman (mis. "Buang perubahan") ikut menutup laci.
+ */
+function useDrawer(pathname: string) {
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLElement | null>(null);
+  const restore = useRef(false);
+  const openRef = useRef(false);
+  const pending = useRef<(() => void) | null>(null);
+  useLayoutEffect(() => { openRef.current = open; }, [open]);
   const show = useCallback(() => { opener.current = document.activeElement as HTMLElement | null; setOpen(true); }, []);
-  const hide = useCallback((restoreFocus = true) => { setOpen(false); if (restoreFocus) opener.current?.focus(); }, []);
+  const hide = useCallback((restoreFocus = true) => { restore.current = restoreFocus; setOpen(false); }, []);
+  /** Pemicu dialog di dalam laci (Cari menu, Pilih sekolah): tutup laci, kembalikan fokus ke tombol pembuka, BARU jalankan aksi — dialog lalu mengembalikan fokus ke tombol pembuka, bukan pemicu yang tersembunyi. */
+  const handoff = useCallback((action: () => void) => {
+    if (!openRef.current) { action(); return; }
+    pending.current = action;
+    restore.current = true;
+    setOpen(false);
+  }, []);
+  useEffect(() => {
+    if (open) return;
+    if (restore.current) { restore.current = false; opener.current?.focus(); }
+    const action = pending.current;
+    pending.current = null;
+    action?.();
+  }, [open]);
+  const lastPath = useRef(pathname);
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    if (openRef.current) hide(false);
+  }, [pathname, hide]);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") hide(); };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open, hide]);
-  return { open, show, hide };
+  return { open, show, hide, handoff };
 }
 
 /**
@@ -142,7 +169,7 @@ function SignedInShell({ me, env, session, section, unread, drawer, search, chil
     {sidebarOpen && <button className="sidebar-overlay" aria-label="Tutup navigasi" onClick={() => drawer.hide()} />}
     {/* "Masuk sebagai": Keluar = kembali ke akun super admin (sesi super admin disimpan proxy web). */}
     <Sidebar me={me} env={env} groups={groups} currentKey={home || !current ? "dashboard" : current.key} unread={unread} open={sidebarOpen} demo={demo} school={school}
-      onNavigate={() => drawer.hide(false)} onSearch={search.show} onLogout={me.impersonation ? endImpersonation : session.logout} />
+      onNavigate={() => drawer.hide(false)} onOverlay={drawer.handoff} onSearch={search.show} onLogout={me.impersonation ? endImpersonation : session.logout} />
     <div className="main-shell" inert={sidebarOpen}><Topbar key={me.user.id} title={current?.title ?? homeTitle(me)} home={home || restricted} unread={unread} me={me} env={env} onMenu={drawer.show} onSearch={search.show} />
       {/* .hub-view = seluruh isi yang ikut tergulir, digeser utuh saat pindah halaman (page-slide.ts). */}
       <main id="main-content" className="page-content"><div className="hub-view">{me.impersonation && <ImpersonationBanner me={me} />}{demo && <DemoBanner me={me} onPersona={session.switchPersona} onExit={session.logout} />}
@@ -176,7 +203,7 @@ export function HubShell({ hint, env, children }: { hint: SessionHint; env: AppE
   useLayoutEffect(() => { restoreScroll(pathname); playPageSlide(pathname); }, [pathname]);
   // Splash + halaman terakhir yang dilanjutkan (setelah forgetScrollPositions di atas).
   const resuming = useSplash(me, demo, session.ready && sections.ready, pathname);
-  const drawer = useDrawer();
+  const drawer = useDrawer(pathname);
   const search = useMenuSearch(Boolean(me));
   const unread = useUnreadBadge(me, demo);
   useAppearance(me, demo, session.ready);

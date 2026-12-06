@@ -82,12 +82,16 @@ test("Ctrl+K membuka Cari menu; 'absen' -> Kehadiran pertama; Enter berpindah; t
   const dialog = page.getByRole("dialog", { name: "Cari menu" });
   await expect(dialog).toBeVisible();
   const box = dialog.getByRole("combobox");
-  await box.fill("zzz");
+  // Fokus pertama dialog = kolom cari (data-autofocus), jadi ketikan langsung masuk.
+  await expect(box).toBeFocused();
+  await page.keyboard.type("zzz");
+  await expect(box).toHaveValue("zzz");
   await expect(dialog.getByText("Tidak ada menu yang cocok.")).toBeVisible();
   await expect(dialog.getByText("Coba kata lain, mis. absen, SPP, atau guru.")).toBeVisible();
-  await box.fill("absen");
+  await box.press("Control+a");
+  await page.keyboard.type("absen");
   await expect(dialog.getByRole("option").first()).toContainText("Kehadiran");
-  await box.press("Enter");
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/hub\/attendance$/);
   await expect(dialog).toHaveCount(0);
   await page.getByRole("button", { name: "Cari menu", exact: true }).first().click();
@@ -124,6 +128,40 @@ test("HP 390px siswa: tab bar Beranda, Kehadiran, Rapor, Tagihan, Menu; tanpa lu
   await bar.getByRole("button", { name: "Menu, buka navigasi" }).click();
   await expect(sidebar(page).getByRole("link", { name: "Keamanan akun" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Ctrl+K tepat setelah kerangka muncul tidak terlewat (listener dipasang sekali saat mount)", async ({ page }) => {
+  await page.addInitScript(() => {
+    const fire = () => {
+      if (!document.querySelector(".app-shell")) return false;
+      const event = new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true });
+      document.dispatchEvent(event);
+      (window as unknown as { __ctrlKPrevented: boolean }).__ctrlKPrevented = event.defaultPrevented;
+      return true;
+    };
+    const watch = new MutationObserver(() => { if (fire()) watch.disconnect(); });
+    document.addEventListener("DOMContentLoaded", () => watch.observe(document.documentElement, { childList: true, subtree: true }));
+  });
+  await demoAs(page, "Admin sekolah");
+  await expect(page.getByRole("dialog", { name: "Cari menu" })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __ctrlKPrevented?: boolean }).__ctrlKPrevented)).toBe(true);
+});
+
+test("HP 390px: laci memfokuskan Beranda; Escape mengembalikan fokus ke tombol Menu; Cari menu dari laci kembali ke tombol Menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await demoAs(page, "Siswa · Alya");
+  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
+  const menu = page.getByRole("navigation", { name: "Navigasi cepat" }).getByRole("button", { name: "Menu, buka navigasi" });
+  await menu.click();
+  await expect(sidebar(page).getByRole("link", { name: "Beranda" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await page.locator(".sidebar .menu-search-trigger").click();
+  await expect(page.getByRole("dialog", { name: "Cari menu" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(menu).toBeFocused();
 });
 
 const cache = () => serializeAppearance(buildAppearance({

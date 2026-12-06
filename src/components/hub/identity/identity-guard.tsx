@@ -51,7 +51,7 @@ export function UnsavedDialog({ onStay, onLeave }: UnsavedDialogProps) {
   return <Dialog title="Buang perubahan?" role="alertdialog" size="md" onClose={onStay}>
     <DialogBody><p>Isian yang belum disimpan akan hilang.</p></DialogBody>
     <DialogFooter>
-      <Button autoFocus onClick={onStay}>Kembali mengisi</Button>
+      <Button data-autofocus onClick={onStay}>Kembali mengisi</Button>
       <Button variant="danger" onClick={onLeave}>Buang perubahan</Button>
     </DialogFooter>
   </Dialog>;

@@ -40,6 +40,8 @@ export function Dialog({ title, eyebrow, onClose, busy = false, size = "md", var
     const element = ref.current;
     const opener = document.activeElement;
     element?.showModal();
+    // React `autoFocus` tidak jalan di dalam <dialog>; elemen bertanda data-autofocus mendapat fokus pertama.
+    element?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
     return () => {
       if (element?.open) element.close();
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });

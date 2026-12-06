@@ -42,8 +42,8 @@
   .login-env { margin: var(--space-1) 0 0; }
   /* Laci navigasi HP/tablet. */
   @media (max-width: 960px) {
-    .sidebar { position: fixed; z-index: var(--z-drawer); top: 0; left: 0; width: min(300px, 86vw); padding-top: calc(var(--space-5) + env(safe-area-inset-top)); padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; border-right: 0; box-shadow: var(--shadow-3); transform: translateX(-100%); visibility: hidden; transition: transform var(--dur-base) var(--ease-page), visibility var(--dur-base); }
-    .sidebar.open { transform: none; visibility: visible; }
+    .sidebar { position: fixed; z-index: var(--z-drawer); top: 0; left: 0; width: min(300px, 86vw); padding-top: calc(var(--space-5) + env(safe-area-inset-top)); padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; border-right: 0; box-shadow: var(--shadow-3); transform: translateX(-100%); visibility: hidden; transition: transform var(--dur-base) var(--ease-page), visibility 0s linear var(--dur-base); }
+    .sidebar.open { transform: none; visibility: visible; transition: transform var(--dur-base) var(--ease-page), visibility 0s; }
     .sidebar-overlay { display: block; position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--overlay); }
   }
   @media (forced-colors: active) {

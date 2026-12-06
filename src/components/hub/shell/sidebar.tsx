@@ -16,7 +16,7 @@ import { MenuInstallButton } from "../install";
 import { ContrastSwitch } from "./contrast-switch";
 import { NavGroupView } from "./nav-group";
 import { useNavGroupState } from "./nav-state";
-import { SchoolSwitcherButton } from "./school-switcher";
+import { SchoolSwitcherButton, openSchoolSwitcher } from "./school-switcher";
 import type { SchoolRef } from "./school-ref";
 
 export interface SidebarProps {
@@ -30,6 +30,8 @@ export interface SidebarProps {
   readonly demo: boolean;
   readonly school: SchoolRef | null;
   readonly onNavigate: () => void;
+  /** Pemicu dialog (Cari menu, Pilih sekolah): tutup laci dan kembalikan fokus ke tombol pembuka sebelum dialog terbuka. */
+  readonly onOverlay: (action: () => void) => void;
   readonly onSearch: () => void;
   readonly onLogout: () => Promise<void>;
 }
@@ -57,7 +59,7 @@ function schoolSubtitle(group: NavGroup, school: SchoolRef | null, demo: boolean
 }
 
 /** Sidebar (≥961px menempel kiri; ≤960px laci): kepala, pengalih sekolah, Cari menu, menu bergrup, kaki akun. */
-export function Sidebar({ me, env, groups, currentKey, unread, open, demo, school, onNavigate, onSearch, onLogout }: SidebarProps) {
+export function Sidebar({ me, env, groups, currentKey, unread, open, demo, school, onNavigate, onOverlay, onSearch, onLogout }: SidebarProps) {
   const aside = useRef<HTMLElement>(null);
   const { stored, setOpen } = useNavGroupState();
   const { role } = me.user;
@@ -65,8 +67,8 @@ export function Sidebar({ me, env, groups, currentKey, unread, open, demo, schoo
   useEffect(() => { if (open) aside.current?.querySelector<HTMLElement>(".nav-item")?.focus(); }, [open]);
   return <aside ref={aside} className={`sidebar ${open ? "open" : ""}`}>
     <SidebarHead me={me} onNavigate={onNavigate} />
-    {(role === "SUPER_ADMIN" || role === "REGION_ADMIN") && <SchoolSwitcherButton school={school} onOpen={onNavigate} />}
-    <button type="button" className="menu-search-trigger" onClick={() => { onNavigate(); onSearch(); }}><Icon name="search" size={18} /><span>Cari menu</span><kbd>Ctrl K</kbd></button>
+    {(role === "SUPER_ADMIN" || role === "REGION_ADMIN") && <SchoolSwitcherButton school={school} onOpen={() => onOverlay(openSchoolSwitcher)} />}
+    <button type="button" className="menu-search-trigger" onClick={() => onOverlay(onSearch)}><Icon name="search" size={18} /><span>Cari menu</span><kbd>Ctrl K</kbd></button>
     <nav aria-label="Navigasi utama">{groups.map(group => {
       const groupOpen = isGroupOpen(group, currentKey, stored);
       return <NavGroupView key={group.id} group={group} currentKey={currentKey} open={groupOpen} subtitle={schoolSubtitle(group, school, demo)} unread={unread}
