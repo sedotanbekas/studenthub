@@ -1,0 +1,22 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Pengaturan aplikasi: identitas aplikasi (nama & logo) lalu pengaturan iklan, sponsor & absensi. */
+  .app-settings-page { display: flex; flex-direction: column; gap: var(--space-5); }
+  .app-identity { display: flex; flex-direction: column; gap: var(--space-4); }
+  .app-identity-preview { display: flex; align-items: center; min-height: 72px; padding: var(--space-4) var(--space-5); border: var(--border-w) dashed var(--border-2); border-radius: var(--radius-md); background: var(--surface-1); overflow: hidden; }
+  .app-identity-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
+  .app-identity-block { display: flex; flex-direction: column; gap: var(--space-3); align-content: start; margin: 0; padding: 0; border: 0; }
+  .app-identity-block .theme-actions { justify-content: flex-start; }
+  .app-identity-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  .app-identity-logo-box { display: inline-grid; place-items: center; width: 64px; height: 64px; border: var(--border-w) solid var(--border-2); border-radius: var(--radius-md); background: var(--surface-1); }
+  .app-identity-logo-box .brand-logo { width: 48px; height: 48px; }
+  .app-logo-pick { position: relative; overflow: hidden; cursor: pointer; }
+  .app-logo-pick input { position: absolute; inset: 0; width: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+  .app-logo-pick:focus-within { outline: var(--focus-w) solid var(--focus-color); outline-offset: var(--focus-offset); }
+  .app-logo-pick.is-disabled { opacity: 0.55; pointer-events: none; }
+  .app-settings-group { display: flex; flex-direction: column; gap: var(--space-3); }
+  .app-settings-subtitle { margin: var(--space-2) 0 0; font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .theme-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); }
+  @media (max-width: 760px) { .app-identity-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .theme-actions, .theme-actions .button { width: 100%; } }
+}

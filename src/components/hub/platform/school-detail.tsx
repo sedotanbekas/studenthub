@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/pages/accounts.css";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/frontend/api";
@@ -7,8 +8,12 @@ import { demoRows } from "@/lib/frontend/demo";
 import { demoAccountCounts } from "@/lib/frontend/demo-accounts";
 import { number } from "@/lib/frontend/format";
 import type { Operation, Row } from "@/lib/frontend/types";
+import { Badge } from "@/components/ui/badge";
+import { Button, LinkButton } from "@/components/ui/button";
+import { FilterChips } from "@/components/ui/filter-chips";
+import { PageHeader } from "@/components/ui/page-header";
+import { EmptyState, Skeleton } from "@/components/ui/state";
 import { ActionDialog } from "../action-dialog";
-import { Segmented } from "../charts/segmented";
 import { useHub } from "../context";
 import { HubLink } from "../hub-link";
 import { Icon } from "../icon";
@@ -57,18 +62,16 @@ function SchoolHeading({ school, onAction }: { school: SchoolDetailDto; onAction
   const place = [school.city?.name, school.province?.name].filter(Boolean).join(", ");
   const toggle = operation(school.isActive ? "deactivatePlatformSchool" : "reactivatePlatformSchool");
   const manage = () => { setSchoolId(school.id); capturePage("forward"); router.push("/hub/students", { scroll: false }); };
-  return <div className="page-heading school-detail-heading">
-    <div>
-      <HubLink className="text-button back-link" href="/hub/schools"><Icon name="back" size={16} />Semua sekolah</HubLink>
-      <h1>{school.name}</h1>
-      <p>{[school.npsn ? `NPSN ${school.npsn}` : "Belum ada NPSN", place].filter(Boolean).join(" · ")} <span className={`status ${school.isActive ? "green" : "red"}`}><i />{school.isActive ? "Aktif" : "Nonaktif"}</span></p>
-    </div>
-    <div className="heading-actions">
-      <button type="button" className="button primary" onClick={manage}><Icon name="arrow" size={16} />Kelola data sekolah</button>
-      <button type="button" className="button secondary" onClick={() => onAction({ op: operation("updatePlatformSchool"), initial: school as unknown as Row })}>Ubah data sekolah</button>
-      {toggle && <button type="button" className="button secondary" onClick={() => onAction({ op: toggle, initial: { id: school.id, name: school.name } })}>{school.isActive ? "Nonaktifkan" : "Aktifkan kembali"}</button>}
-    </div>
-  </div>;
+  const description = <>{[school.npsn ? `NPSN ${school.npsn}` : "Belum ada NPSN", place].filter(Boolean).join(" · ")} <Badge tone={school.isActive ? "success" : "danger"}>{school.isActive ? "Aktif" : "Nonaktif"}</Badge></>;
+  const actions = <>
+    <Button variant="primary" iconEnd="arrow" onClick={manage}>Kelola data sekolah</Button>
+    <Button onClick={() => onAction({ op: operation("updatePlatformSchool"), initial: school as unknown as Row })}>Ubah data sekolah</Button>
+    {toggle && <Button onClick={() => onAction({ op: toggle, initial: { id: school.id, name: school.name } })}>{school.isActive ? "Nonaktifkan" : "Aktifkan kembali"}</Button>}
+  </>;
+  return <>
+    <HubLink className="text-button back-link" href="/hub/schools"><Icon name="back" size={16} />Semua sekolah</HubLink>
+    <PageHeader title={school.name} description={description} actions={actions} />
+  </>;
 }
 
 function SchoolStats({ school }: { school: SchoolDetailDto }) {
@@ -83,8 +86,8 @@ function SchoolAccounts({ school, onAction, version }: { school: SchoolDetailDto
   const base = `schoolId=${encodeURIComponent(school.id)}`;
   return <section className="panel school-accounts">
     <div className="school-accounts-top">
-      <Segmented options={options} value={tab} onChange={setTab} ariaLabel="Jenis akun" />
-      {tab === "admins" && <button type="button" className="button secondary small-button" onClick={() => onAction({ op: operation("createPlatformUser"), initial: { role: "SCHOOL_ADMIN", schoolId: school.id } })}><Icon name="plus" size={15} />Tambah admin</button>}
+      <FilterChips options={options} value={tab} onChange={value => setTab(value as Tab)} label="Jenis akun" />
+      {tab === "admins" && <Button size="sm" icon="plus" onClick={() => onAction({ op: operation("createPlatformUser"), initial: { role: "SCHOOL_ADMIN", schoolId: school.id } })}>Tambah admin</Button>}
     </div>
     {tab === "admins"
       ? <AccountList key={`a${version}`} query={`${base}&role=SCHOOL_ADMIN`} emptyText="Sekolah ini belum punya akun admin." />
@@ -98,8 +101,8 @@ export function SchoolDetail({ id }: { id: string }) {
   const { school, error } = useSchool(id, version);
   if (!school) {
     return <div className="workspace-page">{error
-      ? <div className="empty-state"><h2>{error}</h2><HubLink className="button primary" href="/hub/schools">Kembali ke daftar sekolah</HubLink></div>
-      : <div className="table-loading" role="status" aria-label="Memuat detail sekolah">{[1, 2, 3].map(i => <div className="skeleton" key={i} />)}</div>}</div>;
+      ? <EmptyState icon="school" title={error} action={<LinkButton variant="primary" href="/hub/schools">Kembali ke daftar sekolah</LinkButton>} />
+      : <Skeleton label="Memuat detail sekolah" block lines={3} />}</div>;
   }
   return <div className="workspace-page school-detail">
     <SchoolHeading school={school} onAction={setAction} />

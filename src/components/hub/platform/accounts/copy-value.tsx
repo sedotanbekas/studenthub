@@ -1,7 +1,8 @@
 "use client";
+import "@/styles/pages/accounts.css";
 import { useState } from "react";
 import { useHub } from "../../context";
-import { Icon } from "../../icon";
+import { IconButton } from "@/components/ui/icon-button";
 
 /** Nilai yang bisa disalin satu klik (ID login, kata sandi bawaan) — untuk verifikasi keluhan tester. */
 export function CopyValue({ label, value }: { label: string; value: string }) {
@@ -20,6 +21,6 @@ export function CopyValue({ label, value }: { label: string; value: string }) {
   return <span className="copy-value">
     <span className="copy-label">{label}</span>
     <code>{value}</code>
-    <button type="button" className="icon-button copy-button" aria-label={`Salin ${label}`} onClick={copy}><Icon name={copied ? "check" : "copy"} size={15} /></button>
+    <IconButton className="copy-button" size="sm" label={`Salin ${label}`} icon={copied ? "check" : "copy"} onClick={copy} />
   </span>;
 }

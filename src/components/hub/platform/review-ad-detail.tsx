@@ -1,5 +1,4 @@
 "use client";
-import "@/styles/legacy/ads.css";
 import { useState } from "react";
 import type { ReviewAdDto } from "@/lib/frontend/ad-types";
 import { bannerSrc, linkHost } from "@/lib/frontend/ad-media";

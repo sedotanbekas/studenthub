@@ -1,10 +1,14 @@
 "use client";
-import "@/styles/legacy/roles.css";
+import "@/styles/pages/roles.css";
+import "@/styles/patterns/form-grid.css";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/frontend/api";
 import { number } from "@/lib/frontend/format";
 import { roleLabels } from "@/lib/frontend/modules";
 import type { Module } from "@/lib/frontend/types";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { EmptyState, ErrorState, Skeleton } from "@/components/ui/state";
 import { useHub } from "../../context";
 import { Icon } from "../../icon";
 import { RoleEditor } from "./role-editor";
@@ -33,18 +37,17 @@ export function RolesPage({ module }: { module: Module }) {
   }, []);
   useEffect(() => { if (!demo) void Promise.resolve().then(load); }, [demo, load]);
 
-  if (demo) return <section className="panel roles-intro"><h1>{module.title}</h1><div className="info-message">Peran & hak akses memakai data sungguhan. Masuk dengan akun super admin untuk mengatur peran.</div></section>;
+  if (demo) return <div className="roles-page"><PageHeader title={module.title} description={module.description} /><div className="info-message">Peran & hak akses memakai data sungguhan. Masuk dengan akun super admin untuk mengatur peran.</div></div>;
   const current = roles?.find(r => r.id === selected) ?? null;
   return <div className="roles-page">
-    <header className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div>
-      {canManage && <button className="button primary" onClick={() => { setCreating(true); setSelected(null); }}><Icon name="plus" size={18} />Peran baru</button>}</header>
-    {error && <div className="error-message" role="alert">{error}</div>}
-    {!roles ? <div className="skeleton" /> : <div className="roles-layout">
+    <PageHeader title={module.title} description={module.description} actions={canManage && <Button variant="primary" icon="plus" onClick={() => { setCreating(true); setSelected(null); }}>Peran baru</Button>} />
+    {error && <ErrorState message={error} onRetry={() => void load()} />}
+    {!roles ? (error ? null : <Skeleton label="Memuat peran" lines={5} />) : <div className="roles-layout">
       <RoleList roles={roles} selected={selected} onSelect={id => { setSelected(id); setCreating(false); }} />
       <div className="roles-detail">
         {creating && <CreateRole roles={roles} onCancel={() => setCreating(false)} onCreated={async id => { await load(); setCreating(false); setSelected(id); }} />}
         {!creating && current && <RoleEditor key={current.id} role={current} catalog={catalog} canManage={canManage} onChanged={load} onDeleted={async () => { setSelected(null); await load(); }} />}
-        {!creating && !current && <div className="panel roles-empty"><Icon name="shield" size={28} /><p>Pilih peran di kiri untuk melihat dan mencentang hak aksesnya.</p></div>}
+        {!creating && !current && <div className="panel"><EmptyState icon="shield" size="panel" title="Pilih peran di kiri untuk melihat dan mencentang hak aksesnya." /></div>}
       </div>
     </div>}
   </div>;
@@ -86,6 +89,6 @@ function CreateRole({ roles, onCancel, onCreated }: { roles: AccessRole[]; onCan
       <label className="field full-width">Salin centang dari<select name="copyFromId" defaultValue={sources.find(s => s.isSystem)?.id ?? ""} key={baseRole}><option value="">Kosong (hanya hak dasar)</option>{sources.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
     </div>
     {error && <div className="error-message" role="alert">{error}</div>}
-    <div className="roles-actions"><button type="button" className="button secondary" onClick={onCancel}>Batal</button><button className="button primary" disabled={busy}>{busy ? "Membuat…" : "Buat peran"}</button></div>
+    <div className="roles-actions"><Button onClick={onCancel}>Batal</Button><Button type="submit" variant="primary" disabled={busy}>{busy ? "Membuat…" : "Buat peran"}</Button></div>
   </form>;
 }
