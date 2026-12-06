@@ -18,7 +18,7 @@ export const FIELD_LABELS: Readonly<Record<string, string>> = {
   occurredAt: "Waktu", failureReason: "Alasan gagal", device: "Perangkat & browser", isNewDevice: "Perangkat baru", location: "Perkiraan lokasi",
   isp: "Penyedia internet (ISP)", deviceType: "Jenis perangkat", browser: "Browser", os: "Sistem operasi", deviceModel: "Model perangkat",
   countryCode: "Kode negara", userAgent: "User-agent",
-  // Tema sekolah
+  // Identitas sekolah
   theme: "Tema", preset: "Preset tema", primaryColor: "Warna utama", secondaryColor: "Warna kedua", bannerColor: "Warna banner", animationColor: "Warna animasi",
   logoColor: "Warna logo", isCustom: "Tema khusus",
   // Sekolah & wilayah
@@ -65,7 +65,7 @@ export const FIELD_LABELS: Readonly<Record<string, string>> = {
   isSnapshot: "Salinan saat terbit", ready: "Siap terbit", incomplete: "Belum lengkap", noReportCard: "Belum punya rapor",
   attendanceUnclosedDates: "Tanggal absensi belum ditutup", reportCards: "Rapor", activeStudents: "Siswa aktif", studentsWithGrades: "Siswa bernilai",
   studentsComplete: "Siswa lengkap",
-  // Tagihan & pembayaran
+  // Tagihan
   voidedAt: "Dibatalkan pada", invoiceNoFrom: "Nomor tagihan dari", invoiceNoTo: "Nomor tagihan sampai", skippedCount: "Jumlah dilewati", hint: "Petunjuk",
   voidedBy: "Dibatalkan oleh", recordedBy: "Dicatat oleh", issuedAt: "Diterbitkan pada", possibleDuplicateOf: "Kemungkinan duplikat dari", history: "Riwayat",
   submission: "Bukti transfer", billing: "Tagihan", studentsNotFullyPaid: "Siswa belum lunas", studentsOverdue: "Siswa lewat jatuh tempo",

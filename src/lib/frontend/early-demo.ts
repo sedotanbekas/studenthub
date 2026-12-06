@@ -1,6 +1,6 @@
 /**
  * Halaman masuk dirender server, jadi tombol "Coba tanpa login" sudah terlihat SEBELUM JS aktif. Ketukan
- * pada saat itu dicatat oleh skrip sebaris kecil (app/hub/layout.tsx) lalu dijalankan Login setelah
+ * pada saat itu dicatat oleh skrip sebaris kecil (app/(shell)/layout.tsx) lalu dijalankan Login setelah
  * hidrasi — ketukan pengguna di HP lambat tidak hilang.
  */
 export const EARLY_DEMO = { attribute: "data-demo-persona", key: "__studenthubEarlyDemo", hydrated: "__studenthubHydrated" } as const;
