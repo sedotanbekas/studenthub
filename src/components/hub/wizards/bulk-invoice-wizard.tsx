@@ -9,7 +9,7 @@ import { useSaving } from "../academics/use-academics";
 import { useHub } from "../context";
 import { Icon } from "../icon";
 import { NumericField } from "../numeric-input";
-import { StepActions, StepIntro, useWizardApi, WizardDialog, type CustomActionProps } from "./wizard-kit";
+import { StepActions, StepIntro, useWizardApi, WizardDialog, WizardOutcome, type CustomActionProps } from "./wizard-kit";
 
 /** Wizard tagihan SPP satu periode: periode & nominal -> penerima -> pratinjau (dry run) -> terbitkan. */
 interface BulkResult {
@@ -42,7 +42,7 @@ export function BulkInvoiceWizard({ onClose, onDone, onFallback }: CustomActionP
   const changeWho = (next: Recipients) => { setWho(next); setPreview(null); };
   const runPreview = () => saving.run(async () => { if (scope.problem) throw new Error(scope.problem); setPreview(await send<BulkResult>("/school/invoices/bulk", "POST", body(true))); setIndex(2); });
   const runPublish = () => saving.run(async () => { const done = await send<BulkResult>("/school/invoices/bulk", "POST", body(false)); setResult(done); onDone(); toast(`${done.created} tagihan terbit.`); });
-  return <WizardDialog eyebrow="Tagihan & pembayaran" title="Tagihan SPP massal" steps={STEPS} index={index} reachable={reachable} lockedBefore={result ? 3 : 0} onStep={setIndex} onClose={onClose} busy={saving.busy}
+  return <WizardDialog eyebrow="Tagihan" title="Tagihan SPP massal" steps={STEPS} index={index} reachable={reachable} lockedBefore={result ? 3 : 0} onStep={setIndex} onClose={onClose} busy={saving.busy}
     fallback={onFallback && !result ? { label: "Formulir lengkap (nominal berbeda per siswa)", onClick: onFallback } : undefined}>
     {index === 0 && <PeriodStep period={period} onChange={changePeriod} onNext={() => setIndex(1)} ok={periodOk} />}
     {index === 1 && <RecipientsStep who={who} onChange={changeWho} problem={scope.problem ?? null} busy={saving.busy} onBack={() => setIndex(0)} onPreview={runPreview} />}
@@ -136,7 +136,9 @@ interface PublishProps { preview: BulkResult | null; result: BulkResult | null; 
 
 function PublishStep({ preview, result, notify, busy, onNotify, onPublish, onBack, onClose }: PublishProps) {
   if (result) return <>
-    <StepIntro title="Tagihan terbit" tone="success" why={`${result.created} tagihan dibuat${result.invoiceNoFrom ? ` (${result.invoiceNoFrom} – ${result.invoiceNoTo})` : ""}, total ${rupiah(result.totalAmount)}.`} />
+    <WizardOutcome title={`${result.created} tagihan terbit`} next={[{ label: "Lihat daftar tagihan", href: "/hub/billing" }, { label: "Buka analitik SPP", href: "/hub/spp-analytics" }]}>
+      <p>{`Total ${rupiah(result.totalAmount)}${result.invoiceNoFrom ? `, nomor ${result.invoiceNoFrom} – ${result.invoiceNoTo}` : ""}. Tagihan sudah terlihat di aplikasi siswa.`}</p>
+    </WizardOutcome>
     <StepActions><button type="button" className="button primary" onClick={onClose}>Selesai</button></StepActions>
   </>;
   return <>
