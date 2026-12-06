@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/pages/documents.css";
 import { display } from "@/lib/frontend/format";
 import type { OwnReportCardDetailDto, ReportCardDetailDto } from "@/lib/report-cards/schemas";
 import type { Row } from "@/lib/frontend/types";
@@ -39,11 +40,11 @@ export function ReportCardDocument({ card }: { card: ReportCardData }) {
       <div><dt>Kelas</dt><dd>{card.className}</dd></div>
       <div><dt>Semester</dt><dd>{term}</dd></div>
     </dl>
-    <div className="table-scroll"><table className="report-grades"><thead><tr><th scope="col">No</th><th scope="col">Mata pelajaran</th><th scope="col">KKM</th><th scope="col">Nilai akhir</th><th scope="col">Predikat</th><th scope="col">Capaian kompetensi</th></tr></thead>
+    <div className="table-scroll"><table className="doc-table report-grades"><thead><tr><th scope="col">No</th><th scope="col">Mata pelajaran</th><th scope="col">KKM</th><th scope="col">Nilai akhir</th><th scope="col">Predikat</th><th scope="col">Capaian kompetensi</th></tr></thead>
       <tbody>{card.grades.map((g, i) => <tr key={`${g.subjectName}-${i}`}><td>{i + 1}</td><td>{g.subjectName}</td><td>{g.kkm}</td><td className={g.score < g.kkm ? "below-kkm" : ""}>{g.score}</td><td>{g.predicate}</td><td>{g.description ?? "—"}</td></tr>)}</tbody>
       <tfoot><tr><th scope="row" colSpan={3}>Rata-rata nilai</th><td>{score(card.average)}</td><td colSpan={2} /></tr></tfoot></table></div>
     <div className="report-bottom">
-      <table className="report-absence"><caption>Ketidakhadiran</caption><tbody><tr><th scope="row">Sakit</th><td>{absence.sick} hari</td></tr><tr><th scope="row">Izin</th><td>{absence.permit} hari</td></tr><tr><th scope="row">Tanpa keterangan</th><td>{absence.absent} hari</td></tr></tbody></table>
+      <table className="doc-table report-absence"><caption>Ketidakhadiran</caption><tbody><tr><th scope="row">Sakit</th><td>{absence.sick} hari</td></tr><tr><th scope="row">Izin</th><td>{absence.permit} hari</td></tr><tr><th scope="row">Tanpa keterangan</th><td>{absence.absent} hari</td></tr></tbody></table>
       <div className="report-signs"><p>{card.publishedAt ? `Diterbitkan ${display(card.publishedAt)}` : "Belum diterbitkan"}</p><div><span>Orang tua / wali</span><i /></div><div><span>Wali kelas</span><i /></div><div><span>Kepala sekolah</span><i /></div></div>
     </div>
   </article>;

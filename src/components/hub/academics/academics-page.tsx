@@ -1,7 +1,10 @@
 "use client";
-import "@/styles/legacy/academics.css";
+import "@/styles/pages/academics.css";
 import { picksSchool } from "@/lib/frontend/modules";
-import { useState, type KeyboardEvent } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { Tabs } from "@/components/ui/tabs";
 import { currentYear, isSetupComplete, setupSteps, todayTermNotice } from "@/lib/frontend/academics-rules";
 import type { Module } from "@/lib/frontend/types";
 import { useHub } from "../context";
@@ -19,7 +22,7 @@ import { YearsPanel } from "./years-panel";
  */
 type Tab = "years" | "classes" | "subjects";
 type Mode = "wizard" | "tabs";
-const TABS: readonly (readonly [Tab, string, string])[] = [["years", "Tahun ajaran & semester", "calendar"], ["classes", "Kelas", "users"], ["subjects", "Mata pelajaran", "book"]];
+const TABS: readonly { readonly value: Tab; readonly label: string }[] = [{ value: "years", label: "Tahun ajaran & semester" }, { value: "classes", label: "Kelas" }, { value: "subjects", label: "Mata pelajaran" }];
 
 export function AcademicsPage({ module }: { module: Module }) {
   const { me, schoolId, demo } = useHub();
@@ -31,12 +34,9 @@ export function AcademicsPage({ module }: { module: Module }) {
   if (state.data && mode === null) setMode(complete ? "tabs" : "wizard");
   const wizard = mode === "wizard";
   return <div className="workspace-page academics-page">
-    <div className="page-heading">
-      <div><h1>{module.title}</h1><p>{wizard ? "Ikuti langkah berikut sekali saja. Setelah itu, kelola semuanya lewat tab." : module.description}</p></div>
-      {state.value && <div className="heading-actions">{wizard
-        ? <button type="button" className="button secondary" onClick={() => setMode("tabs")}>Tutup panduan</button>
-        : <button type="button" className="button secondary guide-button" onClick={() => setMode("wizard")} aria-label={complete ? "Panduan pengaturan" : "Panduan pengaturan, ada langkah yang belum selesai"}><Icon name="spark" size={17} />Panduan pengaturan{!complete && <span className="guide-dot" aria-hidden="true" />}</button>}</div>}
-    </div>
+    <PageHeader title={module.title} description={wizard ? "Ikuti langkah berikut sekali saja. Setelah itu, kelola semuanya lewat tab." : module.description} actions={state.value ? (wizard
+      ? <Button variant="secondary" onClick={() => setMode("tabs")}>Tutup panduan</Button>
+      : <Button variant="secondary" className="guide-button" icon="spark" onClick={() => setMode("wizard")} aria-label={complete ? "Panduan pengaturan" : "Panduan pengaturan, ada langkah yang belum selesai"}>Panduan pengaturan{!complete && <span className="guide-dot" aria-hidden="true" />}</Button>) : undefined} />
     {needsSchool ? <Placeholder icon="school" title="Pilih sekolah untuk memulai" text="Gunakan pemilih sekolah di atas untuk membuka data akademik sekolah." />
       : state.loading && !state.data ? <div className="panel" role="status" aria-label="Memuat data akademik">{[1, 2, 3, 4].map((i) => <div className="skeleton" key={i} />)}</div>
       : state.error && !state.data ? <div className="empty-state"><span className="empty-icon"><Icon name="refresh" size={28} /></span><h3>Data akademik belum berhasil dimuat</h3><p role="alert">{state.error}</p><button type="button" className="button secondary" onClick={state.retry}>Coba lagi</button></div>
@@ -52,7 +52,7 @@ function TabsView({ data, onGuide }: { data: AcademicsData; onGuide: () => void 
   const showClasses = (yearId: string) => { setClassYear(yearId); setTab("classes"); };
   return <>
     {notice && <div className={`${notice.tone}-message acad-inline-notice`} role="status"><Icon name={notice.tone === "warning" ? "help" : "calendar"} size={18} /><span className="notice-text">{notice.text}</span>{notice.tone === "warning" && <button type="button" className="button secondary small-button" onClick={onGuide}>Atur semester</button>}</div>}
-    <TabBar tab={tab} onChange={setTab} />
+    <Tabs options={TABS} value={tab} onChange={setTab} label="Bagian akademik" idPrefix="acad-tab" panelId={`acad-panel-${tab}`} className="acad-tabs" />
     <div role="tabpanel" id={`acad-panel-${tab}`} aria-labelledby={`acad-tab-${tab}`}>
       {tab === "years" && <YearsPanel onOpen={setDialog} onShowClasses={showClasses} />}
       {tab === "classes" && <ClassesPanel yearId={classYear} onYear={setClassYear} onOpen={setDialog} />}
@@ -60,23 +60,6 @@ function TabsView({ data, onGuide }: { data: AcademicsData; onGuide: () => void 
     </div>
     {dialog && <AcademicsDialog dialog={dialog} onClose={() => setDialog(null)} />}
   </>;
-}
-
-function TabBar({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const index = TABS.findIndex(([key]) => key === tab);
-    const next = event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : (index + (event.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
-    const target = TABS[next]![0];
-    onChange(target);
-    document.getElementById(`acad-tab-${target}`)?.focus();
-  };
-  return <div className="monitor-tabs acad-tabs" role="tablist" aria-label="Bagian akademik" onKeyDown={onKeyDown}>
-    {TABS.map(([key, label, icon]) => <button key={key} type="button" role="tab" id={`acad-tab-${key}`} className="monitor-tab" aria-selected={tab === key} aria-controls={tab === key ? `acad-panel-${key}` : undefined} tabIndex={tab === key ? 0 : -1} onClick={() => onChange(key)}>
-      <Icon name={icon} size={17} />{label}
-    </button>)}
-  </div>;
 }
 
 function Placeholder({ icon, title, text }: { icon: string; title: string; text: string }) {

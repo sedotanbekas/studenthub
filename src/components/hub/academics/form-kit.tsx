@@ -1,6 +1,8 @@
 "use client";
-import type { ReactNode } from "react";
+import "@/styles/pages/academics.css";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
+import { useDiscardGuard } from "../discard-guard";
 import { Icon } from "../icon";
 
 /**
@@ -9,13 +11,28 @@ import { Icon } from "../icon";
  */
 export type FormVariant = "dialog" | "inline";
 
+interface ModalGuard { readonly setDirty: (dirty: boolean) => void; readonly request: () => void; readonly notice: ReactNode }
+const ModalGuardContext = createContext<ModalGuard | null>(null);
+
+/** Formulir melaporkan isiannya berubah; Modal lalu menanyakan "Buang perubahan?" sebelum menutup. */
+export function useReportDirty(dirty: boolean): void {
+  const guard = useContext(ModalGuardContext);
+  const setDirty = guard?.setDirty;
+  useEffect(() => { setDirty?.(dirty); return () => setDirty?.(false); }, [dirty, setDirty]);
+}
+
 export function Modal({ eyebrow, title, onClose, busy = false, children }: { eyebrow: string; title: string; onClose: () => void; busy?: boolean; children: ReactNode }) {
-  return <Dialog eyebrow={eyebrow} title={title} onClose={onClose} busy={busy} className="acad-dialog">{children}</Dialog>;
+  const [dirty, setDirty] = useState(false);
+  const { request, notice } = useDiscardGuard(dirty, onClose);
+  return <ModalGuardContext.Provider value={{ setDirty, request, notice }}>
+    <Dialog eyebrow={eyebrow} title={title} onClose={request} busy={busy} className="acad-dialog">{children}</Dialog>
+  </ModalGuardContext.Provider>;
 }
 
 export function FormFrame({ variant, onSubmit, children, footer }: { variant: FormVariant; onSubmit: () => void; children: ReactNode; footer: ReactNode }) {
+  const notice = useContext(ModalGuardContext)?.notice;
   return <form className={`acad-form ${variant}`} noValidate onSubmit={e => { e.preventDefault(); onSubmit(); }}>
-    {variant === "dialog" ? <DialogBody>{children}</DialogBody> : <div className="acad-form-body">{children}</div>}
+    {variant === "dialog" ? <DialogBody>{children}{notice}</DialogBody> : <div className="acad-form-body">{children}</div>}
     {variant === "dialog" ? <DialogFooter wrap>{footer}</DialogFooter> : <div className="acad-form-footer">{footer}</div>}
   </form>;
 }
@@ -33,9 +50,10 @@ interface FooterProps {
 }
 
 export function FormFooter({ busy, submitLabel, disabled = false, onCancel, cancelLabel = "Batal", extra, quiet = false }: FooterProps) {
+  const request = useContext(ModalGuardContext)?.request;
   return <>
     {extra && <span className="acad-footer-extra">{extra}</span>}
-    {onCancel && <button type="button" className="button secondary" disabled={busy} onClick={onCancel}>{cancelLabel}</button>}
+    {onCancel && <button type="button" className="button secondary" disabled={busy} onClick={request ?? onCancel}>{cancelLabel}</button>}
     <button type="submit" className={`button ${quiet ? "secondary" : "primary"}`} disabled={busy || disabled}>{busy ? "Menyimpan…" : submitLabel}</button>
   </>;
 }

@@ -13,7 +13,7 @@ import { useHub } from "../context";
 import { Icon } from "../icon";
 import { PasswordInput } from "../password-input";
 import { LocationPicker } from "./location-picker";
-import { StepActions, StepIntro, useCloseGuard, useWizardApi, WizardDialog, type CustomActionProps } from "./wizard-kit";
+import { StepActions, StepIntro, useCloseGuard, useWizardApi, WizardDialog, WizardOutcome, type CustomActionProps } from "./wizard-kit";
 
 /** Wizard super admin: identitas -> lokasi di peta -> rekening SPP -> admin utama -> daftarkan (sekolah lalu akun admin). */
 interface Form {
@@ -183,7 +183,9 @@ function SubmitStep({ form, schoolCreated, busy, onSubmit, onBack }: { form: For
 
 function DoneStep({ created, onPrinted, onClose }: { created: Created; onPrinted: () => void; onClose: () => void }) {
   return <>
-    <StepIntro title={`${created.schoolName} terdaftar`} tone="success" why="Berikan data masuk berikut ke admin sekolah. Saat masuk pertama, panduan Akademik membantunya menyiapkan semester dan kelas." />
+    <WizardOutcome title={`${created.schoolName} terdaftar`} next={[{ label: "Lihat daftar sekolah", href: "/hub/schools" }, { label: "Kelola pengguna", href: "/hub/users" }]}>
+      <p>Berikan data masuk berikut ke admin sekolah. Saat masuk pertama, panduan Akademik membantunya menyiapkan semester dan kelas.</p>
+    </WizardOutcome>
     <div className="wizard-done-card credentials-table"><strong>{loginHint(created)}</strong>{created.temporaryPassword ? <span>Kata sandi sementara: <code>{created.temporaryPassword}</code> (hanya tampil sekali)</span> : <span>Memakai kata sandi awal yang kamu isi.</span>}</div>
     <StepActions><button type="button" className="button secondary" onClick={() => { window.print(); onPrinted(); }}><Icon name="print" size={16} />Cetak</button><button type="button" className="button primary" onClick={onClose}>Selesai</button></StepActions>
   </>;

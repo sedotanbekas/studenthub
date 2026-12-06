@@ -6,7 +6,7 @@ import {
   dateRangeText, dateText, missingSemesters, preferredSemester, SEMESTER_NAMES, suggestTermRange, suggestYearName, suggestYearRange, termBounds, termSealNotice,
   type TermView, type YearView,
 } from "@/lib/frontend/academics-rules";
-import { DeleteButton, FormError, FormFooter, FormFrame, Why, type FormVariant } from "./form-kit";
+import { DeleteButton, FormError, FormFooter, FormFrame, useReportDirty, Why, type FormVariant } from "./form-kit";
 import { useAcademics, useSaving } from "./use-academics";
 
 interface YearFormProps { readonly variant: FormVariant; readonly year?: YearView; readonly onDone: () => void; readonly onCancel?: () => void }
@@ -27,6 +27,8 @@ export function YearForm({ variant, year, onDone, onCancel }: YearFormProps) {
   const [name, setName] = useState(initialName);
   const [range, setRange] = useState<DateRange>(() => (year ? { startDate: year.startDate, endDate: year.endDate } : suggestYearRange(initialName) ?? { startDate: "", endDate: "" }));
   const [datesTouched, setDatesTouched] = useState(Boolean(year));
+  const [startRange] = useState(range);
+  useReportDirty(name !== initialName || range.startDate !== startRange.startDate || range.endDate !== startRange.endDate);
   const [armed, setArmed] = useState(false);
   const saving = useSaving();
   const others = data.years.filter((other) => other.id !== year?.id);
@@ -70,7 +72,7 @@ function useTermEffect(year: YearView, semester: SemesterCode, range: DateRange,
   const seal = termSealNotice({ before: term ?? null, after: range, now: new Date(), timezone, checkInCloseMinute });
   if (seal) return { problem: violation?.message ?? null, effect: { tone: "warning", text: seal } };
   if (range.startDate <= today && today <= range.endDate) return { problem: violation?.message ?? null, effect: { tone: "success", text: "Mencakup hari ini, jadi siswa bisa absen begitu disimpan." } };
-  const text = range.startDate > today ? `Absensi semester ini berjalan mulai ${dateText(range.startDate)}.` : "Rentang ini sudah lewat; hari ini tetap belum masuk semester.";
+  const text = range.startDate > today ? `Kehadiran semester ini berjalan mulai ${dateText(range.startDate)}.` : "Rentang ini sudah lewat; hari ini tetap belum masuk semester.";
   return { problem: violation?.message ?? null, effect: { tone: range.startDate > today ? "info" : "warning", text } };
 }
 
@@ -80,6 +82,8 @@ export function TermForm({ variant, year, term, semester: chosen, onDone, onCanc
   const [semester, setSemester] = useState<SemesterCode>(term?.semester ?? chosen ?? preferredSemester(year, data.school.today) ?? "GANJIL");
   const [range, setRange] = useState<DateRange>(() => (term ? { startDate: term.startDate, endDate: term.endDate } : suggestTermRange(year, semester)));
   const [armed, setArmed] = useState(false);
+  const [start] = useState({ semester, range });
+  useReportDirty(semester !== start.semester || range.startDate !== start.range.startDate || range.endDate !== start.range.endDate);
   const saving = useSaving();
   const bounds = termBounds(year, semester);
   const { problem, effect } = useTermEffect(year, semester, range, term);

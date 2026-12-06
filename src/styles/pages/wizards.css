@@ -1,0 +1,30 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Isi langkah wizard dialog (impor siswa, tagihan massal, rapor, daftar sekolah); kerangka ada di patterns/wizard.css. */
+  .wizard-tips { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .wizard-done-card { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); }
+  .wizard-done-card strong { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .wizard-done-card span { color: var(--text-2); }
+  .wizard-table { max-height: 320px; overflow: auto; border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); }
+  .wizard-table table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .wizard-table th { position: sticky; top: 0; padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-2); background: var(--surface-2); color: var(--text-2); font-size: var(--text-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-align: left; text-transform: uppercase; white-space: nowrap; }
+  .wizard-table td { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-1); vertical-align: top; }
+  .cell-error { display: block; color: var(--status-danger-ink); font-weight: var(--weight-bold); }
+  .credentials-table code { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-3); font-size: var(--text-sm); font-weight: var(--weight-bold); letter-spacing: 0.04em; }
+  .wizard-summary { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; padding: var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); }
+  .wizard-summary dt { color: var(--text-3); font-weight: var(--weight-bold); }
+  .wizard-summary dd { margin: 0; overflow-wrap: anywhere; }
+  .subject-progress { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .subject-progress li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); }
+  .subject-progress li > span { display: flex; flex-direction: column; gap: 2px; }
+  .subject-progress small { color: var(--text-3); }
+  .student-picker { display: flex; flex-direction: column; gap: var(--space-3); }
+  .location-picker .map-canvas { height: min(42vh, 380px); cursor: crosshair; }
+  .location-picker figcaption { color: var(--text-3); font-size: var(--text-sm); }
+  @media (max-width: 640px) {
+    .wizard-summary { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    .wizard-table { max-height: none; overflow: visible; border: 0; }
+  }
+}
