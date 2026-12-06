@@ -1,5 +1,5 @@
 "use client";
-import "@/styles/legacy/review.css";
+import "@/styles/pages/review.css";
 import { useState } from "react";
 import type { LedgerEntryDto, PlatformTopUpDto } from "@/lib/frontend/ad-types";
 import { fileSrc } from "@/lib/frontend/ad-media";
@@ -8,7 +8,8 @@ import { demoPlatformTopUps } from "@/lib/frontend/demo-ads";
 import { rupiah } from "@/lib/frontend/format";
 import { calendarDate, countLabel, loadedSum, nextAfter, resolveSelection, reviewFailure, timeAgo } from "@/lib/frontend/review-rules";
 import type { Module } from "@/lib/frontend/types";
-import { Segmented } from "../charts/segmented";
+import { FilterChips } from "@/components/ui/filter-chips";
+import { PageHeader } from "@/components/ui/page-header";
 import { useHub } from "../context";
 import { DecisionDialog, type DecisionConfig } from "./review-decision-dialog";
 import { errorText, SPLIT_QUERY, useMediaQuery, useReviewQueue, type ReviewQueue } from "./review-hooks";
@@ -16,7 +17,7 @@ import { QueueList, ReviewEmpty, ReviewLayout } from "./review-layout";
 import { TopUpDetail } from "./review-topup-detail";
 
 /**
- * Verifikasi top-up super admin: antrean per status (menunggu = terlama dulu), bukti transfer besar,
+ * Tinjauan top-up super admin: antrean per status (menunggu = terlama dulu), bukti transfer besar,
  * saldo sponsor sebelum → sesudah, setujui (wajib centang nominal sesuai) atau tolak beralasan.
  * Mode demo mensimulasikan keputusan secara lokal tanpa permintaan ke server.
  */
@@ -40,8 +41,8 @@ export function TopUpReviewPage({ module }: { module: Module }) {
     empty={EMPTY[r.tab]} renderItem={t => <TopUpQueueItem topUp={t} now={r.now} />} />;
   const detail = topUp && <TopUpDetail key={topUp.id} topUp={topUp} now={r.now} busy={r.busy} error={r.error?.id === topUp.id ? r.error.text : ""} onApprove={() => void r.approve(topUp)} onReject={() => r.setRejecting(true)} />;
   return <div className="workspace-page review-page">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div></div>
-    <div className="review-toolbar"><Segmented options={options} value={r.tab} onChange={r.changeTab} ariaLabel="Status top-up" /></div>
+    <PageHeader title={module.title} description={module.description} />
+    <div className="review-toolbar"><FilterChips options={options} value={r.tab} onChange={value => r.changeTab(value as TopUpTab)} label="Status top-up" /></div>
     <ReviewLayout wide={r.wide} list={list} detail={detail} detailId={r.selectedId} detailLabel="Detail top-up" onCloseSheet={() => r.setPicked(null)}
       placeholder={<ReviewEmpty icon="wallet" title="Pilih pengajuan" text="Pilih top-up dari antrean untuk mencocokkan bukti transfer dengan nominalnya." />} />
     {r.rejecting && topUp && <DecisionDialog config={rejectConfig(topUp)} onSubmit={reason => r.reject(topUp, reason)} onClose={() => r.setRejecting(false)} />}
@@ -118,7 +119,7 @@ async function submitRejection(topUp: PlatformTopUpDto, reason: string, toast: (
 
 function rejectConfig(topUp: PlatformTopUpDto): DecisionConfig {
   return {
-    eyebrow: "Verifikasi top-up", title: "Tolak top-up", confirmLabel: "Tolak top-up", tone: "danger",
+    eyebrow: "Tinjauan top-up", title: "Tolak top-up", confirmLabel: "Tolak top-up", tone: "danger",
     intro: <p>Top-up <strong>{rupiah(topUp.amount)}</strong> dari {topUp.sponsor.companyName} tidak dikreditkan. Sponsor menerima alasan ini dan dapat mengajukan ulang dengan bukti yang benar.</p>,
     reason: {
       label: "Alasan untuk sponsor", chips: ["Nominal tidak sesuai", "Bukti tidak terbaca", "Transfer belum masuk ke rekening"],

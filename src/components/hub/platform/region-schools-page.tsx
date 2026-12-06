@@ -6,7 +6,7 @@ import { capturePage } from "../page-slide";
 import { Workspace } from "../workspace";
 
 /**
- * Sekolah wilayah Admin Pemda (2026-10-07): pilih satu sekolah -> sekolah itu menjadi "Sekolah yang dipantau" dan
+ * Sekolah wilayah Admin Pemda (2026-10-07): pilih satu sekolah -> sekolah itu menjadi "Sekolah terpilih" dan
  * datanya (siswa, kehadiran, tagihan, rapor, ...) langsung terbuka, baca saja.
  */
 export function RegionSchoolsPage({ module }: { module: Module }) {

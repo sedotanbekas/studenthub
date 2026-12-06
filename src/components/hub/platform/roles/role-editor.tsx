@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/frontend/api";
 import { roleLabels } from "@/lib/frontend/modules";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/state";
 import { useHub } from "../../context";
 import { Icon } from "../../icon";
 import type { AccessRole, AccessRoleMember, CatalogGroup, CatalogItem } from "./types";
@@ -53,9 +55,9 @@ export function RoleEditor({ role, catalog, canManage, onChanged, onDeleted }: E
     <div className="perm-groups">{groups.map(g => <PermissionGroup key={g.group} group={g} checked={checked} locked={locked} disabled={!canManage || busy} onToggle={toggle} />)}</div>
     {error && <div className="error-message" role="alert">{error}</div>}
     {canManage && <div className="roles-actions sticky-actions">
-      {!role.isSystem && <button type="button" className="button danger-outline" disabled={busy} onClick={() => void remove()}>Hapus peran</button>}
-      <button type="button" className="button secondary" disabled={busy || !dirty} onClick={() => { setChecked(new Set(role.permissions)); setName(role.name); setDescription(role.description ?? ""); }}>Batalkan perubahan</button>
-      <button type="button" className="button primary" disabled={busy || !dirty} onClick={() => void save()}>{busy ? "Menyimpan…" : "Simpan peran"}<Icon name="check" size={17} /></button>
+      {!role.isSystem && <Button variant="danger-outline" disabled={busy} onClick={() => void remove()}>Hapus peran</Button>}
+      <Button disabled={busy || !dirty} onClick={() => { setChecked(new Set(role.permissions)); setName(role.name); setDescription(role.description ?? ""); }}>Batalkan perubahan</Button>
+      <Button variant="primary" iconEnd="check" disabled={busy || !dirty} onClick={() => void save()}>{busy ? "Menyimpan…" : "Simpan peran"}</Button>
     </div>}
     <RoleMembers role={role} />
   </section>;
@@ -97,7 +99,7 @@ function RoleMembers({ role }: { role: AccessRole }) {
   }, [role.id, role.updatedAt]);
   return <div className="role-members"><h3>Akun pemakai ({role.userCount})</h3>
     <p className="field-hint">Pasang peran ke akun lewat menu Pengguna (super admin) atau Admin &amp; guru (admin utama sekolah).</p>
-    {!members ? <div className="skeleton" /> : members.length === 0 ? <p className="muted">Belum ada akun yang memakai peran ini.</p> : <ul>{members.map(m => <li key={m.id}><strong>{m.name}</strong><small>{[m.email, m.schoolName, m.isActive ? null : "nonaktif"].filter(Boolean).join(" · ")}</small></li>)}</ul>}
+    {!members ? <Skeleton label="Memuat akun pemakai" lines={2} /> : members.length === 0 ? <p className="muted">Belum ada akun yang memakai peran ini.</p> : <ul>{members.map(m => <li key={m.id}><strong>{m.name}</strong><small>{[m.email, m.schoolName, m.isActive ? null : "nonaktif"].filter(Boolean).join(" · ")}</small></li>)}</ul>}
   </div>;
 }
 

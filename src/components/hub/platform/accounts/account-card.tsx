@@ -1,9 +1,10 @@
 "use client";
 import { useState, type ReactNode } from "react";
 import { accountBadge, canImpersonate, loginKindLabel, passwordSummary, shortDateTime, type AccountRow } from "@/lib/frontend/account-rules";
-import { initials } from "@/lib/frontend/format";
+import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { useHub } from "../../context";
-import { Icon } from "../../icon";
 import { CopyValue } from "./copy-value";
 import { roleLabels } from "@/lib/frontend/modules";
 import { AccessRoleDialog, ImpersonateDialog, LoginHistoryDialog, ResetPasswordDialog } from "./account-dialogs";
@@ -41,9 +42,9 @@ export function AccountCard({ account, showSchool = false, onChanged, extraActio
   const self = account.id === me.user.id;
   return <article className={`account-card${account.isActive ? "" : " inactive"}`}>
     <header className="account-head">
-      <span className="avatar table-avatar">{initials(account.name)}</span>
+      <Avatar name={account.name} />
       <div><strong>{account.name}</strong><small>{accountBadge(account)}{showSchool && account.school ? ` · ${account.school.name}` : ""}</small></div>
-      {!account.isActive && <span className="status red"><i />Nonaktif</span>}
+      {!account.isActive && <Badge tone="danger">Nonaktif</Badge>}
     </header>
     <dl className="account-facts">
       <Fact label="ID login"><LoginLine account={account} /></Fact>
@@ -53,10 +54,10 @@ export function AccountCard({ account, showSchool = false, onChanged, extraActio
     </dl>
     <div className="account-actions">
       {extraActions}
-      {canImpersonate(account) && me.user.role === "SUPER_ADMIN" && <button type="button" className="button primary small-button" onClick={() => setOpen("impersonate")}><Icon name="arrow" size={15} />Masuk sebagai</button>}
-      <button type="button" className="button secondary small-button" onClick={() => setOpen("history")}>Riwayat masuk</button>
-      {!self && <button type="button" className="button secondary small-button" onClick={() => setOpen("reset")}>Reset sandi</button>}
-      {me.permissions.includes("roles.manage") && <button type="button" className="button secondary small-button" onClick={() => setOpen("role")}>Ubah peran</button>}
+      {canImpersonate(account) && me.user.role === "SUPER_ADMIN" && <Button variant="primary" size="sm" icon="arrow" onClick={() => setOpen("impersonate")}>Masuk sebagai</Button>}
+      <Button size="sm" onClick={() => setOpen("history")}>Riwayat masuk</Button>
+      {!self && <Button size="sm" onClick={() => setOpen("reset")}>Reset sandi</Button>}
+      {me.permissions.includes("roles.manage") && <Button size="sm" onClick={() => setOpen("role")}>Ubah peran</Button>}
     </div>
     {open === "reset" && <ResetPasswordDialog account={account} onClose={() => setOpen(null)} onDone={onChanged} />}
     {open === "history" && <LoginHistoryDialog account={account} onClose={() => setOpen(null)} />}

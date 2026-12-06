@@ -1,5 +1,5 @@
 "use client";
-import "@/styles/legacy/accounts.css";
+import "@/styles/pages/accounts.css";
 import { usePathname, useRouter } from "next/navigation";
 import { sectionDetailId } from "@/lib/frontend/modules";
 import type { Module, Row } from "@/lib/frontend/types";

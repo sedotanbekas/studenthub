@@ -1,12 +1,13 @@
 "use client";
-import "@/styles/legacy/review.css";
+import "@/styles/pages/review.css";
 import { useState } from "react";
 import type { ReviewAdDto } from "@/lib/frontend/ad-types";
 import { bannerSrc } from "@/lib/frontend/ad-media";
 import { demoReviewAds } from "@/lib/frontend/demo-ads";
 import { countLabel, nextAfter, resolveSelection, scheduleInfo, timeAgo } from "@/lib/frontend/review-rules";
 import type { Module } from "@/lib/frontend/types";
-import { Segmented } from "../charts/segmented";
+import { FilterChips } from "@/components/ui/filter-chips";
+import { PageHeader } from "@/components/ui/page-header";
 import { useHub } from "../context";
 import { AD_DONE, AD_GONE, adDecisionConfig, adPatch, submitAdDecision } from "./review-ad-config";
 import { AdDetail, type AdDecision } from "./review-ad-detail";
@@ -15,7 +16,7 @@ import { SPLIT_QUERY, useMediaQuery, useQueueSearch, useRemoteDetail, useReviewQ
 import { QueueList, QueueSearchField, ReviewEmpty, ReviewLayout } from "./review-layout";
 
 /**
- * Moderasi iklan super admin: antrean per status (menunggu tinjauan = terlama diajukan dulu), detail
+ * Tinjauan iklan super admin: antrean per status (menunggu tinjauan = terlama diajukan dulu), detail
  * dengan banner & pratinjau beranda siswa, lalu setujui / tolak beralasan / turunkan. Tab selain
  * antrean bisa dicari menurut judul. Mode demo mensimulasikan keputusan secara lokal tanpa permintaan ke server.
  */
@@ -43,8 +44,8 @@ export function AdReviewPage({ module }: { module: Module }) {
   const { ad, decision } = r;
   const detail = ad && <AdDetail key={ad.id} ad={ad} sync={r.sync} notice={r.notice?.id === ad.id ? r.notice.text : ""} now={r.now} onDecide={r.setDecision} />;
   return <div className="workspace-page review-page">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div></div>
-    <div className="review-toolbar"><Segmented options={options} value={r.tab} onChange={r.changeTab} ariaLabel="Status iklan" /></div>
+    <PageHeader title={module.title} description={module.description} />
+    <div className="review-toolbar"><FilterChips options={options} value={r.tab} onChange={value => r.changeTab(value as AdTab)} label="Status iklan" /></div>
     <ReviewLayout wide={r.wide} list={list} detail={detail} detailId={r.selectedId} detailLabel="Detail iklan" onCloseSheet={() => r.pick(null)}
       placeholder={<ReviewEmpty icon="image" title="Pilih iklan" text="Pilih iklan dari antrean untuk melihat banner, tautan tujuan, dan jangkauannya." />} />
     {decision && ad && <DecisionDialog config={adDecisionConfig(decision, ad, r.now)} onSubmit={reason => r.decide(decision, ad, reason)} onClose={() => r.setDecision(null)} />}

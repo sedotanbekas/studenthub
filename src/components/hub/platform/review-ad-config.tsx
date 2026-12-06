@@ -19,19 +19,19 @@ export function adDecisionConfig(kind: AdDecision, ad: ReviewAdDto, now: Date): 
     const schedule = scheduleInfo(ad.startAt, ad.endAt, now);
     const when = schedule.state === "upcoming" ? `mulai ${wibDateTime(ad.startAt)}` : "segera setelah disetujui";
     return {
-      eyebrow: "Moderasi iklan", title: "Setujui iklan ini?", confirmLabel: "Ya, setujui", tone: "primary",
+      eyebrow: "Tinjauan iklan", title: "Setujui iklan ini?", confirmLabel: "Ya, setujui", tone: "primary",
       intro: <p>“{ad.title}” dari <strong>{ad.sponsor.companyName}</strong> akan tampil di beranda siswa ({reachSummary(ad.targetScope, ad.targets.map(t => t.label))}) {when}. Setiap klik sah memotong {rupiah(ad.cpcAmount)} dari saldo sponsor.</p>,
     };
   }
   if (kind === "reject") {
     return {
-      eyebrow: "Moderasi iklan", title: "Tolak iklan", confirmLabel: "Tolak iklan", tone: "danger",
+      eyebrow: "Tinjauan iklan", title: "Tolak iklan", confirmLabel: "Tolak iklan", tone: "danger",
       intro: <p>Sponsor menerima alasan ini lewat notifikasi, lalu dapat memperbaiki dan mengajukan ulang.</p>,
       reason: { ...AD_REASON, label: "Alasan untuk sponsor" },
     };
   }
   return {
-    eyebrow: "Moderasi iklan", title: "Turunkan iklan", confirmLabel: "Turunkan iklan", tone: "danger",
+    eyebrow: "Tinjauan iklan", title: "Turunkan iklan", confirmLabel: "Turunkan iklan", tone: "danger",
     intro: <p>“{ad.title}” berhenti tayang untuk semua siswa seketika dan berstatus <strong>Ditolak</strong>. Sponsor menerima alasan ini.</p>,
     reason: { ...AD_REASON, label: "Alasan penurunan" },
   };

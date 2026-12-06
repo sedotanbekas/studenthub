@@ -11,7 +11,7 @@ async function demoSuperAdmin(page: Page) {
 }
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-test("moderasi iklan: antrean 2 iklan, detail dengan banner & pratinjau, tolak beralasan -> keluar dari antrean", async ({ page }) => {
+test("tinjauan iklan: antrean 2 iklan, detail dengan banner & pratinjau, tolak beralasan -> keluar dari antrean", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
   await demoSuperAdmin(page);
@@ -51,7 +51,7 @@ test("moderasi iklan: antrean 2 iklan, detail dengan banner & pratinjau, tolak b
   expect(errors).toEqual([]);
 });
 
-test("moderasi iklan: setujui memakai konfirmasi ringan; iklan tayang bisa diturunkan", async ({ page }) => {
+test("tinjauan iklan: setujui memakai konfirmasi ringan; iklan tayang bisa diturunkan", async ({ page }) => {
   await demoSuperAdmin(page);
   await page.goto("/hub/ad-review");
   const detail = page.getByRole("region", { name: "Detail iklan" });
@@ -77,7 +77,7 @@ test("moderasi iklan: setujui memakai konfirmasi ringan; iklan tayang bisa ditur
   await expect(page.getByRole("list", { name: "Antrean iklan" }).getByRole("listitem")).toHaveCount(4);
 });
 
-test("verifikasi top-up: bukti transfer besar, setujui wajib centang nominal sesuai", async ({ page }) => {
+test("tinjauan top-up: bukti transfer besar, setujui wajib centang nominal sesuai", async ({ page }) => {
   await demoSuperAdmin(page);
   await page.goto("/hub/topups");
   await expect(page.getByRole("heading", { level: 1, name: "Tinjauan top-up" })).toBeVisible();
@@ -409,4 +409,25 @@ test("HP 390px: fokus kembali ke pembuka setelah sheet/dialog ditutup; seleksi t
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(queue.getByRole("listitem")).toHaveCount(1);
   await expect(queue.getByRole("button").first()).toBeFocused();
+});
+
+test("halaman platform lain (demo): Pengguna, Pengaturan aplikasi, Peran tampil tanpa luapan di 390px", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", e => errors.push(e.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await demoSuperAdmin(page);
+  await page.goto("/hub/users");
+  await expect(page.getByRole("heading", { level: 1, name: "Pengguna" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Akun baru" })).toBeVisible();
+  await page.getByRole("button", { name: /Super admin/ }).first().click();
+  await expect(page.locator(".account-card").first()).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+  await page.goto("/hub/platform-settings");
+  await expect(page.getByRole("heading", { level: 1, name: "Pengaturan aplikasi" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Identitas aplikasi" })).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+  await page.goto("/hub/access-roles");
+  await expect(page.getByRole("heading", { level: 1, name: "Peran & hak akses" })).toBeVisible();
+  expect(await noOverflow(page)).toBe(true);
+  expect(errors).toEqual([]);
 });

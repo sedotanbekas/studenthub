@@ -1,5 +1,6 @@
 "use client";
-import "@/styles/legacy/accounts.css";
+import "@/styles/pages/accounts.css";
+import "@/styles/patterns/filter-bar.css";
 import { useCallback, useEffect, useId, useState } from "react";
 import { groupSummary } from "@/lib/frontend/account-rules";
 import { api } from "@/lib/frontend/api";
@@ -8,6 +9,9 @@ import { demoRows } from "@/lib/frontend/demo";
 import { demoAccountCounts } from "@/lib/frontend/demo-accounts";
 import { number } from "@/lib/frontend/format";
 import type { Module, Row } from "@/lib/frontend/types";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import { ActionDialog } from "../action-dialog";
 import { useHub } from "../context";
 import { HubLink } from "../hub-link";
@@ -66,13 +70,13 @@ function SchoolGroups() {
   const { demo } = useHub();
   const load = useCallback((page: number) => loadSchools(page, demo), [demo]);
   const schools = usePaged(load, "Daftar sekolah belum berhasil dimuat.");
-  if (schools.error && schools.rows.length === 0) return <div className="error-message" role="alert">{schools.error}</div>;
-  if (schools.loading && schools.rows.length === 0) return <div className="table-loading" role="status" aria-label="Memuat sekolah">{[1, 2, 3].map(i => <div className="skeleton" key={i} />)}</div>;
+  if (schools.error && schools.rows.length === 0) return <ErrorState size="page" message={schools.error} onRetry={schools.loadMore} />;
+  if (schools.loading && schools.rows.length === 0) return <Skeleton label="Memuat sekolah" lines={4} />;
   return <>
     {schools.rows.map(school => <AccountGroup key={school.id} title={school.name} icon="school" href={`/hub/schools/${encodeURIComponent(school.id)}`}
       subtitle={`${school.npsn ? `NPSN ${school.npsn} · ` : ""}${groupSummary(school.accountCounts)}${school.isActive ? "" : " · nonaktif"}`} sections={schoolSections(school.id)} />)}
-    {schools.error && <div className="error-message" role="alert">{schools.error}</div>}
-    {schools.hasMore && <button type="button" className="button secondary" disabled={schools.loading} onClick={schools.loadMore}>{schools.loading ? "Memuat…" : schools.error ? "Coba lagi" : `Muat sekolah lainnya (${number(schools.rows.length)} dari ${number(schools.total)})`}</button>}
+    {schools.error && <ErrorState message={schools.error} />}
+    {schools.hasMore && <Button disabled={schools.loading} onClick={schools.loadMore}>{schools.loading ? "Memuat…" : schools.error ? "Coba lagi" : `Muat sekolah lainnya (${number(schools.rows.length)} dari ${number(schools.total)})`}</Button>}
   </>;
 }
 
@@ -88,8 +92,7 @@ export function UsersPage({ module }: { module: Module }) {
   const [version, setVersion] = useState(0);
   const q = useDebounced(text);
   return <div className="workspace-page accounts-page">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div>
-      <div className="heading-actions"><button type="button" className="button primary" onClick={() => setCreating(true)}><Icon name="plus" size={17} />Akun baru</button></div></div>
+    <PageHeader title={module.title} description={module.description} actions={<Button variant="primary" icon="plus" onClick={() => setCreating(true)}>Akun baru</Button>} />
     <div className="table-search accounts-search"><Icon name="search" size={17} /><input aria-label="Cari semua akun" placeholder="Cari nama, email, atau NISN di semua sekolah…" value={text} onChange={e => setText(e.target.value)} /></div>
     {q
       ? <section className="panel account-search-results"><AccountList key={`${q}|${version}`} query={`q=${encodeURIComponent(q)}`} showSchool emptyText={`Tidak ada akun yang cocok dengan "${q}".`} /></section>
