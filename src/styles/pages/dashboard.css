@@ -1,0 +1,75 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  .dashboard { display: flex; flex-direction: column; gap: var(--stack-gap); }
+  .home-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--stack-gap); align-items: start; }
+  .home-top:empty { display: none; }
+  .home-top > .home-attention:only-child { grid-column: 1 / -1; }
+  .dashboard .stat-grid .stat-card strong { font-size: var(--text-2xl); line-height: var(--leading-2xl); }
+  .home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .home-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .home-span-all { grid-column: 1 / -1; }
+  .stat-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dashboard .stat-card:nth-child(even) .stat-icon { background: var(--secondary-soft); color: var(--secondary-ink); }
+
+  /* Baris tugas/antrean: ikon, teks, angka, tombol aksi di sebelahnya. */
+  .home-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .home-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: var(--border-w) solid var(--border-1); }
+  .home-row:last-child { border-bottom: 0; }
+  .home-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .home-row-text strong { font-size: var(--text-md); }
+  .home-row-text small { color: var(--text-3); font-weight: var(--weight-semibold); }
+  .home-row-action { flex: none; }
+  .home-count { min-width: 32px; padding: 2px var(--space-2); border-radius: var(--radius-badge); background: var(--surface-3); color: var(--text-1); font-size: var(--text-sm); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; text-align: center; }
+  .home-amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .home-notice { align-items: center; }
+  .home-notice .notice-text { flex: 1 1 260px; min-width: 0; }
+  .home-notice .button { flex: none; }
+
+  /* Pengumuman terbaru */
+  .home-news { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .home-news a { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-1); border-bottom: var(--border-w) solid var(--border-1); }
+  .home-news li:last-child a { border-bottom: 0; }
+  .home-news strong { font-size: var(--text-md); }
+  .home-news small { color: var(--text-3); font-weight: var(--weight-semibold); }
+
+  /* Kartu persiapan ("Siapkan sekolahmu", "Langkah sampai kampanye tayang") */
+  .checklist-card { display: flex; flex-direction: column; gap: var(--stack-gap); }
+  .checklist-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+  .checklist-head h2 { margin-top: var(--space-1); }
+  .checklist-head p { max-width: 62ch; margin-top: var(--space-2); color: var(--text-2); }
+  .checklist-progress { flex: 0 1 260px; display: flex; flex-direction: column; gap: var(--space-2); }
+  .checklist-progress strong { font-size: var(--text-sm); color: var(--text-2); }
+  .progress-bar { height: 10px; overflow: hidden; border-radius: var(--radius-sm); background: var(--surface-3); }
+  .progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width var(--dur-page) var(--ease-out); }
+  .checklist-steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .checklist-step { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 14px; border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); }
+  .checklist-step.is-next { border-color: var(--primary-line); }
+  .checklist-mark { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-top: 2px; border: 2px solid var(--border-2); border-radius: 50%; background: var(--surface-1); color: var(--text-2); font-size: var(--text-sm); font-weight: var(--weight-heavy); }
+  .checklist-step.done .checklist-mark { border-color: var(--status-success-solid); background: var(--status-success-solid); color: var(--text-on-status); }
+  .checklist-step.waiting .checklist-mark { border-color: var(--status-warning-solid); color: var(--status-warning-ink); }
+  .checklist-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+  .checklist-text strong { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .checklist-text small { color: var(--text-2); font-size: var(--text-sm); }
+  .checklist-why { margin: 2px 0 0; color: var(--text-3); font-size: var(--text-xs); }
+  .checklist-action { flex: none; align-self: center; }
+  .step-optional { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-3); color: var(--text-3); font-size: var(--text-xs); font-style: normal; font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+
+  /* Warna ikon beranda: nada 0-3 (bawaan, sekunder, animasi, logo). */
+  .quick-icon.tone-0 { background: var(--primary-soft); color: var(--primary-ink); }
+  .quick-icon.tone-1 { background: var(--secondary-soft); color: var(--secondary-ink); }
+  .quick-icon.tone-2 { background: var(--animation-soft); color: var(--text-1); }
+  .quick-icon.tone-3 { background: var(--logo); color: var(--on-logo); }
+
+  @media (max-width: 1100px) {
+    .home-top { grid-template-columns: minmax(0, 1fr); }
+    .stat-grid.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .stat-grid.is-three { grid-template-columns: minmax(0, 1fr); }
+    .home-row { flex-wrap: wrap; }
+    .home-row-action { flex: 1 1 100%; }
+    .checklist-step { flex-wrap: wrap; }
+    .checklist-action { flex: 1 1 100%; }
+    .checklist-progress { flex-basis: 100%; }
+  }
+}
