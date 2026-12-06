@@ -33,7 +33,7 @@ test("demo sponsor: daftar kampanye, filter, detail dengan pratinjau & aksi jeda
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Kampanye");
   const list = page.getByRole("list", { name: "Daftar kampanye" });
   await expect(list.getByRole("listitem")).toHaveCount(5);
-  await page.getByRole("button", { name: /^Tayang/ }).click();
+  await page.getByRole("radio", { name: /^Tayang/ }).click();
   await expect(list.getByRole("listitem")).toHaveCount(2);
   await list.getByRole("button", { name: "Tryout UTBK gratis setiap Sabtu" }).click();
   const dialog = page.getByRole("dialog", { name: "Tryout UTBK gratis setiap Sabtu" });

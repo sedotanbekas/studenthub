@@ -1,16 +1,15 @@
 "use client";
-import { useCallback, useEffect, useEffectEvent, useRef, useState, type SyntheticEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/frontend/api";
 import type { AdDto, AdPerformanceDto, SponsorBalanceDto, SponsorDto } from "@/lib/frontend/ad-types";
 import {
   STALE_RELOAD_FAILED, appendById, applyDemoAction, campaignFailure, isStaleCampaign, type ApiFailure, type CampaignField, type Failure, type TransitionKey,
 } from "@/lib/frontend/campaign-rules";
 import { demoAdPerformance, demoBalance, demoSponsorAd, demoSponsorAds, demoSponsorProfile } from "@/lib/frontend/demo-ads";
-import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
 import { useHub } from "../context";
 
 /**
- * Data halaman "Kampanye saya": daftar kampanye (paginasi 100), status akun sponsor (gerbang ajukan),
+ * Data halaman "Kampanye": daftar kampanye (paginasi 100), status akun sponsor (gerbang ajukan),
  * saldo (CPC & perkiraan klik), dan performa 7 hari per kampanye. Mode demo tidak memanggil API.
  */
 export type SponsorStatus = SponsorDto["status"];
@@ -110,28 +109,4 @@ export async function explainFailure(e: unknown, id: string | null, demo: boolea
   if (!id || !isStaleCampaign(raw)) return { failure: campaignFailure(raw), latest: null };
   const latest = await fetchCampaign(id, demo).catch(() => null);
   return { failure: latest ? campaignFailure(raw) : { field: "general", message: STALE_RELOAD_FAILED }, latest };
-}
-
-/**
- * Buka `<dialog>` modal saat dipasang; Escape memanggil onClose kecuali sedang sibuk. Chrome menutup
- * dialog TANPA `cancel` bila Escape ditekan dua kali tanpa aktivasi pengguna di antaranya; event `close`
- * itu disinkronkan: saat sibuk dialog dibuka lagi, selain itu state induk ditutup (tombol pembuka tetap hidup).
- */
-export function useModal(onClose: () => void, busy: boolean) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const onNativeClose = useEffectEvent((element: HTMLDialogElement) => {
-    if (busy && element.isConnected) element.showModal();
-    else onClose();
-  });
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    element.showModal();
-    // Event `close` dikirim asinkron: yang tiba saat dialog sudah terbuka lagi (StrictMode) diabaikan.
-    const handle = () => { if (!element.open) onNativeClose(element); };
-    element.addEventListener("close", handle);
-    return () => { element.removeEventListener("close", handle); element.close(); };
-  }, []);
-  const onCancel = (event: SyntheticEvent<HTMLDialogElement>) => { if (!isOwnDialogCancel(event)) return; event.preventDefault(); if (!busy) onClose(); };
-  return { ref, onCancel };
 }

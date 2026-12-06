@@ -1,5 +1,7 @@
 "use client";
 import { useId } from "react";
+import { LinkButton } from "@/components/ui/button";
+import { EmptyState, Skeleton } from "@/components/ui/state";
 import type { AdDto, AdPerformanceDto } from "@/lib/frontend/ad-types";
 import { bannerSrc } from "@/lib/frontend/ad-media";
 import { number } from "@/lib/frontend/format";
@@ -21,9 +23,9 @@ export function LiveCampaigns({ ads, perf }: { ads: readonly AdDto[] | null; per
       <div><h2 id={headingId}>Kampanye aktif</h2><p>{ads ? summary || "Belum ada kampanye." : "Memuat kampanye…"}</p></div>
       <HubLink href="/hub/campaigns" className="text-link">Kelola kampanye<Icon name="arrow" size={15} /></HubLink>
     </div>
-    {!ads ? <div className="chart-skeleton" aria-hidden="true"><span className="skeleton" /><span className="skeleton" /></div>
+    {!ads ? <Skeleton lines={2} label="Memuat kampanye aktif" />
       : live.length ? <><ul className="live-list">{live.map(ad => <LiveItem key={ad.id} ad={ad} stat={stats.get(ad.id)} />)}</ul><p className="insight-footnote">Klik & tayangan 7 hari terakhir.</p></>
-        : <div className="live-empty"><p>Belum ada kampanye yang sedang tayang.</p><HubLink href="/hub/campaigns?baru=1" className="button secondary small-button"><Icon name="plus" size={16} />Buat kampanye</HubLink></div>}
+        : <EmptyState size="panel" icon="megaphone" title="Belum ada kampanye yang sedang tayang." action={<LinkButton href="/hub/campaigns?baru=1" size="sm" icon="plus">Buat kampanye</LinkButton>} />}
   </section>;
 }
 

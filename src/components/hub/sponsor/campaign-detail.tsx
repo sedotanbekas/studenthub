@@ -1,5 +1,9 @@
 "use client";
+import "@/styles/pages/campaigns.css";
 import { useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
+import { ErrorState } from "@/components/ui/state";
 import { safeHref } from "@/lib/frontend/review-rules";
 import type { AdDto } from "@/lib/frontend/ad-types";
 import { linkHost } from "@/lib/frontend/ad-media";
@@ -11,7 +15,7 @@ import { PlacementPreview } from "../ads/placement-preview";
 import { useHub } from "../context";
 import { Icon } from "../icon";
 import { CampaignStatus } from "./campaign-card";
-import { deleteCampaign, explainFailure, runTransition, useModal, type SponsorStatus } from "./campaign-data";
+import { deleteCampaign, explainFailure, runTransition, type SponsorStatus } from "./campaign-data";
 import { CampaignWeek } from "./campaign-stats";
 
 /** Detail kampanye (dialog): pratinjau penempatan, info lengkap, ringkasan 7 hari, dan aksi yang sah. */
@@ -51,33 +55,27 @@ export function CampaignDetail(props: DetailProps) {
   const { ad, src, sponsorName, sponsorStatus, onClose } = props;
   const { busy, error, run } = useCampaignActions(props);
   const [confirm, setConfirm] = useState<CampaignAction | null>(null);
-  const { ref, onCancel } = useModal(onClose, busy !== null);
   const actions = campaignActions(ad, sponsorStatus);
   const main = actions.filter(a => a.kind !== "danger");
   const danger = actions.filter(a => a.kind === "danger");
-  return <dialog ref={ref} className="action-dialog campaign-detail" aria-labelledby="campaign-detail-title" onCancel={onCancel}>
-    <div className="dialog-heading">
-      <div><span className="eyebrow">Detail kampanye</span><h2 id="campaign-detail-title">{ad.title}</h2></div>
-      <button type="button" className="icon-button" aria-label="Tutup detail" disabled={busy !== null} onClick={onClose}><Icon name="close" /></button>
-    </div>
-    <div className="dialog-body detail-layout">
+  const firstReason = main.find(x => x.disabledReason)?.disabledReason;
+  return <Dialog title={ad.title} eyebrow="Detail kampanye" closeLabel="Tutup detail" busy={busy !== null} variant="sheet" size="lg" className="campaign-detail" onClose={onClose}>
+    <DialogBody className="detail-layout">
       <DetailFacts ad={ad} />
       <div className="detail-preview"><PlacementPreview ad={{ title: ad.title, imageSrc: src, sponsorName }} /></div>
       <CampaignWeek ad={ad} />
-      <div className="detail-danger">{danger.length > 0 && <DangerZone actions={danger} confirm={confirm} busy={busy} onAsk={setConfirm} onRun={a => { setConfirm(null); void run(a); }} />}</div>
-    </div>
-    <div className="dialog-footer detail-footer">
-      {error && <p className="error-message" role="alert">{error}</p>}
-      {main.find(a => a.disabledReason) && <p className="footer-note">{main.find(a => a.disabledReason)?.disabledReason}</p>}
+      <div className="detail-danger">{danger.length > 0 && <DangerZone actions={danger} confirm={confirm} busy={busy} onAsk={setConfirm} onRun={x => { setConfirm(null); void run(x); }} />}</div>
+    </DialogBody>
+    <DialogFooter wrap><div className="footer-stack">
+      {error && <ErrorState message={error} />}
+      {firstReason && <p className="footer-note">{firstReason}</p>}
       {ad.status === "PENDING_REVIEW" && <p className="footer-note">Ingin mengubah? Tarik pengajuan dulu, ubah, lalu ajukan lagi.</p>}
       <div className="footer-buttons">
-        <button type="button" className="button secondary footer-close" disabled={busy !== null} onClick={onClose}>Tutup</button>
-        {[...main].reverse().map(a => <button key={a.key} type="button" className={`button ${a.kind === "primary" ? "primary" : "secondary"}`} disabled={busy !== null || Boolean(a.disabledReason)} onClick={() => void run(a)}>
-          {busy === a.key ? "Memproses…" : a.label}
-        </button>)}
+        <Button className="footer-close" disabled={busy !== null} onClick={onClose}>Tutup</Button>
+        {[...main].reverse().map(x => <Button key={x.key} variant={x.kind === "primary" ? "primary" : "secondary"} disabled={busy !== null || Boolean(x.disabledReason)} busy={busy === x.key} onClick={() => void run(x)}>{x.label}</Button>)}
       </div>
-    </div>
-  </dialog>;
+    </div></DialogFooter>
+  </Dialog>;
 }
 
 function DetailFacts({ ad }: { ad: AdDto }) {
@@ -118,9 +116,9 @@ function DangerZone({ actions, confirm, busy, onAsk, onRun }: DangerProps) {
     return <div className="danger-confirm" role="alertdialog" aria-labelledby="danger-title" aria-describedby="danger-text">
       <strong id="danger-title">{confirm.label}?</strong>
       <p id="danger-text">{confirm.confirm}</p>
-      <div className="confirm-buttons">
-        <button type="button" className="button secondary small-button" onClick={() => onAsk(null)}>Batal</button>
-        <button type="button" className="button danger small-button" disabled={busy !== null} onClick={() => onRun(confirm)}>Ya, {confirm.label.toLowerCase()}</button>
+      <div className="danger-buttons">
+        <Button size="sm" onClick={() => onAsk(null)}>Batal</Button>
+        <Button size="sm" variant="danger" disabled={busy !== null} onClick={() => onRun(confirm)}>Ya, {confirm.label.toLowerCase()}</Button>
       </div>
     </div>;
   }

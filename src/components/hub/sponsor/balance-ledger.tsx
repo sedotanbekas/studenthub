@@ -1,4 +1,7 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { FilterChips } from "@/components/ui/filter-chips";
+import { EmptyState, ErrorState, Skeleton } from "@/components/ui/state";
 import type { LedgerEntryDto } from "@/lib/frontend/ad-types";
 import { LEDGER_LABELS, groupByDay, signedRupiah, wibTime } from "@/lib/frontend/campaign-rules";
 import { wibToday } from "@/lib/frontend/demo-ads";
@@ -23,15 +26,15 @@ export function LedgerPanel({ adTitles }: { adTitles: Readonly<Record<string, st
   const groups = groupByDay(ledger.rows, wibToday());
   return <section className="panel ledger-panel" aria-labelledby="ledger-title">
     <div className="panel-heading"><div><h2 id="ledger-title">Mutasi saldo</h2><p>Setiap perubahan saldo tercatat berurutan beserta saldo setelahnya.</p></div></div>
-    <div className="ledger-types" role="group" aria-label="Jenis mutasi">{TYPES.map(t => <button key={t.value} type="button" className="mini-chip" aria-pressed={ledger.type === t.value} onClick={() => ledger.setType(t.value)}>{t.label}</button>)}</div>
-    {ledger.error && <div className="error-message" role="alert">{ledger.error}<button type="button" className="text-button" onClick={ledger.retry}>Coba lagi</button></div>}
-    {ledger.rows.length === 0 && ledger.loading && <div aria-busy="true"><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div>}
-    {ledger.rows.length === 0 && !ledger.loading && !ledger.error && <p className="muted">Belum ada mutasi untuk jenis ini.</p>}
+    <FilterChips label="Jenis mutasi" options={TYPES} value={ledger.type} onChange={value => ledger.setType(value as LedgerType)} />
+    {ledger.error && <ErrorState message={ledger.error} onRetry={ledger.retry} />}
+    {ledger.rows.length === 0 && ledger.loading && <Skeleton lines={3} label="Memuat mutasi saldo" />}
+    {ledger.rows.length === 0 && !ledger.loading && !ledger.error && <EmptyState size="panel" icon="report" title="Belum ada mutasi untuk jenis ini." />}
     {groups.map(group => <div key={group.date} className="ledger-day">
       <h3>{group.label}</h3>
       <ul className="ledger-list">{group.entries.map(entry => <LedgerRow key={entry.id} entry={entry} detail={detailOf(entry, adTitles)} />)}</ul>
     </div>)}
-    {ledger.hasMore && <button type="button" className="button secondary" disabled={ledger.loading} onClick={ledger.more}>{ledger.loading ? "Memuat…" : "Muat lebih banyak"}</button>}
+    {ledger.hasMore && <Button busy={ledger.loading} busyLabel="Memuat…" onClick={ledger.more}>Muat lebih banyak</Button>}
   </section>;
 }
 

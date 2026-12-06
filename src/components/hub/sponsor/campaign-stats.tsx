@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import type { AdDto, AnalyticsSeries, AnalyticsSummary } from "@/lib/frontend/ad-types";
 import { api } from "@/lib/frontend/api";
 import { dayLabel, shortDate } from "@/lib/frontend/chart-rules";
@@ -48,8 +49,8 @@ const percent = (value: number | null) => (value === null ? "—" : `${value.toL
 function WeekStats({ adId }: { adId: string }) {
   const state = useWeek(adId);
   const [metric, setMetric] = useState<Metric>("clicks");
-  if (state.kind === "loading") return <div aria-busy="true"><div className="skeleton" /><div className="skeleton" /></div>;
-  if (state.kind === "error") return <p className="error-message" role="alert">{state.message}</p>;
+  if (state.kind === "loading") return <Skeleton lines={2} label="Memuat ringkasan 7 hari" />;
+  if (state.kind === "error") return <ErrorState message={state.message} />;
   const { kpis } = state.summary;
   const days = state.series.days;
   const compare = "vs 7 hari sebelumnya";
