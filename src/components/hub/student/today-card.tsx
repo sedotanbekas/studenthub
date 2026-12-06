@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import type { IconName } from "@/components/ui/icon-paths";
 import { LinkButton } from "@/components/ui/button";
+import { ErrorState } from "@/components/ui/state";
 import type { TodayDto } from "@/lib/attendance/student-schemas";
 import { schoolClock, type Headline } from "@/lib/frontend/attendance";
 import { dayProgress, homeCta, type HomeCtaKind } from "@/lib/frontend/student-home-rules";
@@ -27,17 +28,23 @@ function ProgressStep({ label, done, time }: StepProps) {
   </li>;
 }
 
-interface TodayCardProps { readonly zone: string; readonly headline: Headline | null; readonly today: TodayDto | null }
+interface TodayCardProps {
+  readonly zone: string;
+  readonly headline: Headline | null;
+  readonly today: TodayDto | null;
+  readonly error?: string | null;
+  readonly onRetry?: () => void;
+}
 
 /** Kartu "Hari ini": jam sekolah, status, titik Masuk -> Pulang, dan SATU tombol utama dari `homeCta`. */
-export function TodayCard({ zone, headline, today }: TodayCardProps) {
+export function TodayCard({ zone, headline, today, error = null, onRetry }: TodayCardProps) {
   const progress = today ? dayProgress(today) : null;
   const cta = today ? homeCta(today) : null;
   const tone = headline?.tone ?? "neutral";
   return <section className={`home-today tone-${tone}`} aria-labelledby="home-today-title">
     <h2 id="home-today-title" className="kicker">Hari ini</h2>
     <Clock zone={zone} />
-    <p className="today-status" role="status"><Icon name={tone === "success" || tone === "warning" ? "check-circle" : "clock"} size={20} /><span><strong>{headline?.title ?? "Memuat status absen…"}</strong>{headline && <small>{headline.note}</small>}</span></p>
+    {error ? <ErrorState size="inline" message={error} onRetry={onRetry} /> : <p className="today-status" role="status"><Icon name={tone === "success" || tone === "warning" ? "check-circle" : "clock"} size={20} /><span><strong>{headline?.title ?? "Memuat status absen…"}</strong>{headline && <small>{headline.note}</small>}</span></p>}
     {progress && <ol className="day-progress" aria-label="Kemajuan hari ini">
       <ProgressStep label="Masuk" done={progress.checkedIn} time={today?.record?.checkInTimeLocal} />
       <ProgressStep label="Pulang" done={progress.checkedOut} time={today?.record?.checkOutTimeLocal} />
