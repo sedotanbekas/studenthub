@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presentasi — studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<style>
+/* Presentasi studenthub.id — mandiri, tanpa font/CDN eksternal. Warna & radius dari aset/situs.css. */
+:root {
+  --n-0: #ffffff; --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0; --n-300: #cbd5e1; --n-500: #64748b;
+  --n-600: #475569; --n-700: #334155; --n-800: #1e293b; --n-900: #0f172a;
+  --primary: #1d4ed8; --primary-soft: #e4eafa; --brand-ink: #0330a6; --brand-hub: #640ae0;
+  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --danger: #dc2626; --danger-soft: #fee2e2;
+  --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --radius-lg: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1224; font-family: var(--font); color: var(--n-900); -webkit-font-smoothing: antialiased; }
+button { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+kbd { display: inline-block; min-width: 1.6em; padding: 0.05em 0.5em; border: 1px solid var(--n-300); border-bottom-width: 3px; border-radius: 6px; background: var(--n-50); font: 700 0.85em var(--font); color: var(--n-900); text-align: center; }
+
+/* ===== Kerangka ===== */
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+#area { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #0b1224; }
+#progres { position: absolute; left: 0; top: 0; height: 6px; width: 0; z-index: 20; background: linear-gradient(90deg, var(--primary), var(--brand-hub)); transition: width 0.35s ease; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #fff; overflow: hidden; }
+
+/* ===== Slide ===== */
+.slide { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, #ffffff 0%, #f3f6fe 100%); opacity: 0; visibility: hidden; transform: translateX(28px); transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s; }
+.slide::before { content: ""; position: absolute; right: -260px; top: -300px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(29, 78, 216, 0.10), rgba(29, 78, 216, 0) 68%); pointer-events: none; }
+.slide::after { content: ""; position: absolute; left: -200px; bottom: -380px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(100, 10, 224, 0.07), rgba(100, 10, 224, 0) 68%); pointer-events: none; }
+.slide.aktif { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; z-index: 2; }
+.slide.keluar { transform: translateX(-28px); }
+.statis, .statis * { animation: none !important; transition: none !important; }
+.statis { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+.slide.gelap { background: linear-gradient(135deg, #0330a6 0%, #1d4ed8 58%, #640ae0 130%); color: #fff; }
+.slide.gelap::before { background: radial-gradient(circle, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 68%); }
+.slide.gelap::after { background: radial-gradient(circle, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 68%); }
+
+.m { opacity: 1; }
+.slide.aktif:not(.statis) .m { animation: masuk 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--d, 0) * 1ms + 120ms); }
+@keyframes masuk { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+.kaki { position: absolute; left: 96px; right: 96px; bottom: 34px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: var(--n-600); z-index: 3; }
+.kaki .kata { font-weight: 800; letter-spacing: -0.01em; }
+.kaki .kata b { color: var(--brand-hub); font-weight: 800; }
+.kaki .no { font-variant-numeric: tabular-nums; font-weight: 600; }
+.gelap .kaki { color: rgba(255, 255, 255, 0.82); }
+.gelap .kaki .kata b { color: #c9b3ff; }
+
+.kol { position: absolute; left: 96px; top: 110px; bottom: 110px; width: 820px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+.garis { width: 96px; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--primary), var(--brand-hub)); margin-bottom: 30px; }
+.judul { margin: 0; font-size: 66px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; color: var(--n-900); }
+.judul.lebar { max-width: 1700px; }
+.judul em { font-style: normal; color: var(--primary); }
+.butir { list-style: none; margin: 46px 0 0; padding: 0; display: grid; gap: 30px; }
+.butir li { position: relative; padding-left: 52px; font-size: 40px; line-height: 1.3; font-weight: 500; color: var(--n-800); }
+.butir li::before { content: ""; position: absolute; left: 0; top: 0.34em; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--brand-hub)); }
+.butir b { font-weight: 800; color: var(--n-900); }
+.vis { position: absolute; right: 80px; top: 100px; bottom: 100px; width: 940px; z-index: 2; }
+.vis > * { position: absolute; }
+
+/* ===== Bingkai perangkat ===== */
+.hp { width: var(--w, 360px); aspect-ratio: 390 / 844; border-radius: calc(var(--w, 360px) * 0.115); background: #0f172a; padding: calc(var(--w, 360px) * 0.03); box-shadow: 0 34px 60px -24px rgba(15, 23, 42, 0.55), 0 10px 22px -8px rgba(15, 23, 42, 0.25); }
+.hp .layar { width: 100%; height: 100%; border-radius: calc(var(--w, 360px) * 0.088); overflow: hidden; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hp img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.hp.potong { aspect-ratio: auto; height: var(--h); }
+.web { border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #c9d3e6; box-shadow: 0 30px 60px -26px rgba(15, 23, 42, 0.5), 0 8px 20px -8px rgba(15, 23, 42, 0.2); }
+.web .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #e9eef8; border-bottom: 1px solid #d6deec; }
+.web .bar i { width: 12px; height: 12px; border-radius: 50%; background: #b8c3d9; }
+.web img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.depan { z-index: 3; outline: 6px solid #fff; border-radius: 16px; }
+.hp.depan { outline: none; }
+.label { display: inline-flex; align-items: center; gap: 10px; padding: 8px 22px; border-radius: 999px; background: var(--primary-soft); color: var(--brand-ink); font-size: 28px; font-weight: 700; z-index: 4; }
+.ikon { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.hp .ik { width: 44%; color: var(--primary); }
+.hp .ik .ikon { width: 100%; height: auto; }
+.hp .cap { margin-top: 18px; padding: 0 16px; text-align: center; font-size: 24px; font-weight: 800; color: var(--n-800); line-height: 1.2; }
+.hp .ket { margin-top: 8px; font-size: 18px; color: var(--n-600); }
+
+/* ===== Slide khusus ===== */
+.tiga { position: absolute; left: 96px; right: 96px; top: 390px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; z-index: 3; }
+.kartu { background: #fff; border: 2px solid var(--n-200); border-radius: 28px; padding: 44px 40px 48px; box-shadow: 0 24px 44px -28px rgba(15, 23, 42, 0.35); text-align: center; }
+.kartu .ikon { width: 190px; height: 190px; margin: 0 auto 28px; color: var(--primary); stroke-width: 2.4; }
+.kartu p { margin: 0; font-size: 40px; line-height: 1.28; font-weight: 600; color: var(--n-800); }
+.langkah4 { position: absolute; left: 0; right: 0; top: 232px; display: flex; justify-content: center; align-items: flex-start; gap: 36px; z-index: 3; }
+.langkah4 .l { width: 260px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.langkah4 .n { display: flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 800; color: var(--n-900); white-space: nowrap; }
+.langkah4 .n span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 32px; }
+.langkah4 .panah { align-self: center; margin-top: 110px; width: 60px; color: var(--primary); }
+.catatan-bawah { position: absolute; left: 0; right: 0; bottom: 100px; text-align: center; font-size: 32px; color: var(--n-700); z-index: 3; }
+.tampil-peta { position: absolute; left: 0; top: 0; width: 940px; height: 880px; z-index: 2; }
+.peta { position: relative; width: 940px; height: 800px; top: 40px; border-radius: 28px; overflow: hidden; background: #e8f1f0; border: 2px solid #c7d8d6; box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.45); }
+.peta svg { width: 100%; height: 100%; display: block; }
+.peta .chip { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 10px 22px; border-radius: 999px; font-size: 28px; font-weight: 800; background: #fff; box-shadow: 0 8px 18px -8px rgba(15, 23, 42, 0.4); }
+.chip.ok { color: var(--ok); border: 3px solid var(--ok); }
+.chip.no { color: var(--danger); border: 3px solid var(--danger); }
+.chip.tin { color: var(--warn); border: 3px solid var(--warn); background: var(--warn-soft); }
+.chip .ikon { width: 30px; height: 30px; stroke-width: 4; }
+.perisai { position: absolute; left: 0; top: 0; width: 940px; height: 880px; }
+.perisai .tengah { position: absolute; left: 285px; top: 230px; width: 370px; height: 420px; color: var(--primary); filter: drop-shadow(0 28px 34px rgba(29, 78, 216, 0.28)); }
+.perisai .tengah .ikon { width: 100%; height: 100%; stroke-width: 1.8; }
+.perisai .tengah .ikon path:first-child { fill: var(--primary-soft); }
+.perisai .sat { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 250px; text-align: center; font-size: 30px; font-weight: 700; color: var(--n-800); line-height: 1.2; }
+.perisai .sat .bul { display: grid; place-items: center; width: 130px; height: 130px; border-radius: 50%; background: #fff; border: 3px solid var(--primary); color: var(--primary); box-shadow: 0 16px 30px -16px rgba(29, 78, 216, 0.5); }
+.perisai .sat .ikon { width: 70px; height: 70px; stroke-width: 2.6; }
+.perisai svg.hub { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tiga-langkah { position: absolute; left: 96px; right: 96px; top: 270px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; z-index: 3; }
+.lk { background: #fff; border: 2px solid var(--n-200); border-radius: 28px; padding: 36px 36px 0; height: 710px; overflow: hidden; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 24px 44px -28px rgba(15, 23, 42, 0.35); }
+.lk .n { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 44px; font-weight: 800; flex: none; }
+.lk p { margin: 0; font-size: 36px; line-height: 1.25; font-weight: 700; color: var(--n-900); flex: none; }
+.lk .gb { margin-top: auto; flex: none; display: flex; justify-content: center; align-items: flex-end; height: 330px; overflow: hidden; }
+.lk .gb .web { width: 100%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.lk .gb .hp { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: -2px; }
+.lk .gb .xls { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; color: var(--ok); }
+.lk .gb .xls .ikon { width: 190px; height: 190px; stroke-width: 2.2; }
+.grid22 { position: absolute; left: 96px; right: 96px; top: 150px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 36px; z-index: 3; }
+.fig { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.fig .web { width: 100%; }
+.fig figcaption, .rowfig figcaption { font-size: 28px; font-weight: 700; color: var(--n-800); text-align: center; }
+.rowfig { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 0; }
+.baris { position: absolute; left: 70px; right: 70px; top: 210px; display: flex; justify-content: center; align-items: flex-start; gap: 44px; z-index: 3; }
+.judul.kecil { font-size: 52px; position: absolute; left: 96px; top: 70px; z-index: 3; }
+.badge-cad { position: absolute; right: 96px; top: 70px; z-index: 5; padding: 10px 24px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); border: 3px solid var(--warn); font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
+.rowfig .web { width: 560px; }
+.demo-isi { position: absolute; left: 110px; top: 110px; bottom: 110px; width: 1000px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+.demo-isi h2 { margin: 0; font-size: 130px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+.demo-isi .sub { margin: 36px 0 0; font-size: 40px; line-height: 1.3; color: rgba(255, 255, 255, 0.92); font-weight: 500; }
+.tombol-demo { display: inline-flex; align-items: center; gap: 24px; align-self: flex-start; margin-top: 64px; padding: 30px 62px 30px 46px; border-radius: 26px; background: #fff; color: var(--brand-ink); font-size: 54px; font-weight: 800; text-decoration: none; box-shadow: 0 22px 44px -16px rgba(0, 0, 0, 0.55); transition: transform 0.15s ease; }
+.tombol-demo:hover { transform: translateY(-3px); }
+.tombol-demo .ikon { width: 62px; height: 62px; fill: var(--primary); stroke: var(--primary); stroke-width: 2; }
+.petunjuk-c { position: absolute; left: 110px; bottom: 90px; z-index: 4; font-size: 26px; color: rgba(255, 255, 255, 0.85); background: rgba(3, 48, 166, 0.55); padding: 10px 22px; border-radius: 12px; }
+.petunjuk-c kbd { color: var(--n-900); }
+.demo-hp { position: absolute; right: 150px; top: 130px; z-index: 3; transform: rotate(4deg); }
+.penutup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 3; gap: 0; }
+.penutup .merek { display: flex; align-items: center; gap: 36px; }
+.penutup .merek img { width: 150px; height: 150px; border-radius: 28px; }
+.penutup .merek span { font-size: 168px; font-weight: 800; letter-spacing: -0.035em; line-height: 1; color: var(--n-900); }
+.penutup .merek span b { color: var(--brand-hub); font-weight: 800; }
+.penutup .qr { margin-top: 44px; padding: 20px; background: #fff; border-radius: 28px; border: 2px solid var(--n-200); box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.5); }
+.penutup .qr svg { display: block; width: 470px; height: 470px; }
+.penutup .terima { margin-top: 34px; font-size: 54px; font-weight: 700; color: var(--n-700); }
+
+/* ===== Panel catatan, kartu penyaji, bantuan ===== */
+#catatan { display: none; flex: none; height: 38vh; overflow: auto; background: #fff; border-top: 5px solid var(--primary); padding: 18px 32px 28px; font-size: 20px; line-height: 1.5; color: var(--n-900); }
+body.n-buka #catatan { display: block; }
+.cat h2 { margin: 0 0 10px; font-size: 22px; color: var(--brand-ink); }
+.cat h2 small { font-weight: 600; color: var(--n-600); margin-left: 10px; }
+.cat .bag { margin: 0 0 12px; }
+.cat .bag > b { display: inline-block; margin-right: 8px; padding: 1px 12px; border-radius: 999px; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; background: var(--primary-soft); color: var(--brand-ink); }
+.cat .bag.lakukan > b { background: var(--ok-soft); color: #14532d; }
+.cat .bag.gagal > b, .cat .bag.tanya > b { background: var(--warn-soft); color: #78350f; }
+.cat .bag.jembatan > b { background: #ede4ff; color: #3b0a8c; }
+.cat .katakan-teks { font-size: 1.12em; }
+.cat ul { margin: 6px 0 0; padding-left: 22px; }
+.cat li { margin-bottom: 6px; }
+.cat .kosong { color: var(--n-600); }
+#kartu-penyaji { position: absolute; left: 18px; bottom: 18px; z-index: 30; width: 470px; padding: 16px 20px 16px 18px; border-radius: 16px; background: #0f172a; color: #fff; font-size: 18px; line-height: 1.45; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6); }
+#kartu-penyaji[hidden] { display: none; }
+#kartu-penyaji strong { display: block; margin-bottom: 4px; font-size: 19px; }
+#kartu-penyaji kbd { background: #fff; color: #0f172a; border-color: #94a3b8; }
+#kartu-penyaji a { color: #bcd0ff; font-weight: 600; }
+#kartu-penyaji .tutup { position: absolute; right: 8px; top: 6px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #cbd5e1; font-size: 22px; cursor: pointer; }
+#kartu-penyaji .tutup:hover { background: rgba(255, 255, 255, 0.12); }
+#bantuan { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; background: rgba(8, 15, 35, 0.72); padding: 20px; }
+#bantuan.buka { display: grid; }
+#bantuan .kotak { width: min(820px, 100%); max-height: 92vh; overflow: auto; border-radius: 20px; background: #fff; padding: 28px 34px 30px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+#bantuan h2 { margin: 0 0 14px; font-size: 28px; }
+#bantuan table { width: 100%; border-collapse: collapse; font-size: 19px; }
+#bantuan td { padding: 8px 6px; border-top: 1px solid var(--n-200); vertical-align: top; }
+#bantuan td:first-child { width: 42%; white-space: nowrap; }
+#bantuan .bawah { margin: 16px 0 0; font-size: 17px; color: var(--n-600); }
+#bantuan .bawah a { color: var(--primary); font-weight: 600; }
+#hitam { position: fixed; inset: 0; z-index: 90; display: none; background: #000; }
+body.hitam #hitam { display: block; }
+
+/* ===== Jendela penyaji ===== */
+#penyaji { display: none; }
+body.penyaji #app { display: none; }
+body.penyaji #penyaji { display: grid; position: fixed; inset: 0; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 14px 18px; padding: 14px 18px 16px; background: #0f172a; color: #e8edf7; }
+#p-atas { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+#p-atas .waktu { font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; padding: 4px 16px; border-radius: 12px; background: #1e293b; }
+#p-atas .waktu.lewat { background: #7c2d12; color: #ffedd5; }
+#p-atas .jam { font-size: 24px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+#p-atas .info { font-size: 18px; color: #cbd5e1; }
+#p-atas .sp { flex: 1; }
+#p-atas button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; font-size: 19px; font-weight: 700; cursor: pointer; background: #334155; color: #fff; }
+#p-atas button.utama { background: var(--primary); }
+#p-atas button:hover { filter: brightness(1.15); }
+#p-kiri { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.p-kotak { position: relative; border-radius: 12px; overflow: hidden; background: #fff; }
+.p-kotak .skala { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#p-now { flex: none; }
+#p-next-wrap { display: flex; gap: 14px; align-items: stretch; flex: none; }
+#p-next { width: 34%; aspect-ratio: 16 / 9; flex: none; opacity: 0.92; }
+#p-next-info { font-size: 18px; color: #cbd5e1; align-self: center; line-height: 1.35; }
+#p-next-info b { display: block; font-size: 15px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+#p-next-info strong { color: #fff; font-size: 21px; }
+#p-notes { overflow: auto; background: #fff; color: var(--n-900); border-radius: 14px; padding: 18px 26px 28px; font-size: 24px; line-height: 1.5; min-height: 0; }
+#p-notes .cat .katakan-teks { font-size: 1.1em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide.aktif { transition: none !important; transform: none !important; }
+  .m { animation: none !important; }
+  #progres { transition: none; }
+}
+@media (max-width: 760px) {
+  #kartu-penyaji { width: auto; right: 18px; font-size: 16px; }
+}
+
+.ikon.w100 { width: 100%; height: auto; }
+
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="area">
+    <div id="progres"></div>
+    <div id="stage">
+<section class="slide " id="s-1" data-no="1" data-judul="Sekolah dan siswa, dalam satu tempat." data-dur="0:40" aria-label="Sekolah dan siswa, dalam satu tempat.">
+
+<div class="kol" style="width:1000px">
+  <div class="m" style="--d:0;display:flex;align-items:center;gap:30px;margin-bottom:44px"><img src="aset/mark.webp" alt="" width="140" height="140" style="border-radius:30px;box-shadow:0 18px 34px -16px rgba(3,48,166,.55)"><span style="font-size:118px;font-weight:800;letter-spacing:-.035em;line-height:1">studenthub<b style="color:var(--brand-hub)">.id</b></span></div>
+  <h1 class="judul m" style="--d:150;font-size:72px;max-width:900px">Sekolah dan siswa, dalam satu tempat.</h1>
+  <p class="m" style="--d:300;margin:40px 0 0;font-size:40px;font-weight:700;color:var(--brand-ink)">Kehadiran · Rapor · Tagihan · Pengumuman</p>
+  <p class="m" style="--d:400;margin:70px 0 0;font-size:26px;color:var(--n-600)">Senin, 7 Desember 2026</p>
+</div>
+<div class="vis"><div class="m" style="--d:250;left:500px;top:0"><div class="hp " style="--w:400px;transform:rotate(3deg)"><div class="layar"><img src="gambar/siswa-beranda-hp.webp" alt="Beranda siswa di HP: jam, status belum absen, dan tombol Absen masuk" decoding="async"></div></div></div></div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">01 / 15</span></div>
+</section>
+<section class="slide " id="s-2" data-no="2" data-judul="Pagi yang sibuk di sekolah" data-dur="1:10" aria-label="Pagi yang sibuk di sekolah">
+
+<h2 style="position:absolute;left:96px;top:110px;z-index:3" class="judul lebar">Pagi yang sibuk di sekolah</h2>
+<div class="tiga">
+  <div class="kartu m" style="--d:150"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M5 12h22c3 0 5 2 5 5v36c0-3-2-5-5-5H5z"/><path d="M59 12H37c-3 0-5 2-5 5v36c0-3 2-5 5-5h22z"/><circle cx="46" cy="44" r="13" fill="#fff"/><path d="M46 36v8l5 4"/></svg><p>Absen di buku, rekap di akhir bulan</p></div>
+  <div class="kartu m" style="--d:300"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M6 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H20l-9 8v-8H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M48 22h8a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4h-3v8l-9-8H28a4 4 0 0 1-4-4v-3"/></svg><p>Surat izin dan bukti bayar tercecer di chat</p></div>
+  <div class="kartu m" style="--d:450"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M4 18a4 4 0 0 1 4-4h14l6 7h26a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M4 30h56"/><path d="M14 8h14M36 8h14"/></svg><p>Data tersebar di banyak buku dan berkas</p></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">02 / 15</span></div>
+</section>
+<section class="slide " id="s-3" data-no="3" data-judul="Satu aplikasi, untuk siswa dan sekolah" data-dur="0:50" aria-label="Satu aplikasi, untuk siswa dan sekolah">
+
+<div class="kol"><div class="garis"></div><h2 class="judul ">Satu aplikasi, untuk siswa dan sekolah</h2>
+  <ul class="butir">
+    <li class="m" style="--d:150"><b>Siswa:</b> absen, izin, rapor, tagihan — dari HP</li>
+    <li class="m" style="--d:300"><b>Sekolah:</b> pantau, setujui, rekap — dari laptop atau HP</li>
+    <li class="m" style="--d:450">Data setiap sekolah terpisah</li>
+  </ul></div>
+<div class="vis">
+  <span class="label m" style="--d:200;left:10px;top:50px">Siswa · HP</span>
+  <div class="m" style="--d:250;left:10px;top:120px"><div class="hp " style="--w:320px;"><div class="layar"><img src="gambar/siswa-beranda-hp.webp" alt="Beranda siswa di HP" decoding="async"></div></div></div>
+  <div class="m" style="--d:500;left:340px;top:400px;width:70px;color:var(--primary)"><svg class="ikon w100" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32h52M18 20L6 32l12 12M46 20l12 12-12 12"/></svg></div>
+  <span class="label m" style="--d:300;left:430px;top:200px">Sekolah · laptop</span>
+  <div class="m" style="--d:350;left:430px;top:270px"><div class="web " style="width:510px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-beranda.webp" alt="Beranda admin sekolah: pekerjaan yang menunggu dan kehadiran hari ini" decoding="async"></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">03 / 15</span></div>
+</section>
+<section class="slide " id="s-4" data-no="4" data-judul="Siswa absen dari HP sendiri" data-dur="1:10" aria-label="Siswa absen dari HP sendiri">
+
+<h2 style="position:absolute;left:96px;top:90px;z-index:3" class="judul lebar">Siswa absen dari HP sendiri</h2>
+<div class="langkah4">
+  <div class="l m" style="--d:100"><div class="n"><span>1</span>Ya, ini saya</div><div class="hp " style="--w:260px;"><div class="layar"><img src="gambar/siswa-absen-konfirmasi-hp.webp" alt="Layar konfirmasi akun sebelum absen: Ya, ini saya" decoding="async"></div></div></div>
+  <div class="panah m" style="--d:200"><svg class="ikon w100" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32h50M42 16l16 16-16 16"/></svg></div>
+  <div class="l m" style="--d:250"><div class="n"><span>2</span>Cek lokasi</div><div class="hp" style="--w:260px"><div class="layar"><div class="ik" style=""><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M32 59C20 45 14 36 14 26a18 18 0 0 1 36 0c0 10-6 19-18 33z"/><circle cx="32" cy="26" r="7"/></svg></div><div class="cap">Cek lokasi</div><div class="ket">Harus di area sekolah</div></div></div></div>
+  <div class="panah m" style="--d:350"><svg class="ikon w100" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32h50M42 16l16 16-16 16"/></svg></div>
+  <div class="l m" style="--d:400"><div class="n"><span>3</span>Foto wajah</div><div class="hp" style="--w:260px"><div class="layar"><div class="ik" style=""><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="18" width="54" height="36" rx="7"/><path d="M21 18l4-8h14l4 8"/><circle cx="32" cy="36" r="10"/></svg></div><div class="cap">Foto wajah</div><div class="ket">Langsung dari kamera</div></div></div></div>
+  <div class="panah m" style="--d:500"><svg class="ikon w100" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 32h50M42 16l16 16-16 16"/></svg></div>
+  <div class="l m" style="--d:550"><div class="n"><span>4</span>Kirim</div><div class="hp" style="--w:260px"><div class="layar"><div class="ik" style="color:var(--ok)"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M20 33l8 8 17-18"/></svg></div><div class="cap">Absen masuk tercatat</div><div class="ket">Ilustrasi</div></div></div></div>
+</div>
+<p class="catatan-bawah m" style="--d:700">Sore hari: Absen pulang dengan cara yang sama.</p>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">04 / 15</span></div>
+</section>
+<section class="slide " id="s-5" data-no="5" data-judul="Absen jujur, titip absen sulit" data-dur="1:10" aria-label="Absen jujur, titip absen sulit">
+
+<div class="kol" style="width:780px"><div class="garis"></div><h2 class="judul ">Absen jujur, titip absen sulit</h2>
+  <ul class="butir">
+    <li class="m" style="--d:150"><b>Pagar lokasi:</b> hanya diterima di area sekolah</li>
+    <li class="m" style="--d:300"><b>Foto wajah</b> langsung dari kamera, bukan galeri</li>
+    <li class="m" style="--d:450"><b>Satu akun di satu HP;</b> yang janggal ditinjau</li>
+  </ul></div>
+<div class="vis"><div class="peta m" style="--d:250;position:absolute;left:0">
+  <svg viewBox="0 0 940 800" aria-hidden="true">
+    <rect width="940" height="800" fill="#e9f1ef"/>
+    <g stroke="#fff" stroke-width="26" fill="none" stroke-linecap="round"><path d="M-20 200C220 170 420 330 960 280"/><path d="M220 -20C260 240 180 500 300 820"/><path d="M640 -20C600 300 760 520 700 820"/><path d="M-20 600C300 560 520 700 960 620"/></g>
+    <g fill="#d3e4dc"><rect x="60" y="270" width="110" height="80" rx="14"/><rect x="740" y="90" width="120" height="90" rx="14"/><rect x="80" y="660" width="130" height="80" rx="14"/><rect x="760" y="640" width="110" height="90" rx="14"/></g>
+    <circle cx="470" cy="400" r="250" fill="rgba(29,78,216,.10)" stroke="#1d4ed8" stroke-width="7" stroke-dasharray="26 18"/>
+    <g transform="translate(436 366) scale(.53)" fill="none" stroke="#0330a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 56V26l24-14 24 14v30z"/><path d="M26 56V40h12v16"/><path d="M32 12V4"/></g>
+    <g transform="translate(300 420)"><circle cx="0" cy="0" r="22" fill="#15803d"/><circle cx="0" cy="0" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M-9 1l7 7 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="translate(785 650)"><circle cx="0" cy="0" r="22" fill="#dc2626"/><circle cx="0" cy="0" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M-9 -9l18 18M9 -9l-18 18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  </svg>
+  <span class="chip ok" style="left:70px;top:480px">Di dalam pagar: diterima</span>
+  <span class="chip no" style="right:50px;top:700px">Di luar pagar: ditolak</span>
+  <span class="chip tin" style="left:60px;top:56px"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="18" width="54" height="36" rx="7"/><path d="M21 18l4-8h14l4 8"/><circle cx="32" cy="36" r="10"/></svg>Perlu ditinjau</span>
+</div></div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">05 / 15</span></div>
+</section>
+<section class="slide " id="s-6" data-no="6" data-judul="Sekolah langsung tahu siapa belum datang" data-dur="1:10" aria-label="Sekolah langsung tahu siapa belum datang">
+
+<div class="kol" style="width:740px"><div class="garis"></div><h2 class="judul ">Sekolah langsung tahu siapa belum datang</h2>
+  <ul class="butir" style="gap:26px">
+    <li class="m" style="--d:150">Ringkasan hari ini: hadir, terlambat, belum absen</li>
+    <li class="m" style="--d:300">Peta dan daftar siswa, bisa disaring per kelas</li>
+    <li class="m" style="--d:450">Rekap bulanan per kelas, unduh Excel</li>
+  </ul></div>
+<div class="vis" style="width:1000px;right:50px">
+  <div class="m" style="--d:250;left:0;top:50px"><div class="web " style="width:820px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-beranda.webp" alt="Beranda admin: kotak Perlu ditindaklanjuti dan kehadiran hari ini" decoding="async"></div></div>
+  <div class="m" style="--d:450;left:260px;top:360px"><div class="web depan" style="width:740px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-kehadiran-rekap.webp" alt="Rekap bulanan kehadiran satu kelas dengan tombol Unduh Excel" decoding="async"></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">06 / 15</span></div>
+</section>
+<section class="slide " id="s-7" data-no="7" data-judul="Izin, sakit, dan alpa tanpa kertas" data-dur="1:00" aria-label="Izin, sakit, dan alpa tanpa kertas">
+
+<div class="kol"><div class="garis"></div><h2 class="judul ">Izin, sakit, dan alpa tanpa kertas</h2>
+  <ul class="butir">
+    <li class="m" style="--d:150">Siswa ajukan izin atau sakit, lampirkan foto surat</li>
+    <li class="m" style="--d:300">Admin setujui atau tolak, dengan alasan</li>
+    <li class="m" style="--d:450">Tidak absen dan tanpa izin: <b>alpa otomatis</b></li>
+  </ul></div>
+<div class="vis">
+  <div class="m" style="--d:250;left:90px;top:30px"><div class="hp " style="--w:350px;transform:rotate(-2deg)"><div class="layar"><img src="gambar/siswa-izin-sakit-hp.webp" alt="Halaman Izin dan sakit di HP siswa" decoding="async"></div></div></div>
+  <div class="m" style="--d:400;left:520px;top:90px"><div class="hp " style="--w:350px;transform:rotate(2deg)"><div class="layar"><img src="gambar/siswa-notifikasi-hp.webp" alt="Daftar notifikasi siswa, termasuk kabar alpa" decoding="async"></div></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">07 / 15</span></div>
+</section>
+<section class="slide " id="s-8" data-no="8" data-judul="Rapor, pengumuman, dan kalender" data-dur="1:00" aria-label="Rapor, pengumuman, dan kalender">
+
+<div class="kol" style="width:780px"><div class="garis"></div><h2 class="judul ">Rapor, pengumuman, dan kalender</h2>
+  <ul class="butir" style="gap:26px">
+    <li class="m" style="--d:150">Nilai diisi per kelas, rapor terbit ke HP siswa</li>
+    <li class="m" style="--d:300">Pengumuman ke semua, satu kelas, atau siswa tertentu</li>
+    <li class="m" style="--d:450">Kalender sekolah, libur nasional sudah otomatis</li>
+  </ul></div>
+<div class="vis">
+  <div class="m" style="--d:250;left:0;top:50px"><div class="hp " style="--w:340px;"><div class="layar"><img src="gambar/siswa-rapor-hp.webp" alt="Rapor semester di HP siswa" decoding="async"></div></div></div>
+  <div class="m" style="--d:400;left:390px;top:10px"><div class="web " style="width:550px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-pengumuman.webp" alt="Daftar pengumuman sekolah dengan tombol Pengumuman baru" decoding="async"></div></div>
+  <div class="m" style="--d:550;left:650px;top:290px"><div class="hp " style="--w:270px;"><div class="layar"><img src="gambar/siswa-kalender-hp.webp" alt="Kalender belajar di HP siswa dengan hari libur" decoding="async"></div></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">08 / 15</span></div>
+</section>
+<section class="slide " id="s-9" data-no="9" data-judul="SPP tercatat rapi, tanpa tumpukan bukti" data-dur="1:00" aria-label="SPP tercatat rapi, tanpa tumpukan bukti">
+
+<div class="kol" style="width:760px"><div class="garis"></div><h2 class="judul ">SPP tercatat rapi, tanpa tumpukan bukti</h2>
+  <ul class="butir" style="gap:26px">
+    <li class="m" style="--d:150">Tagihan dibuat sekaligus untuk satu periode</li>
+    <li class="m" style="--d:300">Siswa transfer ke rekening sekolah, unggah bukti</li>
+    <li class="m" style="--d:450">Admin verifikasi; cicilan dan tunai tercatat</li>
+  </ul></div>
+<div class="vis">
+  <div class="m" style="--d:250;right:0;top:60px"><div class="web " style="width:720px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-spp-verifikasi.webp" alt="Antrean bukti transfer pembayaran SPP" decoding="async"></div></div>
+  <div class="m" style="--d:450;left:0;top:150px"><div class="hp depan" style="--w:340px;"><div class="layar"><img src="gambar/siswa-tagihan-spp-hp.webp" alt="Tagihan SPP di HP siswa" decoding="async"></div></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">09 / 15</span></div>
+</section>
+<section class="slide " id="s-10" data-no="10" data-judul="Tampil dengan wajah sekolah sendiri" data-dur="0:45" aria-label="Tampil dengan wajah sekolah sendiri">
+
+<div class="kol" style="width:760px"><div class="garis"></div><h2 class="judul ">Tampil dengan wajah sekolah sendiri</h2>
+  <ul class="butir" style="gap:26px">
+    <li class="m" style="--d:150">Logo, nama, warna, bentuk, dan gaya huruf</li>
+    <li class="m" style="--d:300">Halaman masuk khusus sekolah</li>
+    <li class="m" style="--d:450">Siswa melihat tampilan yang sama</li>
+  </ul></div>
+<div class="vis">
+  <div class="m" style="--d:250;right:0;top:50px"><div class="web " style="width:720px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-identitas-sekolah.webp" alt="Editor identitas sekolah dengan pratinjau langsung" decoding="async"></div></div>
+  <div class="m" style="--d:450;left:0;top:130px"><div class="hp depan" style="--w:340px;"><div class="layar"><img src="gambar/masuk-sekolah-hp.webp" alt="Halaman masuk sekolah dengan logo dan nama sekolah di HP" decoding="async"></div></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">10 / 15</span></div>
+</section>
+<section class="slide gelap" id="s-11" data-no="11" data-judul="Mari kita lihat langsung" data-dur="6:30" data-demo="1" aria-label="Mari kita lihat langsung">
+
+<div class="demo-isi">
+  <h2 class="m" style="--d:0">Demo langsung</h2>
+  <p class="sub m" style="--d:150">Lingkungan contoh · semua nama dan angka rekaan</p>
+  <a class="tombol-demo m" style="--d:300" href="https://staging.studenthub.id" target="_blank" rel="noopener"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M18 10l36 22-36 22z"/></svg>Buka demo</a>
+</div>
+<div class="demo-hp m" style="--d:250"><div class="hp " style="--w:400px;"><div class="layar"><img src="gambar/masuk-demo-persona-hp.webp" alt="Halaman masuk dengan pilihan Coba tanpa login untuk demo" decoding="async"></div></div></div>
+<div class="petunjuk-c">Internet bermasalah? Pakai tangkapan layar (<kbd>C</kbd>)</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">11 / 15</span></div>
+</section>
+<section class="slide " id="s-11a" data-no="11a" data-judul="Siswa absen, langkah demi langkah" data-dur="" data-cadangan="1" data-induk="11" aria-label="Siswa absen, langkah demi langkah">
+
+<div class="badge-cad">CADANGAN</div>
+<h2 class="judul kecil">Siswa absen, langkah demi langkah</h2>
+<div class="baris">
+  <figure class="rowfig m" style="--d:100"><div class="hp " style="--w:300px;"><div class="layar"><img src="gambar/siswa-beranda-hp.webp" alt="Beranda siswa" decoding="async"></div></div><figcaption>Beranda siswa</figcaption></figure>
+  <figure class="rowfig m" style="--d:200"><div class="hp " style="--w:300px;"><div class="layar"><img src="gambar/siswa-absen-konfirmasi-hp.webp" alt="Konfirmasi akun" decoding="async"></div></div><figcaption>Ya, ini saya</figcaption></figure>
+  <figure class="rowfig m" style="--d:300"><div class="hp " style="--w:300px;"><div class="layar"><img src="gambar/siswa-absen-izin-lokasi-kamera-hp.webp" alt="Izin lokasi dan kamera" decoding="async"></div></div><figcaption>Izinkan lokasi &amp; kamera</figcaption></figure>
+  <figure class="rowfig m" style="--d:400"><div class="hp" style="--w:260px"><div class="layar"><div class="ik" style=""><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M32 59C20 45 14 36 14 26a18 18 0 0 1 36 0c0 10-6 19-18 33z"/><circle cx="32" cy="26" r="7"/></svg></div><div class="cap">Cek lokasi</div><div class="ket">Ilustrasi</div></div></div><figcaption>Cek lokasi</figcaption></figure>
+  <figure class="rowfig m" style="--d:500"><div class="hp" style="--w:300px"><div class="layar"><div class="ik" style="color:var(--ok)"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M20 33l8 8 17-18"/></svg></div><div class="cap">Absen masuk tercatat</div><div class="ket">Ilustrasi</div></div></div><figcaption>Absen tercatat</figcaption></figure>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">Cadangan 11A</span></div>
+</section>
+<section class="slide " id="s-11b" data-no="11b" data-judul="Sekolah memantau dari Beranda" data-dur="" data-cadangan="1" data-induk="11" aria-label="Sekolah memantau dari Beranda">
+
+<div class="badge-cad">CADANGAN</div>
+<h2 class="judul kecil">Sekolah memantau dari Beranda</h2>
+<div class="grid22" style="top:165px;grid-template-columns:repeat(2,640px);justify-content:center;gap:20px 50px">
+  <figure class="fig m" style="--d:100;margin:0"><div class="web " style="width:640px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-beranda.webp" alt="Beranda admin" decoding="async"></div><figcaption>Beranda admin</figcaption></figure>
+  <figure class="fig m" style="--d:200;margin:0"><div class="web " style="width:640px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-kehadiran-peta.webp" alt="Peta dan daftar kehadiran" decoding="async"></div><figcaption>Peta &amp; daftar</figcaption></figure>
+  <figure class="fig m" style="--d:300;margin:0"><div class="web " style="width:640px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-kehadiran-rekap.webp" alt="Rekap bulanan" decoding="async"></div><figcaption>Rekap bulanan</figcaption></figure>
+  <figure class="fig m" style="--d:400;margin:0"><div class="web " style="width:640px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-tinjau-anomali-detail.webp" alt="Detail absen yang perlu ditinjau" decoding="async"></div><figcaption>Perlu ditinjau</figcaption></figure>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">Cadangan 11B</span></div>
+</section>
+<section class="slide " id="s-11c" data-no="11c" data-judul="Rapor, SPP, dan identitas sekolah" data-dur="" data-cadangan="1" data-induk="11" aria-label="Rapor, SPP, dan identitas sekolah">
+
+<div class="badge-cad">CADANGAN</div>
+<h2 class="judul kecil">Rapor, SPP, dan identitas sekolah</h2>
+<div class="baris" style="top:200px;align-items:center;gap:56px">
+  <figure class="rowfig m" style="--d:100"><div class="hp " style="--w:330px;"><div class="layar"><img src="gambar/siswa-rapor-hp.webp" alt="Rapor di HP siswa" decoding="async"></div></div><figcaption>Rapor di HP siswa</figcaption></figure>
+  <figure class="rowfig m" style="--d:250;margin-top:80px"><div class="web " style="width:640px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-spp-verifikasi.webp" alt="Verifikasi bukti transfer" decoding="async"></div><figcaption>Verifikasi bukti transfer</figcaption></figure>
+  <figure class="rowfig m" style="--d:400;margin-top:80px"><div class="web " style="width:640px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-identitas-sekolah.webp" alt="Editor identitas sekolah" decoding="async"></div><figcaption>Identitas sekolah</figcaption></figure>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">Cadangan 11C</span></div>
+</section>
+<section class="slide " id="s-12" data-no="12" data-judul="Data siswa aman dan terbatas" data-dur="1:15" aria-label="Data siswa aman dan terbatas">
+
+<div class="kol" style="width:860px"><div class="garis"></div><h2 class="judul ">Data siswa aman dan terbatas</h2>
+  <ul class="butir" style="gap:26px">
+    <li class="m" style="--d:150">Data setiap sekolah terpisah</li>
+    <li class="m" style="--d:300">Siswa hanya melihat datanya sendiri; mitra tidak melihat data siswa</li>
+    <li class="m" style="--d:450">Foto absen dihapus otomatis setelah 180 hari</li>
+  </ul></div>
+<div class="vis"><div class="perisai m" style="--d:250">
+  <svg class="hub" viewBox="0 0 940 880" aria-hidden="true"><g stroke="#9fb3ea" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"><path d="M470 330L200 170M470 330L740 170M470 520L470 760"/></g></svg>
+  <div class="tengah"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 9v17c0 15-10 26-24 30C18 56 8 45 8 30V13z"/><rect x="22" y="29" width="20" height="15" rx="3" fill="#fff"/><path d="M26 29v-5a6 6 0 0 1 12 0v5"/></svg></div>
+  <div class="sat" style="left:70px;top:20px"><div class="bul"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V26l24-14 24 14v30z"/><path d="M26 56V40h12v16"/><path d="M32 12V4"/></svg></div>Sekolah terpisah</div>
+  <div class="sat" style="left:620px;top:20px"><div class="bul"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="20" r="9"/><path d="M4 56c0-12 8-19 18-19s18 7 18 19z"/><circle cx="50" cy="28" r="6"/><path d="M50 34v22M50 44h7M50 51h5"/></svg></div>Akses sesuai peran</div>
+  <div class="sat" style="left:345px;top:680px"><div class="bul"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="16" width="44" height="32" rx="6"/><path d="M16 16l3-6h14l3 6"/><circle cx="26" cy="32" r="8"/><circle cx="48" cy="46" r="13" fill="#fff"/><path d="M48 38v8l5 4"/></svg></div>Foto dihapus 180 hari</div>
+</div></div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">12 / 15</span></div>
+</section>
+<section class="slide " id="s-13" data-no="13" data-judul="Kartu mitra: kecil dan terbuka" data-dur="0:45" aria-label="Kartu mitra: kecil dan terbuka">
+
+<div class="kol" style="width:860px"><div class="garis"></div><h2 class="judul ">Kartu mitra: kecil dan terbuka</h2>
+  <ul class="butir" style="gap:26px">
+    <li class="m" style="--d:150">Hanya satu kartu di beranda siswa, berlabel “Sponsor”</li>
+    <li class="m" style="--d:300">Tidak pernah di absen, rapor, atau tagihan</li>
+    <li class="m" style="--d:450">Ditinjau tim kami; mitra tidak melihat data siswa</li>
+  </ul></div>
+<div class="vis"><div class="m" style="--d:250;left:300px;top:0"><div class="hp " style="--w:420px;transform:rotate(2deg)"><div class="layar"><img src="gambar/siswa-beranda-bawah-hp.webp" alt="Beranda siswa bagian bawah: kartu mitra berlabel Sponsor dan kabar terbaru" decoding="async"></div></div></div></div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">13 / 15</span></div>
+</section>
+<section class="slide " id="s-14" data-no="14" data-judul="Mulai dalam tiga langkah" data-dur="1:00" aria-label="Mulai dalam tiga langkah">
+
+<h2 style="position:absolute;left:96px;top:100px;z-index:3" class="judul lebar">Mulai dalam tiga langkah</h2>
+<div class="tiga-langkah">
+  <div class="lk m" style="--d:150"><div class="n">1</div><p>Tim kami mendaftarkan sekolah dan pagar lokasinya</p><div class="gb"><div class="web " style="width:460px;"><div class="bar"><i></i><i></i><i></i></div><img src="gambar/admin-panduan-akademik.webp" alt="Panduan pengaturan sekolah langkah demi langkah" decoding="async"></div></div></div>
+  <div class="lk m" style="--d:300"><div class="n">2</div><p>Admin menyiapkan kelas, jam absen, dan data siswa dari Excel</p><div class="gb"><div class="xls"><svg class="ikon " viewBox="0 0 64 64" aria-hidden="true"><path d="M14 4h28l12 12v44H14z"/><path d="M42 4v12h12"/><path d="M24 32l16 20M40 32L24 52"/></svg>Templat Excel</div></div></div>
+  <div class="lk m" style="--d:450"><div class="n">3</div><p>Siswa memasang lewat QR — tanpa Play Store</p><div class="gb"><div class="hp " style="--w:250px;height:330px;aspect-ratio:auto"><div class="layar"><img src="gambar/pasang-hp.webp" alt="Halaman Pasang aplikasi dengan kode QR" decoding="async"></div></div></div></div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">14 / 15</span></div>
+</section>
+<section class="slide " id="s-15" data-no="15" data-judul="Langkah berikutnya: kita lanjutkan bersama" data-dur="0:45" aria-label="Langkah berikutnya: kita lanjutkan bersama">
+
+<div class="penutup">
+  <div class="merek m" style="--d:0"><img src="aset/mark.webp" alt="" width="150" height="150"><span>studenthub<b>.id</b></span></div>
+  <div class="qr m" style="--d:200"><svg role="img" aria-label="Kode QR menuju studenthub.id" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 290"><rect fill="white" width="290" height="290"/><path fill="black" d="M20,20h10v10h-10zM30,20h10v10h-10zM40,20h10v10h-10zM50,20h10v10h-10zM60,20h10v10h-10zM70,20h10v10h-10zM80,20h10v10h-10zM110,20h10v10h-10zM130,20h10v10h-10zM160,20h10v10h-10zM170,20h10v10h-10zM200,20h10v10h-10zM210,20h10v10h-10zM220,20h10v10h-10zM230,20h10v10h-10zM240,20h10v10h-10zM250,20h10v10h-10zM260,20h10v10h-10zM20,30h10v10h-10zM80,30h10v10h-10zM100,30h10v10h-10zM120,30h10v10h-10zM130,30h10v10h-10zM170,30h10v10h-10zM180,30h10v10h-10zM200,30h10v10h-10zM260,30h10v10h-10zM20,40h10v10h-10zM40,40h10v10h-10zM50,40h10v10h-10zM60,40h10v10h-10zM80,40h10v10h-10zM110,40h10v10h-10zM120,40h10v10h-10zM130,40h10v10h-10zM160,40h10v10h-10zM200,40h10v10h-10zM220,40h10v10h-10zM230,40h10v10h-10zM240,40h10v10h-10zM260,40h10v10h-10zM20,50h10v10h-10zM40,50h10v10h-10zM50,50h10v10h-10zM60,50h10v10h-10zM80,50h10v10h-10zM120,50h10v10h-10zM170,50h10v10h-10zM180,50h10v10h-10zM200,50h10v10h-10zM220,50h10v10h-10zM230,50h10v10h-10zM240,50h10v10h-10zM260,50h10v10h-10zM20,60h10v10h-10zM40,60h10v10h-10zM50,60h10v10h-10zM60,60h10v10h-10zM80,60h10v10h-10zM100,60h10v10h-10zM110,60h10v10h-10zM150,60h10v10h-10zM160,60h10v10h-10zM170,60h10v10h-10zM200,60h10v10h-10zM220,60h10v10h-10zM230,60h10v10h-10zM240,60h10v10h-10zM260,60h10v10h-10zM20,70h10v10h-10zM80,70h10v10h-10zM110,70h10v10h-10zM130,70h10v10h-10zM140,70h10v10h-10zM160,70h10v10h-10zM170,70h10v10h-10zM200,70h10v10h-10zM260,70h10v10h-10zM20,80h10v10h-10zM30,80h10v10h-10zM40,80h10v10h-10zM50,80h10v10h-10zM60,80h10v10h-10zM70,80h10v10h-10zM80,80h10v10h-10zM100,80h10v10h-10zM120,80h10v10h-10zM140,80h10v10h-10zM160,80h10v10h-10zM180,80h10v10h-10zM200,80h10v10h-10zM210,80h10v10h-10zM220,80h10v10h-10zM230,80h10v10h-10zM240,80h10v10h-10zM250,80h10v10h-10zM260,80h10v10h-10zM110,90h10v10h-10zM140,90h10v10h-10zM150,90h10v10h-10zM170,90h10v10h-10zM20,100h10v10h-10zM40,100h10v10h-10zM60,100h10v10h-10zM80,100h10v10h-10zM130,100h10v10h-10zM150,100h10v10h-10zM170,100h10v10h-10zM180,100h10v10h-10zM220,100h10v10h-10zM250,100h10v10h-10zM20,110h10v10h-10zM30,110h10v10h-10zM50,110h10v10h-10zM60,110h10v10h-10zM70,110h10v10h-10zM90,110h10v10h-10zM100,110h10v10h-10zM110,110h10v10h-10zM120,110h10v10h-10zM130,110h10v10h-10zM140,110h10v10h-10zM180,110h10v10h-10zM200,110h10v10h-10zM260,110h10v10h-10zM30,120h10v10h-10zM40,120h10v10h-10zM50,120h10v10h-10zM80,120h10v10h-10zM100,120h10v10h-10zM140,120h10v10h-10zM160,120h10v10h-10zM180,120h10v10h-10zM190,120h10v10h-10zM200,120h10v10h-10zM210,120h10v10h-10zM240,120h10v10h-10zM250,120h10v10h-10zM260,120h10v10h-10zM20,130h10v10h-10zM50,130h10v10h-10zM60,130h10v10h-10zM100,130h10v10h-10zM110,130h10v10h-10zM120,130h10v10h-10zM150,130h10v10h-10zM160,130h10v10h-10zM170,130h10v10h-10zM180,130h10v10h-10zM190,130h10v10h-10zM210,130h10v10h-10zM250,130h10v10h-10zM20,140h10v10h-10zM50,140h10v10h-10zM70,140h10v10h-10zM80,140h10v10h-10zM120,140h10v10h-10zM140,140h10v10h-10zM150,140h10v10h-10zM190,140h10v10h-10zM200,140h10v10h-10zM210,140h10v10h-10zM230,140h10v10h-10zM250,140h10v10h-10zM260,140h10v10h-10zM30,150h10v10h-10zM70,150h10v10h-10zM90,150h10v10h-10zM110,150h10v10h-10zM130,150h10v10h-10zM140,150h10v10h-10zM150,150h10v10h-10zM180,150h10v10h-10zM200,150h10v10h-10zM230,150h10v10h-10zM260,150h10v10h-10zM20,160h10v10h-10zM60,160h10v10h-10zM80,160h10v10h-10zM90,160h10v10h-10zM110,160h10v10h-10zM130,160h10v10h-10zM140,160h10v10h-10zM180,160h10v10h-10zM190,160h10v10h-10zM200,160h10v10h-10zM210,160h10v10h-10zM240,160h10v10h-10zM250,160h10v10h-10zM260,160h10v10h-10zM30,170h10v10h-10zM40,170h10v10h-10zM60,170h10v10h-10zM70,170h10v10h-10zM90,170h10v10h-10zM120,170h10v10h-10zM140,170h10v10h-10zM150,170h10v10h-10zM180,170h10v10h-10zM220,170h10v10h-10zM250,170h10v10h-10zM20,180h10v10h-10zM40,180h10v10h-10zM50,180h10v10h-10zM60,180h10v10h-10zM70,180h10v10h-10zM80,180h10v10h-10zM90,180h10v10h-10zM130,180h10v10h-10zM160,180h10v10h-10zM170,180h10v10h-10zM180,180h10v10h-10zM190,180h10v10h-10zM200,180h10v10h-10zM210,180h10v10h-10zM220,180h10v10h-10zM230,180h10v10h-10zM100,190h10v10h-10zM110,190h10v10h-10zM130,190h10v10h-10zM170,190h10v10h-10zM180,190h10v10h-10zM220,190h10v10h-10zM230,190h10v10h-10zM250,190h10v10h-10zM260,190h10v10h-10zM20,200h10v10h-10zM30,200h10v10h-10zM40,200h10v10h-10zM50,200h10v10h-10zM60,200h10v10h-10zM70,200h10v10h-10zM80,200h10v10h-10zM150,200h10v10h-10zM170,200h10v10h-10zM180,200h10v10h-10zM200,200h10v10h-10zM220,200h10v10h-10zM230,200h10v10h-10zM250,200h10v10h-10zM260,200h10v10h-10zM20,210h10v10h-10zM80,210h10v10h-10zM110,210h10v10h-10zM130,210h10v10h-10zM180,210h10v10h-10zM220,210h10v10h-10zM230,210h10v10h-10zM20,220h10v10h-10zM40,220h10v10h-10zM50,220h10v10h-10zM60,220h10v10h-10zM80,220h10v10h-10zM100,220h10v10h-10zM110,220h10v10h-10zM120,220h10v10h-10zM140,220h10v10h-10zM180,220h10v10h-10zM190,220h10v10h-10zM200,220h10v10h-10zM210,220h10v10h-10zM220,220h10v10h-10zM230,220h10v10h-10zM250,220h10v10h-10zM260,220h10v10h-10zM20,230h10v10h-10zM40,230h10v10h-10zM50,230h10v10h-10zM60,230h10v10h-10zM80,230h10v10h-10zM120,230h10v10h-10zM130,230h10v10h-10zM140,230h10v10h-10zM150,230h10v10h-10zM210,230h10v10h-10zM220,230h10v10h-10zM230,230h10v10h-10zM240,230h10v10h-10zM20,240h10v10h-10zM40,240h10v10h-10zM50,240h10v10h-10zM60,240h10v10h-10zM80,240h10v10h-10zM100,240h10v10h-10zM130,240h10v10h-10zM140,240h10v10h-10zM160,240h10v10h-10zM170,240h10v10h-10zM180,240h10v10h-10zM220,240h10v10h-10zM260,240h10v10h-10zM20,250h10v10h-10zM80,250h10v10h-10zM110,250h10v10h-10zM140,250h10v10h-10zM150,250h10v10h-10zM160,250h10v10h-10zM170,250h10v10h-10zM180,250h10v10h-10zM220,250h10v10h-10zM230,250h10v10h-10zM250,250h10v10h-10zM20,260h10v10h-10zM30,260h10v10h-10zM40,260h10v10h-10zM50,260h10v10h-10zM60,260h10v10h-10zM70,260h10v10h-10zM80,260h10v10h-10zM100,260h10v10h-10zM110,260h10v10h-10zM120,260h10v10h-10zM130,260h10v10h-10zM160,260h10v10h-10zM170,260h10v10h-10zM180,260h10v10h-10zM200,260h10v10h-10zM210,260h10v10h-10zM250,260h10v10h-10zM260,260h10v10h-10z"/></svg></div>
+  <div class="terima m" style="--d:350">Terima kasih.</div>
+</div>
+<div class="kaki"><span class="kata">studenthub<b>.id</b></span><span class="no">15 / 15</span></div>
+</section>
+    </div>
+    <div id="kartu-penyaji" role="note">
+      <button class="tutup" type="button" aria-label="Tutup petunjuk">&times;</button>
+      <strong>Untuk penyaji</strong>
+      Tekan <kbd>N</kbd> untuk catatan, <kbd>P</kbd> untuk jendela presenter, <kbd>F</kbd> layar penuh, <kbd>?</kbd> bantuan.<br>
+      <a href="naskah-presenter.html">Buka naskah</a> · <a href="presentasi-offline.html" download>Unduh versi tanpa internet</a>
+    </div>
+  </div>
+  <div id="catatan" aria-label="Catatan presenter" tabindex="0"><div id="catatan-isi"></div></div>
+</div>
+
+<div id="penyaji" aria-label="Jendela penyaji">
+  <div id="p-atas">
+    <span class="waktu" id="p-waktu">0:00</span>
+    <button type="button" class="utama" id="p-mulai">Mulai waktu</button>
+    <span class="jam" id="p-jam"></span>
+    <span class="info" id="p-info"></span>
+    <span class="sp"></span>
+    <button type="button" id="p-mundur">&larr; Sebelumnya</button>
+    <button type="button" class="utama" id="p-maju">Berikutnya &rarr;</button>
+    <button type="button" id="p-hitam">Layar hitam</button>
+  </div>
+  <div id="p-kiri">
+    <div class="p-kotak" id="p-now"><div class="skala"></div></div>
+    <div id="p-next-wrap"><div class="p-kotak" id="p-next"><div class="skala"></div></div><div id="p-next-info"></div></div>
+  </div>
+  <div id="p-notes" tabindex="0"></div>
+</div>
+
+<div id="bantuan" role="dialog" aria-modal="true" aria-label="Bantuan tombol">
+  <div class="kotak">
+    <h2>Tombol yang dipakai</h2>
+    <table>
+      <tr><td><kbd>&rarr;</kbd> <kbd>Spasi</kbd> <kbd>PageDown</kbd></td><td>Slide berikutnya (juga tombol maju di remote)</td></tr>
+      <tr><td><kbd>&larr;</kbd> <kbd>PageUp</kbd></td><td>Slide sebelumnya</td></tr>
+      <tr><td>Klik layar</td><td>Klik di kiri = mundur, klik di tempat lain = maju. Di layar sentuh: geser.</td></tr>
+      <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Ke slide pertama / terakhir</td></tr>
+      <tr><td><kbd>N</kbd></td><td>Tampilkan atau sembunyikan catatan penyaji di bagian bawah</td></tr>
+      <tr><td><kbd>P</kbd></td><td>Buka jendela penyaji: catatan, slide berikutnya, dan jam</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Layar penuh (Esc untuk keluar)</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Layar hitam sementara; tekan lagi untuk kembali</td></tr>
+      <tr><td><kbd>C</kbd></td><td>Di slide Demo: buka tangkapan layar cadangan. Tekan lagi untuk kembali.</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Jendela bantuan ini; <kbd>Esc</kbd> untuk menutup</td></tr>
+    </table>
+    <p class="bawah"><a href="naskah-presenter.html">Buka naskah</a> · <a href="presentasi-offline.html" download>Unduh versi tanpa internet</a></p>
+  </div>
+</div>
+<div id="hitam" aria-hidden="true"></div>
+<div id="umum" class="sr" aria-live="polite"></div>
+
+<div id="gudang" hidden>
+<section data-untuk="1"><h2>Slide 1 · Sekolah dan siswa, dalam satu tempat.<small>±0:40</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Selamat pagi, Bapak dan Ibu. Terima kasih sudah meluangkan waktu untuk kami. Perkenalkan, saya [sebut nama Anda], dari tim studenthub.id. Hari ini saya ingin mengenalkan studenthub.id: satu aplikasi yang membantu sekolah mengurus kehadiran siswa, rapor, tagihan SPP, dan pengumuman, di satu tempat. Siswa memakainya dari HP, sekolah memakainya dari laptop atau HP. Waktunya kira-kira dua puluh menit. Sekitar sepuluh menit saya ceritakan isinya, lalu saya tunjukkan langsung aplikasinya, lalu kita tutup dengan langkah berikutnya. Pertanyaan sangat kami tunggu. Agar runtut, boleh dicatat dulu, lalu kita bahas bersama di akhir.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>berdiri di samping layar, bukan di depannya. Tatap audiens, bukan layar. Siapkan buku catatan untuk mencatat pertanyaan.</p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Sebelum masuk ke aplikasinya, mari kita mulai dari keseharian di sekolah.&quot;</p></section>
+<section data-untuk="2"><h2>Slide 2 · Pagi yang sibuk di sekolah<small>±1:10</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Mari kita bayangkan pagi yang biasa di sekolah. Bel berbunyi, guru membuka buku absen dan memanggil nama satu per satu. Di akhir bulan, staf TU atau wali kelas menghitung ulang semuanya untuk rekap. Lalu ada surat izin yang terselip, siswa yang titip absen ke temannya, dan bukti transfer SPP yang dikirim lewat chat dan harus dicocokkan satu per satu. Pengumuman penting tenggelam di antara ratusan pesan grup. Datanya sebenarnya ada, tetapi tersebar: di buku, di berkas Excel, di HP masing-masing. Akibatnya, pertanyaan sederhana seperti 'hari ini siapa yang belum datang?' atau 'siapa yang belum bayar bulan ini?' butuh waktu untuk dijawab. Mungkin sebagian terasa akrab bagi Bapak dan Ibu. Kami tidak datang untuk mengubah cara kerja sekolah. Kami ingin pekerjaan yang berulang ini menjadi lebih ringan.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>jeda sebentar setelah &quot;terasa akrab&quot; — biarkan audiens mengangguk atau menanggapi. Jangan menyindir sekolah; nada empati.</p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Untuk itulah studenthub.id kami buat.&quot;</p></section>
+<section data-untuk="3"><h2>Slide 3 · Satu aplikasi, untuk siswa dan sekolah<small>±0:50</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Inilah studenthub.id. Satu aplikasi dengan dua sisi. Di sisi siswa, dari HP masing-masing, siswa bisa absen masuk dan pulang, mengajukan izin atau sakit, melihat rapor, melihat tagihan, dan membaca pengumuman. Di sisi sekolah, admin, staf TU, dan guru bisa memantau kehadiran hari itu, menyetujui izin, mengisi dan menerbitkan rapor, serta memeriksa pembayaran. Semua tersimpan di satu tempat dan saling terhubung. Satu hal penting: data setiap sekolah terpisah. Sekolah lain yang juga memakai studenthub.id tidak bisa melihat data sekolah Bapak dan Ibu. Sekarang mari kita lihat satu per satu, dimulai dari yang terjadi setiap pagi: absen.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>tunjuk gambar kiri saat menyebut &quot;sisi siswa&quot;, gambar kanan saat menyebut &quot;sisi sekolah&quot;.</p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Ini aplikasi atau situs web?”</em> — Keduanya. Dibuka lewat browser, dan bisa dipasang di layar utama HP seperti aplikasi biasa, tanpa Play Store.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Kita mulai dari sudut pandang seorang siswa di pagi hari.&quot;</p></section>
+<section data-untuk="4"><h2>Slide 4 · Siswa absen dari HP sendiri<small>±1:10</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Begini siswa absen. Siswa membuka aplikasi di HP-nya, lalu menekan tombol 'Absen masuk'. Pertama, muncul nama dan kelasnya. Siswa menekan 'Ya, ini saya', supaya tidak salah akun. Kedua, aplikasi memeriksa lokasi: apakah siswa benar-benar berada di area sekolah. Ketiga, siswa mengambil foto wajah langsung dari kamera depan. Terakhir, siswa memeriksa sekali lagi, lalu menekan 'Kirim absensi'. Selesai. Jam masuknya tercatat, tepat waktu atau terlambat. Bila terlambat, siswa boleh memilih alasannya, misalnya macet atau hujan. Sore harinya ada 'Absen pulang' dengan cara yang sama, dan jamnya diatur sekolah. Sekolah juga bisa menyalakan pengingat: siswa yang belum absen menerima notifikasi di HP beberapa menit sebelum jam masuk.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>tunjuk keempat gambar berurutan sambil menyebut langkahnya.</p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Bisa absen dari laptop?”</em> — Untuk siswa, tidak. Absen hanya dari HP, karena memakai GPS dan kamera depan.</li><li><em>“Kalau siswa tidak punya HP?”</em> — Admin atau guru bisa mencatat kehadiran siswa itu secara manual, dan alasannya ikut tercatat.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Pertanyaan yang biasanya langsung muncul: bagaimana kalau ada yang titip absen?&quot;</p></section>
+<section data-untuk="5"><h2>Slide 5 · Absen jujur, titip absen sulit<small>±1:10</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Pertanyaan yang paling sering kami dengar: bagaimana dengan titip absen? Ada beberapa lapis pengaman. Pertama, pagar lokasi sekolah. Sekolah punya titik dan batas area, dan absen hanya diterima bila siswa berada di dalamnya. Kedua, foto wajah wajib, dan diambil langsung dari kamera saat itu juga. Foto dari galeri tidak bisa dipakai. Ketiga, satu akun siswa terikat pada satu HP. Bila akun itu masuk di HP lain, HP sebelumnya otomatis keluar. Kami juga ingin jujur: di browser HP, lokasi palsu tidak selalu bisa dikenali, dan tidak ada sistem yang kebal seratus persen. Tetapi titip absen jadi sulit, dan yang janggal langsung kelihatan oleh sekolah. Absen lewat browser diberi penanda, dan absen yang janggal ditandai 'Perlu ditinjau', agar admin bisa memeriksa fotonya dan memutuskan valid atau tidak. Keputusan akhir tetap di tangan sekolah.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>tunjuk pin hijau (di dalam pagar) dan pin merah (di luar pagar).</p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Wajahnya dicocokkan otomatis?”</em> — Belum. HP hanya membantu memastikan ada wajah di foto, dan itu pun tidak menolak absen. Pencocokan wajah otomatis belum tersedia. Foto yang janggal diperiksa admin.</li><li><em>“Fotonya disimpan berapa lama?”</em> — 180 hari, lalu fotonya dihapus otomatis. Catatan kehadirannya tetap.</li><li><em>“Bagaimana cara sistem tahu lokasi palsu?”</em> — Jujur saja: browser HP tidak memberi tahu aplikasi bila lokasi dipalsukan, jadi tidak semuanya bisa dikenali. Perlindungannya berlapis: pagar lokasi, foto langsung dari kamera, satu akun di satu HP, dan absen yang janggal ditandai untuk ditinjau admin.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Begitu siswa absen, apa yang dilihat sekolah?&quot;</p></section>
+<section data-untuk="6"><h2>Slide 6 · Sekolah langsung tahu siapa belum datang<small>±1:10</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Begitu siswa absen, sekolah langsung bisa melihatnya. Di Beranda, admin melihat ringkasan hari ini: berapa yang hadir, terlambat, izin, sakit, alpa, dan yang belum absen. Ada juga kotak 'Perlu ditindaklanjuti'. Isinya pekerjaan yang sedang menunggu, misalnya izin yang belum disetujui atau bukti transfer yang belum diperiksa, lengkap dengan tombolnya. Di menu Kehadiran ada peta lokasi absen dan daftar siswa yang bisa disaring per kelas. Lalu bagian yang biasanya paling menyita waktu: rekap bulanan. Cukup pilih kelas dan bulan, tabelnya tersusun sendiri, lengkap dengan jumlah hadir, terlambat, izin, sakit, alpa, dan persentase kehadiran. Rekap ini bisa diunduh sebagai Excel, untuk satu kelas atau semua kelas sekaligus.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>tunjuk kotak &quot;Perlu ditindaklanjuti&quot; lalu tabel rekap.</p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Bisa dicetak?”</em> — Rekap bulanan diunduh sebagai Excel, lalu bisa dicetak dari Excel.</li><li><em>“Guru bisa melihat juga?”</em> — Bisa, dengan akun guru yang dibuat admin utama sekolah.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Lalu bagaimana dengan siswa yang izin, sakit, atau tidak datang sama sekali?&quot;</p></section>
+<section data-untuk="7"><h2>Slide 7 · Izin, sakit, dan alpa tanpa kertas<small>±1:00</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Untuk izin dan sakit, siswa mengajukan langsung dari HP. Pilih izin atau sakit, isi tanggal dan alasan, lalu lampirkan foto surat bila perlu. Untuk sakit tiga hari sekolah atau lebih, foto surat wajib. Pengajuan masuk ke sekolah, lalu admin menyetujui atau menolak. Bila menolak, alasannya dikirim ke siswa. Bagaimana dengan siswa yang tidak absen dan tidak izin? Setelah hari sekolah selesai, sistem menandainya alpa secara otomatis. Siswa menerima pemberitahuan, dan bila ternyata ia sakit, ada tombol untuk langsung mengajukan izin. Admin menerima satu rekap harian. Libur nasional sudah terisi otomatis, dan sekolah bisa menambah libur sendiri, jadi tidak ada siswa yang tercatat alpa di hari libur.&quot;</span></p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Surat dokter berbentuk PDF?”</em> — Saat ini lampiran berupa foto. Surat cukup difoto dengan HP.</li><li><em>“Bisa mengajukan untuk hari yang sudah lewat?”</em> — Bisa, sampai 7 hari ke belakang.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Data kehadiran ini juga langsung dipakai di rapor.&quot;</p></section>
+<section data-untuk="8"><h2>Slide 8 · Rapor, pengumuman, dan kalender<small>±1:00</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Selain kehadiran, ada rapor, pengumuman, dan kalender. Untuk rapor, nilai diisi per kelas dan per mata pelajaran, lewat panduan langkah demi langkah. Begitu nilai satu kelas lengkap, rapor diterbitkan, dan siswa bisa membacanya dari HP. Rapor tampil rapi seperti dokumen rapor, dan bisa dicetak. Jumlah sakit, izin, dan alpa di rapor diambil langsung dari data kehadiran, jadi tidak perlu dihitung ulang. Untuk pengumuman, sekolah bisa mengirim ke semua siswa, ke satu kelas, atau ke siswa tertentu saja. Pengumuman itu masuk ke aplikasi siswa, dan muncul sebagai notifikasi di HP bila notifikasinya dinyalakan. Kalender menampilkan hari belajar dan hari libur sekolah.&quot;</span></p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Format rapornya sesuai kurikulum kami?”</em> — Rapor berisi nilai angka, predikat, deskripsi, dan rekap ketidakhadiran. Untuk kop, tanda tangan, dan format khusus sekolah, kami perlu melihat contoh rapor sekolah dulu. Boleh kami minta contohnya untuk pertemuan berikutnya?</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Berikutnya, urusan yang sering paling merepotkan TU: SPP.&quot;</p></section>
+<section data-untuk="9"><h2>Slide 9 · SPP tercatat rapi, tanpa tumpukan bukti<small>±1:00</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Lalu SPP. Admin membuat tagihan, satu per satu atau sekaligus untuk satu periode, misalnya SPP satu bulan untuk semua kelas. Siswa melihat tagihannya di HP, lengkap dengan rekening sekolah. Siswa membayar seperti biasa, transfer ke rekening sekolah, lalu mengunggah foto bukti transfernya. Admin mencocokkan dengan mutasi rekening, lalu menyetujui. Pembayaran sebagian atau cicilan boleh, dan pembayaran tunai di sekolah juga bisa dicatat. Setiap pembayaran mendapat nomor kuitansi. Perlu kami tegaskan: uang tetap langsung masuk ke rekening sekolah. studenthub.id tidak memegang uang SPP. Ada juga grafik Analitik SPP untuk melihat siapa yang menunggak, tanpa harus membuka buku kas.&quot;</span></p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Bisa bayar lewat QRIS atau virtual account?”</em> — Belum ada pembayaran online. Siswa transfer seperti biasa lalu mengunggah buktinya, atau membayar tunai di sekolah.</li><li><em>“Siapa yang bisa mengubah rekening sekolah?”</em> — Demi keamanan, rekening SPP diatur oleh tim studenthub.id, bukan dari akun sekolah. Setiap perubahan tercatat dan admin sekolah diberi tahu.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Satu hal lagi sebelum demo: aplikasinya tampil dengan wajah sekolah Bapak dan Ibu sendiri.&quot;</p></section>
+<section data-untuk="10"><h2>Slide 10 · Tampil dengan wajah sekolah sendiri<small>±0:45</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Kami ingin aplikasi ini terasa sebagai milik sekolah. Di menu Identitas sekolah, admin utama bisa memasang logo, nama, warna, bentuk tampilan, dan gaya huruf. Begitu disimpan, tampilan untuk admin dan seluruh siswa ikut berubah. Sekolah juga mendapat halaman masuk sendiri, dengan logo dan nama sekolah, di alamat studenthub.id garis miring s garis miring NPSN sekolah. Tautan ini bisa dibagikan ke siswa, sehingga yang mereka lihat pertama kali adalah wajah sekolahnya sendiri.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>tunjuk logo dan warna di gambar HP.</p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Cukup penjelasannya. Sekarang izinkan saya menunjukkan aplikasinya secara langsung.&quot;</p></section>
+<section data-untuk="11"><h2>Slide 11 · Mari kita lihat langsung<small>±6:30</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Yang akan saya buka ini adalah lingkungan contoh studenthub.id. Semua nama, sekolah, dan angka di dalamnya rekaan, jadi aman untuk diperagakan. Di layar nanti terlihat tulisan 'STAGING'. Itu tanda bahwa ini lingkungan contoh, bukan data sekolah sungguhan. Setelah masuk, di bagian atas juga ada pita kuning bertuliskan 'Mode demo, data contoh'; artinya sama. Apa pun yang saya klik di sini tidak mengubah data siapa pun. Saya akan memerankan dua orang. Pertama, seorang siswa bernama Alya yang belum absen. Lalu, admin sekolah yang memantau dari kantor.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>tekan <kbd>Alt</kbd> + <kbd>Tab</kbd> ke jendela browser demo, lalu ikuti <strong>Naskah demo (bagian 3)</strong>. Selesai demo, <kbd>Alt</kbd> + <kbd>Tab</kbd> kembali ke presentasi (tekan <kbd>F</kbd> bila tidak layar penuh) lalu <kbd>→</kbd> ke slide 12.</p>
+<p class="bag gagal"><b>Kalau demo gagal</b>tekan <kbd>C</kbd> → slide 11A–11C, bacakan naskahnya. Kalimat peralihan: &quot;Sepertinya koneksinya sedang kurang bersahabat. Tidak apa-apa, saya tunjukkan lewat gambar layar yang sama persis.&quot;</p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Itulah sekilas aplikasinya. Sekarang soal yang paling penting bagi sekolah: data siswa.&quot;</p></section>
+<section data-untuk="11a"><h2>Slide 11A · Siswa absen, langkah demi langkah<small>cadangan · ±2:30</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Ini beranda Alya, seorang siswa. Di kartu 'Hari ini' terlihat jam, status 'Kamu belum absen', dan jam absen sekolahnya. Di bawahnya ada enam menu: Kehadiran, Izin &amp; sakit, Rapor, Tagihan, Kalender, dan Profil. Alya menekan 'Absen masuk'. Muncul namanya, kelasnya, dan empat angka terakhir NISN-nya. Alya menekan 'Ya, ini saya'. Lalu HP meminta izin lokasi dan kamera; keduanya wajib. Aplikasi menampilkan peta, jarak ke sekolah, dan batas area. Bila lokasinya sesuai, Alya lanjut ke foto wajah, lalu memeriksa dan mengirim. Hasilnya layar 'Absen masuk tercatat', lengkap dengan jamnya dan keterangan tepat waktu atau terlambat.&quot;</span></p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Sekarang dari sisi sekolah.&quot; (tekan <kbd>→</kbd> ke 11B)</p></section>
+<section data-untuk="11b"><h2>Slide 11B · Sekolah memantau dari Beranda<small>cadangan · ±2:30</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Ini Beranda admin sekolah. Di kiri atas, kotak 'Perlu ditindaklanjuti' berisi pekerjaan yang menunggu: izin yang belum disetujui, absen yang perlu ditinjau, bukti transfer yang belum diperiksa, beserta tombolnya. Di kanan, ringkasan kehadiran hari ini. Bila menekan 'Lihat peta kehadiran', terbuka menu Kehadiran: peta lokasi absen dan daftar siswa, bisa disaring per kelas atau per status seperti terlambat dan belum absen. Tab 'Rekap bulanan' menyusun tabel satu kelas satu bulan secara otomatis, dan bisa diunduh sebagai Excel. Absen yang janggal bisa dibuka satu per satu: admin melihat foto dan lokasinya, lalu menandai valid atau tidak valid.&quot;</span></p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Terakhir, rapor, SPP, dan identitas sekolah.&quot; (tekan <kbd>→</kbd> ke 11C)</p></section>
+<section data-untuk="11c"><h2>Slide 11C · Rapor, SPP, dan identitas sekolah<small>cadangan · ±1:30</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Rapor yang sudah diterbitkan bisa dibaca siswa langsung dari HP. Di menu Tagihan, admin membuka tab 'Bukti transfer', mencocokkan bukti dengan mutasi rekening, lalu menyetujui atau menolak. Dan di menu Identitas sekolah, admin utama memilih logo, warna, bentuk, dan huruf; pratinjaunya langsung terlihat sebelum disimpan. Bila nanti koneksinya sudah baik, dengan senang hati saya tunjukkan langsung di sesi tanya jawab.&quot;</span></p>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Sekarang soal yang paling penting bagi sekolah: data siswa.&quot; (tekan <kbd>→</kbd> ke slide 12)</p></section>
+<section data-untuk="12"><h2>Slide 12 · Data siswa aman dan terbatas<small>±1:15</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Sekarang soal yang paling penting: data siswa. Pertama, data setiap sekolah terpisah. Akun sekolah lain tidak bisa membuka data sekolah Bapak dan Ibu. Kedua, setiap orang masuk dengan akunnya sendiri. Kata sandi awal wajib diganti saat pertama kali masuk. Kata sandi yang sudah diganti disimpan dalam bentuk teracak, sehingga tidak bisa dibaca siapa pun, termasuk tim kami. Ketiga, akses dibatasi menurut peran. Siswa hanya melihat datanya sendiri, dan mitra atau sponsor tidak pernah melihat data siswa. Keempat, foto absen disimpan 180 hari, lalu dihapus otomatis; catatan kehadirannya tetap. Kelima, perubahan penting tercatat di Riwayat aktivitas, sehingga sekolah tahu siapa mengubah apa. Koneksinya pun terenkripsi, ditandai gembok di browser.&quot;</span></p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Datanya disimpan di mana?”</em> — Di server yang dikelola tim studenthub.id. Untuk detail teknis seperti lokasi server dan pencadangan, akan kami catat dan dijawab tim kami di pertemuan berikutnya.</li><li><em>“Siapa saja yang bisa melihat data siswa?”</em> — lihat bank tanya jawab no. 5.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Tadi di beranda siswa Bapak dan Ibu sempat melihat kartu bertuliskan 'Sponsor'. Izinkan saya menjelaskannya secara terbuka.&quot;</p></section>
+<section data-untuk="13"><h2>Slide 13 · Kartu mitra: kecil dan terbuka<small>±0:45</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Di beranda siswa ada satu kartu kecil berlabel 'Sponsor', dari mitra studenthub.id. Kami ingin terbuka soal ini. Hanya ada satu tempat, yaitu di beranda siswa. Kartu ini tidak pernah muncul di halaman absen, rapor, atau tagihan. Tidak ada pop-up, tidak ada suara, dan tidak ada video. Setiap iklan ditinjau tim kami sebelum tayang. Iklan dipilih berdasarkan wilayah sekolah, bukan dari data pribadi siswa, dan mitra tidak pernah melihat nama atau data siswa. Siswa juga bisa menekan 'Kenapa ada ini?' untuk membaca penjelasan singkatnya.&quot;</span></p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Bisa dimatikan untuk sekolah kami?”</em> — Saat ini belum ada pengaturan untuk mematikannya per sekolah. Masukan ini kami catat untuk dibahas tim kami.</li><li><em>“Iklannya seperti apa?”</em> — Contohnya promo alat tulis untuk pelajar. Semua ditinjau tim kami sebelum tayang. Kriteria detailnya akan kami catat dan dijawab tim kami.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Lalu, bagaimana kalau sekolah ingin mulai?&quot;</p></section>
+<section data-untuk="14"><h2>Slide 14 · Mulai dalam tiga langkah<small>±1:00</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Bagaimana memulainya? Langkahnya sedikit, dan setiap langkah ada panduannya. Pertama, tim kami mendaftarkan sekolah: nama, jenjang, titik lokasi dan pagar lokasinya, rekening SPP, serta akun admin utama. Kedua, admin sekolah masuk dan mengikuti kartu 'Siapkan sekolahmu' di Beranda: mengisi tahun ajaran, semester, kelas, serta jam dan hari absen. Data siswa tidak perlu diketik satu per satu. Cukup isi templat Excel, dan aplikasi memeriksanya dulu sebelum disimpan. Ketiga, siswa memasang aplikasinya. Tidak perlu Play Store: cukup pindai kode QR, buka lewat browser, lalu tambahkan ke layar utama HP. Siswa masuk dengan NISN dan kata sandi awal dari sekolah, menggantinya dengan kata sandi sendiri, dan siap absen.&quot;</span></p>
+<div class="bag tanya"><b>Kalau ditanya</b><ul><li><em>“Berapa lama sampai siap?”</em> — Lamanya terutama tergantung kesiapan data siswa. Jadwal tepatnya akan kami sepakati bersama di pertemuan berikutnya.</li></ul></div>
+<p class="bag jembatan"><b>Jembatan</b>&quot;Sebelum tanya jawab, izinkan saya menutup dengan satu usulan.&quot;</p></section>
+<section data-untuk="15"><h2>Slide 15 · Langkah berikutnya: kita lanjutkan bersama<small>±0:45</small></h2>
+<p class="bag katakan"><b>Katakan</b><span class="katakan-teks">&quot;Sebagai penutup, inti studenthub.id sederhana: pekerjaan harian sekolah menjadi lebih ringan, dan data sekolah tersusun rapi di satu tempat. Kami tidak meminta keputusan hari ini. Usulan kami, kita lanjutkan dengan pertemuan berikutnya bersama tim kami, untuk membahas kebutuhan sekolah dan rencana uji coba. Agar pertemuan itu lebih bermanfaat, akan sangat membantu bila kami bisa melihat contoh rapor sekolah dan jadwal jam sekolah. Alamatnya mudah diingat: studenthub.id. Kode QR di layar bisa dipindai untuk membukanya. Terima kasih banyak atas waktu dan perhatian Bapak dan Ibu. Sekarang, dengan senang hati saya menjawab pertanyaan.&quot;</span></p>
+<p class="bag lakukan"><b>Lakukan</b>biarkan slide ini tetap tampil selama tanya jawab. Catat setiap pertanyaan yang belum bisa dijawab. Di akhir, tanyakan: &quot;Kapan waktu yang nyaman bagi Bapak dan Ibu untuk pertemuan berikutnya?&quot; dan catat jawabannya.</p>
+<p class="bag jembatan"><b>Jembatan</b>— (masuk ke tanya jawab)</p></section>
+</div>
+<script>
+(function () {
+  "use strict";
+  var KANAL = "studenthub-presentasi";
+  var KUNCI_SINKRON = "sh-pres-sinkron";
+  var KUNCI_MULAI = "sh-pres-mulai";
+  var idDiri = Math.random().toString(36).slice(2);
+  var modePenyaji = /[?&]penyaji=1/.test(location.search);
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var semua = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var urut = semua.filter(function (s) { return !s.hasAttribute("data-cadangan"); });
+  var cur = -1;
+  var hitam = false;
+  var mulai = 0;
+  var kanal = null;
+  var area = $("#area");
+  var stage = $("#stage");
+
+  document.body.classList.toggle("penyaji", modePenyaji);
+
+  /* ---------- skala panggung ---------- */
+  function fit() {
+    var w = area.clientWidth, h = area.clientHeight;
+    var s = Math.min(w / 1920, h / 1080);
+    stage.style.transform = "translate(" + (w - 1920 * s) / 2 + "px," + (h - 1080 * s) / 2 + "px) scale(" + s + ")";
+  }
+  function fitKotak(kotak) {
+    var skala = kotak.firstElementChild;
+    if (!skala) return;
+    var s = kotak.clientWidth / 1920;
+    skala.style.transform = "scale(" + s + ")";
+  }
+  function fitPenyaji() {
+    var kiri = $("#p-kiri"), now = $("#p-now");
+    var avail = kiri.clientHeight - $("#p-next-wrap").offsetHeight - 12;
+    var w = Math.max(200, Math.min(kiri.clientWidth, avail * 16 / 9));
+    now.style.width = w + "px";
+    now.style.height = (w * 9 / 16) + "px";
+    fitKotak(now);
+    fitKotak($("#p-next"));
+  }
+
+  /* ---------- urutan & navigasi ---------- */
+  function indeksNo(no) {
+    for (var i = 0; i < semua.length; i++) if (semua[i].getAttribute("data-no") === String(no).toLowerCase() || semua[i].getAttribute("data-no") === String(no)) return i;
+    return -1;
+  }
+  function indukIdx(i) {
+    var induk = semua[i].getAttribute("data-induk");
+    return induk ? indeksNo(induk) : i;
+  }
+  function berikut(i) {
+    var s = semua[i];
+    if (s.hasAttribute("data-cadangan")) {
+      var n = semua[i + 1];
+      if (n && n.hasAttribute("data-cadangan")) return i + 1;
+      var posInduk = urut.indexOf(semua[indukIdx(i)]);
+      return semua.indexOf(urut[Math.min(urut.length - 1, posInduk + 1)]);
+    }
+    var p = urut.indexOf(s);
+    return p < urut.length - 1 ? semua.indexOf(urut[p + 1]) : i;
+  }
+  function sebelum(i) {
+    var s = semua[i];
+    if (s.hasAttribute("data-cadangan")) {
+      var p = semua[i - 1];
+      return p ? semua.indexOf(p) : i;
+    }
+    var q = urut.indexOf(s);
+    return q > 0 ? semua.indexOf(urut[q - 1]) : i;
+  }
+  function pos(i) { return urut.indexOf(semua[indukIdx(i)]); }
+
+  function kirim(msg) {
+    msg.o = idDiri;
+    try { if (kanal) kanal.postMessage(msg); } catch (e) { /* diabaikan: ada cadangan storage */ }
+    try { localStorage.setItem(KUNCI_SINKRON, JSON.stringify({ msg: msg, t: Date.now(), r: Math.random() })); } catch (e) { /* file:// tanpa storage */ }
+  }
+
+  function tulisHash(no) {
+    var h = "#" + no;
+    if (location.hash !== h) {
+      try { history.replaceState(null, "", h); } catch (e) { location.hash = h; }
+    }
+  }
+
+  function goTo(i, opsi) {
+    opsi = opsi || {};
+    if (i < 0 || i >= semua.length) return;
+    var awal = cur === -1;
+    var lama = cur;
+    if (lama === i) return;
+    cur = i;
+    semua.forEach(function (s, k) {
+      s.classList.toggle("aktif", k === i);
+      s.classList.toggle("keluar", k !== i && k < i);
+      s.setAttribute("aria-hidden", k === i ? "false" : "true");
+      if ("inert" in s) s.inert = k !== i;
+    });
+    var no = semua[i].getAttribute("data-no");
+    tulisHash(no);
+    var p = pos(i), frac = urut.length > 1 ? p / (urut.length - 1) : 0;
+    $("#progres").style.width = (frac * 100).toFixed(2) + "%";
+    var judul = semua[i].getAttribute("data-judul");
+    $("#umum").textContent = "Slide " + no.toUpperCase() + ": " + judul;
+    document.title = no.toUpperCase() + " · " + judul + " — studenthub.id";
+    isiCatatan();
+    if (!awal && lama !== i) tutupKartu();
+    if (modePenyaji) renderPenyaji();
+    if (opsi.siar !== false) kirim({ t: "slide", k: no, h: hitam });
+  }
+  function maju() { goTo(berikut(cur)); autoMulai(); }
+  function mundur() { goTo(sebelum(cur)); }
+  function awalAkhir(akhir) { goTo(akhir ? semua.indexOf(urut[urut.length - 1]) : 0); }
+  function cadangan() {
+    var s = semua[cur];
+    if (s.hasAttribute("data-cadangan")) { goTo(indukIdx(cur)); return; }
+    if (s.getAttribute("data-demo") === "1") {
+      var b = semua.findIndex(function (x) { return x.getAttribute("data-induk") === s.getAttribute("data-no"); });
+      if (b >= 0) goTo(b);
+    }
+  }
+  function layarHitam(nilai) {
+    hitam = typeof nilai === "boolean" ? nilai : !hitam;
+    document.body.classList.toggle("hitam", hitam);
+    kirim({ t: "hitam", k: semua[cur].getAttribute("data-no"), h: hitam });
+  }
+  function layarPenuh() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    } catch (e) { /* tidak didukung */ }
+  }
+
+  /* ---------- catatan ---------- */
+  function catatanHTML(no) {
+    var g = $('#gudang section[data-untuk="' + no + '"]');
+    return g ? g.innerHTML : '<p class="kosong">Tidak ada catatan untuk slide ini.</p>';
+  }
+  function isiCatatan() {
+    var no = semua[cur].getAttribute("data-no");
+    var h = '<div class="cat">' + catatanHTML(no) + "</div>";
+    $("#catatan-isi").innerHTML = h;
+    var pn = $("#p-notes");
+    if (pn) { pn.innerHTML = h; pn.scrollTop = 0; }
+    $("#catatan").scrollTop = 0;
+  }
+  function togelCatatan() {
+    document.body.classList.toggle("n-buka");
+    fit();
+  }
+
+  /* ---------- kartu penyaji & bantuan ---------- */
+  function tutupKartu() { var k = $("#kartu-penyaji"); if (k) k.hidden = true; }
+  function togelBantuan(nilai) {
+    var b = $("#bantuan");
+    var buka = typeof nilai === "boolean" ? nilai : !b.classList.contains("buka");
+    b.classList.toggle("buka", buka);
+  }
+
+  /* ---------- jendela penyaji ---------- */
+  function bukaPenyaji() {
+    var url = location.href.split("#")[0].split("?")[0] + "?penyaji=1#" + semua[cur].getAttribute("data-no");
+    var w = window.open(url, "sh-penyaji", "popup=yes,width=1320,height=800");
+    if (w) { try { w.focus(); } catch (e) { /* diabaikan */ } }
+    else alert("Jendela penyaji diblokir browser. Izinkan pop-up untuk halaman ini, lalu tekan P lagi.");
+  }
+  function klon(slide) {
+    var c = slide.cloneNode(true);
+    c.classList.add("aktif", "statis");
+    c.classList.remove("keluar");
+    c.removeAttribute("aria-hidden");
+    c.removeAttribute("inert");
+    c.removeAttribute("id");
+    Array.prototype.forEach.call(c.querySelectorAll("a"), function (a) { a.removeAttribute("href"); a.tabIndex = -1; });
+    return c;
+  }
+  function renderPenyaji() {
+    var now = $("#p-now .skala"), nx = $("#p-next .skala");
+    now.innerHTML = ""; nx.innerHTML = "";
+    now.appendChild(klon(semua[cur]));
+    var n = berikut(cur);
+    var ada = n !== cur;
+    if (ada) nx.appendChild(klon(semua[n]));
+    $("#p-next-info").innerHTML = ada
+      ? "<b>Berikutnya</b><strong>" + semua[n].getAttribute("data-judul") + "</strong>"
+      : "<b>Berikutnya</b><strong>Selesai: lanjut ke tanya jawab</strong>";
+    var no = semua[cur].getAttribute("data-no");
+    var dur = semua[cur].getAttribute("data-dur");
+    var teks = "Slide " + no.toUpperCase() + " dari 15";
+    if (semua[cur].hasAttribute("data-cadangan")) teks += " (cadangan)";
+    $("#p-info").textContent = teks + (dur ? " · target " + dur + " · seharusnya selesai di menit " + kumulatif(cur) : "");
+    fitPenyaji();
+    ukurWaktu();
+  }
+  function detik(t) {
+    var m = /^(\d+):(\d+)$/.exec(t || "");
+    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : 0;
+  }
+  function fmt(d) {
+    var m = Math.floor(d / 60), s = Math.floor(d % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function kumulatif(i) {
+    var tot = 0;
+    var batas = urut.indexOf(semua[indukIdx(i)]);
+    for (var k = 0; k <= batas; k++) tot += detik(urut[k].getAttribute("data-dur"));
+    return fmt(tot);
+  }
+  function ukurWaktu() {
+    var el = $("#p-waktu"), jam = $("#p-jam"), tbl = $("#p-mulai");
+    if (!el) return;
+    var d = new Date();
+    jam.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2);
+    if (!mulai) { el.textContent = "0:00"; tbl.textContent = "Mulai waktu"; el.classList.remove("lewat"); return; }
+    var lalu = (Date.now() - mulai) / 1000;
+    el.textContent = fmt(Math.max(0, lalu));
+    tbl.textContent = "Ulang waktu";
+    var target = 0;
+    var batas = urut.indexOf(semua[indukIdx(cur)]);
+    for (var k = 0; k <= batas; k++) target += detik(urut[k].getAttribute("data-dur"));
+    el.classList.toggle("lewat", lalu > target + 90);
+  }
+  function setMulai(t, siar) {
+    mulai = t;
+    try { if (t) localStorage.setItem(KUNCI_MULAI, String(t)); else localStorage.removeItem(KUNCI_MULAI); } catch (e) { /* diabaikan */ }
+    if (siar) kirim({ t: "mulai", v: t });
+    ukurWaktu();
+  }
+  function autoMulai() { if (modePenyaji && !mulai && cur > 0) setMulai(Date.now(), true); }
+
+  /* ---------- sinkron ---------- */
+  function terima(msg) {
+    if (!msg || msg.o === idDiri) return;
+    if (msg.t === "slide" || msg.t === "hitam") {
+      var i = indeksNo(msg.k);
+      if (i >= 0 && i !== cur) { goTo(i, { siar: false }); if (modePenyaji) autoMulai(); }
+      if (typeof msg.h === "boolean" && msg.h !== hitam) { hitam = msg.h; document.body.classList.toggle("hitam", hitam); }
+    } else if (msg.t === "mulai") {
+      mulai = msg.v || 0;
+      ukurWaktu();
+    } else if (msg.t === "halo") {
+      kirim({ t: "slide", k: semua[cur].getAttribute("data-no"), h: hitam });
+    }
+  }
+  function mulaiSinkron() {
+    try {
+      if ("BroadcastChannel" in window) {
+        kanal = new BroadcastChannel(KANAL);
+        kanal.onmessage = function (e) { terima(e.data); };
+      }
+    } catch (e) { kanal = null; }
+    window.addEventListener("storage", function (e) {
+      if (e.key !== KUNCI_SINKRON || !e.newValue) return;
+      try { terima(JSON.parse(e.newValue).msg); } catch (x) { /* abaikan */ }
+    });
+    try { mulai = parseInt(localStorage.getItem(KUNCI_MULAI) || "0", 10) || 0; } catch (e) { mulai = 0; }
+  }
+
+  /* ---------- masukan ---------- */
+  function modifikator(e) { return e.ctrlKey || e.altKey || e.metaKey; }
+  document.addEventListener("keydown", function (e) {
+    if (modifikator(e)) return;
+    var k = e.key;
+    var bant = $("#bantuan").classList.contains("buka");
+    if (k === "Escape") {
+      if (bant) { togelBantuan(false); return; }
+      if (hitam) { layarHitam(false); return; }
+      if (semua[cur].hasAttribute("data-cadangan")) goTo(indukIdx(cur));
+      return;
+    }
+    if (bant) { if (k === "?" || k === "/") togelBantuan(false); return; }
+    if (hitam && k !== "b" && k !== "B") { layarHitam(false); }
+    switch (k) {
+      case "ArrowRight": case "PageDown": case " ": case "Enter":
+        if (k === "Enter" && /^(A|BUTTON)$/.test(e.target.tagName)) return;
+        e.preventDefault(); maju(); break;
+      case "ArrowLeft": case "PageUp": case "Backspace":
+        e.preventDefault(); mundur(); break;
+      case "Home": e.preventDefault(); awalAkhir(false); break;
+      case "End": e.preventDefault(); awalAkhir(true); break;
+      case "n": case "N": if (!modePenyaji) togelCatatan(); break;
+      case "p": case "P": if (!modePenyaji) bukaPenyaji(); break;
+      case "f": case "F": layarPenuh(); break;
+      case "b": case "B": case ".": layarHitam(); break;
+      case "c": case "C": cadangan(); break;
+      case "?": togelBantuan(true); break;
+      default: break;
+    }
+  });
+  var swipe = null, abaikanKlik = false;
+  area.addEventListener("touchstart", function (e) {
+    var t = e.changedTouches[0];
+    swipe = { x: t.clientX, y: t.clientY };
+  }, { passive: true });
+  area.addEventListener("touchend", function (e) {
+    if (!swipe) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      abaikanKlik = true;
+      setTimeout(function () { abaikanKlik = false; }, 400);
+      if (dx < 0) maju(); else mundur();
+    }
+  }, { passive: true });
+  area.addEventListener("click", function (e) {
+    if (abaikanKlik) return;
+    if (e.target.closest("a, button, #kartu-penyaji")) return;
+    var r = area.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.25) mundur(); else maju();
+  });
+  $("#catatan").addEventListener("click", function (e) { e.stopPropagation(); });
+  $("#kartu-penyaji .tutup").addEventListener("click", function (e) { e.stopPropagation(); tutupKartu(); });
+  $("#bantuan").addEventListener("click", function (e) { if (e.target.id === "bantuan") togelBantuan(false); });
+  $("#hitam").addEventListener("click", function () { layarHitam(false); });
+  window.addEventListener("hashchange", function () {
+    var i = indeksNo(location.hash.slice(1));
+    if (i >= 0 && i !== cur) goTo(i);
+  });
+  window.addEventListener("resize", function () { fit(); if (modePenyaji) fitPenyaji(); });
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(area);
+
+  /* ---------- tombol jendela penyaji ---------- */
+  if (modePenyaji) {
+    $("#p-mundur").addEventListener("click", mundur);
+    $("#p-maju").addEventListener("click", maju);
+    $("#p-hitam").addEventListener("click", function () { layarHitam(); });
+    $("#p-mulai").addEventListener("click", function () { setMulai(mulai ? 0 : Date.now(), true); });
+    setInterval(ukurWaktu, 500);
+    if (window.ResizeObserver) new ResizeObserver(fitPenyaji).observe($("#penyaji"));
+  }
+
+  /* ---------- mulai ---------- */
+  mulaiSinkron();
+  var awal = indeksNo(location.hash.slice(1));
+  if (modePenyaji) tutupKartu();
+  fit();
+  goTo(awal >= 0 ? awal : 0, { siar: false });
+  if (modePenyaji) { kirim({ t: "halo" }); }
+  window.__presentasi = { goTo: goTo, maju: maju, mundur: mundur };
+})();
+
+</script>
+</body>
+</html>

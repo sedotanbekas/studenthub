@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kirim pengumuman ke siswa, atur hari libur sekolah, dan lihat libur nasional di studenthub.id.">
+<title>Pengumuman & kalender — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Pengumuman & kalender</li></ol></nav>
+      <h1>Pengumuman &amp; kalender</h1>
+      <p class="lead">Halaman ini untuk admin sekolah. Anda akan mengirim kabar ke siswa dan mengatur hari libur supaya siswa tidak dihitung Alpa pada hari libur.</p>
+
+      <h2 id="pengumuman">Pengumuman</h2>
+      <p>Menu <strong>Pengumuman</strong> dipakai untuk kabar sekolah. Pengumuman terbit masuk ke menu <strong>Notifikasi</strong> tiap siswa, tampil di <strong>Kabar terbaru</strong> di beranda siswa, dan dikirim sebagai notifikasi HP bagi yang mengaktifkannya.</p>
+      <ol class="langkah">
+        <li><strong>Tekan Pengumuman baru</strong>Isi judul dan isi pengumuman.</li>
+        <li><strong>Pilih kategori dan penerima</strong>Kategori: Akademik, Keuangan, Kegiatan, Kalender, Kesiswaan. Penerima: semua siswa, kelas tertentu, atau siswa tertentu.</li>
+        <li><strong>Tekan Cek jumlah penerima</strong>Pastikan jumlahnya sesuai.</li>
+        <li><strong>Tekan Terbitkan</strong>Pengumuman langsung terkirim.</li>
+      </ol>
+      <figure class="gambar">
+        <img src="gambar/admin-pengumuman.webp" alt="Daftar pengumuman berstatus Terbit dan Draf dengan tombol Pengumuman baru" loading="lazy">
+        <figcaption>Menu <strong>Pengumuman</strong>.</figcaption>
+      </figure>
+      <div class="tabel"><table>
+        <thead><tr><th>Aturan</th><th>Batas</th></tr></thead>
+        <tbody>
+          <tr><td>Judul</td><td>3 sampai 150 karakter</td></tr>
+          <tr><td>Isi</td><td>Maksimal 5.000 karakter</td></tr>
+          <tr><td>Kelas tertentu</td><td>Maksimal 50 kelas</td></tr>
+          <tr><td>Siswa tertentu</td><td>Maksimal 500 siswa</td></tr>
+          <tr><td>Status</td><td>Draf, Terbit, Ditarik</td></tr>
+          <tr><td>Lampiran</td><td>Tidak tersedia</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout penting"><strong class="callout-judul">Terbit langsung, tidak bisa diedit</strong><p>Pengumuman tidak bisa dijadwalkan dan tidak bisa diedit setelah terbit. Bila keliru, tekan <strong>Tarik pengumuman</strong> (alasan wajib), lalu buat pengumuman baru. Periksa isi dan penerima sebelum menerbitkan.</p></div>
+
+      <h2 id="kalender">Kalender</h2>
+      <p>Menu <strong>Kalender</strong> menampilkan hari belajar dan hari libur. Siswa melihat kalender yang sama di menu <strong>Kalender</strong> mereka.</p>
+      <p>Pada hari libur siswa tidak wajib absen dan tidak dijadikan Alpa. Hari sekolah sendiri diatur di <a href="kehadiran.html#pengaturan">Pengaturan sekolah</a> (bawaan Senin sampai Jumat).</p>
+
+      <h2 id="libur-sekolah">Libur sekolah</h2>
+      <ol class="langkah">
+        <li><strong>Buka Kalender</strong>Tekan <strong>Libur baru</strong>.</li>
+        <li><strong>Isi nama dan tanggal libur</strong>Tanggal yang sudah lewat hanya boleh sampai 7 hari ke belakang.</li>
+        <li><strong>Simpan</strong>Libur berlaku untuk seluruh sekolah.</li>
+      </ol>
+      <p>Bila Anda menambahkan libur untuk tanggal yang sudah lewat, notifikasi Alpa pada tanggal itu ditarik.</p>
+      <figure class="gambar">
+        <img src="gambar/admin-kalender.webp" alt="Kalender Desember 2026 dengan hari libur ditandai" loading="lazy">
+        <figcaption>Menu <strong>Kalender</strong> dengan hari libur.</figcaption>
+      </figure>
+
+      <h2 id="libur-nasional">Libur nasional</h2>
+      <p>Libur nasional dan cuti bersama berlaku untuk semua sekolah dan dikelola oleh super admin di menu <strong>Kalender nasional</strong>. Anda tidak perlu menambahkannya sendiri. Bila ada libur nasional yang belum tampil, hubungi tim studenthub.id. Hari libur nasional tampil di kalender sekolah dan menjadi dasar tanpa absensi.</p>
+
+      <h2 id="kendala">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Pengumuman salah kirim</td><td>Tidak bisa diedit setelah terbit.</td><td><strong>Tarik pengumuman</strong>, lalu terbitkan yang benar.</td></tr>
+          <tr><td>Siswa tidak melihat pengumuman</td><td>Bukan termasuk penerima (kelas atau siswa).</td><td>Cek penerima. Gunakan <strong>Cek jumlah penerima</strong> sebelum terbit.</td></tr>
+          <tr><td>Siswa Alpa pada hari libur</td><td>Libur belum dicatat saat hari ditutup.</td><td>Tambahkan <strong>Libur baru</strong> (maksimal 7 hari ke belakang). Notifikasi Alpa ditarik.</td></tr>
+          <tr><td>Tidak bisa menambah libur lebih lama dari 7 hari lalu</td><td>Batas mundur 7 hari.</td><td>Gunakan <strong>Koreksi absensi</strong> per siswa.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Terkait</h2>
+      <ul>
+        <li><a href="kehadiran.html">Kehadiran</a></li>
+        <li><a href="aplikasi-hp.html#notifikasi-hp">Notifikasi HP</a></li>
+        <li><a href="siswa.html">Panduan siswa</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

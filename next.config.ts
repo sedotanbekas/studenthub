@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { panduanRewrites } from "./src/lib/panduan/rewrites";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -6,6 +7,10 @@ const nextConfig: NextConfig = {
   agentRules: false,
   // Modul native / berat dijalankan apa adanya di runtime Node, tidak di-bundle.
   serverExternalPackages: ["@node-rs/bcrypt", "sharp", "exceljs", "expo-server-sdk", "undici", "web-push"],
+  // Situs panduan statis (public/panduan) disajikan di host panduan.studenthub.id; lihat src/lib/panduan/rewrites.ts.
+  async rewrites() {
+    return { beforeFiles: panduanRewrites(), afterFiles: [], fallback: [] };
+  },
   // Service worker Web Push (N3): selalu versi terbaru, hanya skrip dari origin sendiri.
   async headers() {
     return [

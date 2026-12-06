@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Buat tagihan SPP, terima cicilan dan bukti bayar siswa, verifikasi, kuitansi, dan analitik SPP.">
+<title>SPP & pembayaran — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>SPP & pembayaran</li></ol></nav>
+      <h1>SPP &amp; pembayaran</h1>
+      <p class="lead">Halaman ini untuk admin sekolah, termasuk guru atau staf yang diberi akun admin untuk mengurus keuangan. Anda akan menerbitkan tagihan, memverifikasi bukti bayar dari siswa, mencatat pembayaran tunai, dan membaca analitik tunggakan.</p>
+      <div class="callout penting"><strong class="callout-judul">Belum ada pembayaran online</strong><p>studenthub.id tidak memproses pembayaran lewat QRIS, virtual account, atau dompet digital. Siswa membayar dengan transfer manual ke rekening sekolah lalu mengunggah bukti. Admin memverifikasi, atau mencatat pembayaran tunai.</p></div>
+
+      <h2 id="tagihan">Tagihan</h2>
+      <p>Menu <strong>Tagihan</strong> punya dua tampilan: <strong>Tagihan</strong> dan <strong>Bukti transfer</strong>.</p>
+      <h3 id="tagihan-baru">Tagihan satu siswa</h3>
+      <p>Tekan <strong>Tagihan baru</strong>, pilih siswa, isi judul, nominal, dan jatuh tempo.</p>
+      <h3 id="tagihan-massal">Tagihan SPP massal</h3>
+      <ol class="langkah">
+        <li><strong>Tekan Tagihan SPP massal</strong>Panduan terbuka. Isi periode dan nominal.</li>
+        <li><strong>Pilih penerima</strong>Seluruh sekolah, kelas tertentu, atau siswa terpilih.</li>
+        <li><strong>Periksa pratinjau</strong>Pratinjau menunjukkan siapa yang dibuatkan tagihan dan siapa yang dilewati. Belum ada yang tersimpan.</li>
+        <li><strong>Terbitkan</strong>Tagihan dibuat dan siswa diberi tahu.</li>
+      </ol>
+      <figure class="gambar">
+        <img src="gambar/admin-spp-tagihan.webp" alt="Daftar tagihan SPP dengan status Lunas dan Belum bayar" loading="lazy">
+        <figcaption>Tampilan <strong>Tagihan</strong>. Contoh data fiktif.</figcaption>
+      </figure>
+      <figure class="gambar">
+        <img src="gambar/admin-spp-verifikasi.webp" alt="Antrean bukti transfer pembayaran SPP beserta statusnya" loading="lazy">
+        <figcaption>Tampilan <strong>Bukti transfer</strong>.</figcaption>
+      </figure>
+      <div class="tabel"><table>
+        <thead><tr><th>Aturan</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><td>Nominal</td><td>Rp 1.000 sampai Rp 50.000.000, rupiah bulat</td></tr>
+          <tr><td>Jatuh tempo bawaan</td><td>Tanggal 10</td></tr>
+          <tr><td>Periode</td><td>Mundur maksimal 24 bulan, maju maksimal 12 bulan</td></tr>
+          <tr><td>Tagihan massal</td><td>Maksimal 3.000 siswa sekali terbit</td></tr>
+          <tr><td>Dilewati otomatis</td><td>Siswa bebas SPP (nominal 0) dan siswa yang sudah punya tagihan periode itu</td></tr>
+          <tr><td>Judul bawaan</td><td>SPP &lt;Bulan&gt; &lt;Tahun&gt;</td></tr>
+          <tr><td>Denda keterlambatan</td><td>Tidak ada</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nomor tagihan berformat <code>INV-TAHUN-NNNNNN</code> dan kuitansi <code>KWT-TAHUN-NNNNNN</code>.</p>
+      <p>Aksi per tagihan: <strong>Batalkan tagihan</strong>, <strong>Pulihkan tagihan</strong>, <strong>Catat bayar tunai</strong>, <strong>Batalkan pembayaran</strong>, dan <strong>Lihat kuitansi</strong>.</p>
+
+      <h2 id="status-tagihan">Status tagihan</h2>
+      <p>Status yang dilihat siswa dan admin: <strong>Belum dibayar</strong>, <strong>Dibayar sebagian</strong>, <strong>Lunas</strong>, dan <strong>Dibatalkan</strong>. Tanda tambahan: <strong>Menunggu verifikasi</strong> (ada bukti yang belum diperiksa) dan <strong>Lewat jatuh tempo</strong>.</p>
+
+      <h2 id="cicilan">Cicilan</h2>
+      <p>Siswa boleh membayar sebagian. Nominal bayar minimal adalah yang lebih kecil antara sisa tagihan dan Rp 10.000. Tagihan yang sudah dibayar sebagian berstatus <strong>Dibayar sebagian</strong> sampai lunas.</p>
+
+      <h2 id="bukti-bayar">Bukti bayar dari siswa</h2>
+      <p>Di menu <strong>Tagihan</strong>, siswa melihat <strong>Rekening sekolah</strong> (bank, nomor, dan nama pemilik). Setelah transfer, siswa menekan <strong>Kirim bukti bayar</strong>.</p>
+      <ul>
+        <li>Bukti berupa foto JPEG, PNG, atau WebP, maksimal 8 MiB. PDF tidak didukung.</li>
+        <li>Nominal tidak boleh melebihi sisa tagihan. Tanggal transfer tidak lebih tua dari 90 hari.</li>
+        <li>Isi nama dan bank pengirim.</li>
+        <li>Hanya satu bukti berstatus menunggu per tagihan, dan siswa dapat memakai <strong>Batalkan bukti bayar</strong> selama masih menunggu.</li>
+      </ul>
+      <div class="callout siswa"><strong class="callout-judul">Rekening berubah</strong><p>Bila rekening sekolah baru diganti, tagihan menampilkan tanda <em>rekening berubah</em> selama 14 hari agar siswa memeriksa tujuan transfer. Rekening hanya diubah oleh super admin.</p></div>
+
+      <h2 id="verifikasi">Verifikasi bukti</h2>
+      <ol class="langkah">
+        <li><strong>Buka tampilan Bukti transfer</strong>Bukti yang menunggu tampil di atas. Beranda admin juga menghitungnya di <strong>Perlu ditindaklanjuti</strong>.</li>
+        <li><strong>Periksa bukti dan nominal</strong>Cocokkan dengan mutasi rekening sekolah. Bukti yang mirip atau terduplikasi diberi tanda.</li>
+        <li><strong>Pilih Setujui bukti transfer atau Tolak bukti transfer</strong>Bila ditolak, wajib mengisi alasan 5 sampai 255 karakter. Setelah disetujui, pembayaran tercatat dan kuitansi terbit.</li>
+      </ol>
+      <p>Untuk pembayaran tunai, pakai <strong>Catat bayar tunai</strong> pada tagihan. Siswa dan admin dapat membuka <strong>Lihat kuitansi</strong>.</p>
+
+      <h2 id="analitik">Analitik SPP</h2>
+      <p>Menu <strong>Analitik SPP</strong> menunjukkan kondisi penagihan sekolah dalam rentang 3, 6, atau 12 bulan. Isinya:</p>
+      <ul>
+        <li>Empat angka utama: Total tagihan, Terbayar beserta tingkat penagihan, Menunggak, dan Lunas telat.</li>
+        <li>Tren bulanan dan diagram status.</li>
+        <li>Rincian berjenjang, serta daftar siswa yang menunggak atau melunasi terlambat (maksimal 50).</li>
+      </ul>
+      <p>Kategori: lunas tepat waktu, lunas telat, menunggak (sisa yang belum dibayar), dan belum jatuh tempo. Tagihan dibatalkan tidak dihitung. Admin Pemda melihat versi untuk wilayahnya, dan super admin dapat melihat seluruh platform.</p>
+      <figure class="gambar">
+        <img src="gambar/admin-spp-analitik.webp" alt="Analitik SPP dengan total tagihan, terbayar, menunggak, tren bulanan, dan donat status" loading="lazy">
+        <figcaption><strong>Analitik SPP</strong>.</figcaption>
+      </figure>
+
+      <h2 id="kendala">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Siswa tidak dapat mengirim bukti</td><td>Sudah ada bukti menunggu untuk tagihan itu.</td><td>Verifikasi bukti tersebut, atau siswa membatalkannya.</td></tr>
+          <tr><td>Tagihan massal melewatkan beberapa siswa</td><td>Sudah punya tagihan periode itu, atau SPP bernilai 0.</td><td>Periksa pratinjau. Ini perilaku normal.</td></tr>
+          <tr><td>Tagihan periode itu sudah ada</td><td>Satu siswa hanya satu tagihan per periode.</td><td>Periksa daftar tagihan; bila perlu pakai <strong>Batalkan tagihan</strong> lalu buat ulang.</td></tr>
+          <tr><td>Rekening sekolah salah atau kosong</td><td>Rekening hanya diatur super admin.</td><td>Hubungi tim studenthub.id.</td></tr>
+          <tr><td>Siswa pindah tetapi tagihan masih ada</td><td>Tagihan sebelum pindah tetap tercatat.</td><td>Tagihan masa depan dibatalkan otomatis.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Terkait</h2>
+      <ul>
+        <li><a href="siswa.html">Panduan siswa</a></li>
+        <li><a href="admin-pemda.html">Admin Pemda</a></li>
+        <li><a href="data-siswa.html">Data siswa &amp; akun</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

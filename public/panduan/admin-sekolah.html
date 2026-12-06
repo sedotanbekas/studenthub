@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Langkah awal admin sekolah: kartu persiapan, identitas sekolah, admin dan guru, serta hak akses.">
+<title>Persiapan sekolah — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Persiapan sekolah</li></ol></nav>
+      <h1>Persiapan sekolah</h1>
+      <p class="lead">Halaman ini untuk admin sekolah yang baru mulai. Setelah selesai, sekolah siap dipakai: jam absen sudah diatur, identitas sekolah tampil, dan guru punya akun sendiri.</p>
+
+      <h2 id="kartu-persiapan">Kartu Siapkan sekolahmu</h2>
+      <p>Di <strong>Beranda</strong> admin ada kartu <strong>Siapkan sekolahmu</strong>. Kartu ini berisi daftar langkah yang dikerjakan berurutan. Tiap langkah membuka halaman yang sesuai, dan kartu hilang sendiri setelah langkah wajib selesai.</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Langkah</th><th>Isinya</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Akademik</td><td>Tahun ajaran, semester aktif, kelas</td><td><a href="akademik.html">Akademik &amp; rapor</a></td></tr>
+          <tr><td>Jam &amp; hari absensi</td><td>Jam masuk, toleransi, hari sekolah</td><td><a href="kehadiran.html#pengaturan">Pengaturan kehadiran</a></td></tr>
+          <tr><td>Pengingat absen</td><td>Nyalakan pengingat sebelum jam masuk</td><td><a href="kehadiran.html#pengingat-notifikasi">Pengingat</a></td></tr>
+          <tr><td>Siswa</td><td>Tambah atau impor siswa</td><td><a href="data-siswa.html">Data siswa</a></td></tr>
+          <tr><td>Libur sekolah</td><td>Catat hari libur</td><td><a href="pengumuman-kalender.html">Kalender</a></td></tr>
+          <tr><td>Rekening SPP</td><td>Diatur oleh super admin studenthub.id</td><td><a href="spp.html">SPP</a></td></tr>
+        </tbody>
+      </table></div>
+      <figure class="gambar">
+        <img src="gambar/admin-beranda.webp" alt="Beranda admin sekolah dengan kartu Perlu ditindaklanjuti, donat kehadiran hari ini, dan angka ringkas sekolah" loading="lazy">
+        <figcaption>Beranda admin sekolah. Kartu <strong>Perlu ditindaklanjuti</strong> menampung pekerjaan yang menunggu. Contoh data fiktif.</figcaption>
+      </figure>
+      <p>Di bawahnya ada blok <strong>Perlu ditindaklanjuti</strong>: izin dan sakit menunggu persetujuan, absen beranomali belum ditinjau, bukti transfer menunggu verifikasi, siswa masih draf, dan rapor belum diterbitkan.</p>
+      <div class="callout penting"><strong class="callout-judul">Urutan yang disarankan</strong><p>Siapkan tahun ajaran, semester aktif, dan kelas lebih dulu. Tanpa semester aktif siswa tidak bisa absen, dan tanpa kelas siswa tidak bisa diaktifkan.</p></div>
+
+      <h2 id="menu-admin">Menu admin sekolah</h2>
+      <p>Menu di samping dikelompokkan: <strong>HARIAN</strong> (Kehadiran, Pengumuman), <strong>DATA SEKOLAH</strong> (Siswa, Rapor, Kalender, Akademik), <strong>KEUANGAN</strong> (Tagihan, Analitik SPP), <strong>PENGATURAN</strong> (Pengaturan sekolah, Identitas sekolah, Admin &amp; guru, Riwayat aktivitas), dan <strong>AKUN</strong>. Gunakan <strong>Cari menu</strong> atau tekan <kbd>Ctrl</kbd> + <kbd>K</kbd> untuk mencari cepat. Di HP, tab bar bawah berisi Beranda, Kehadiran, Siswa, Tagihan, dan Menu.</p>
+      <p>Menu yang tampil bisa lebih sedikit bila akun Anda diberi peran akses terbatas.</p>
+
+      <h2 id="identitas-sekolah">Identitas sekolah</h2>
+      <p>Menu <strong>Identitas sekolah</strong> mengatur tampilan aplikasi untuk sekolah Anda: logo, nama, warna, bentuk, dan gaya huruf. Berlaku untuk akun siswa dan admin sekolah itu, serta halaman masuk <code>/s/NPSN</code>.</p>
+      <div class="callout penting"><strong class="callout-judul">Hanya admin utama</strong><p>Hanya admin utama sekolah yang boleh mengubah identitas sekolah. Admin tambahan hanya melihat.</p></div>
+      <ol class="langkah">
+        <li><strong>Buka Identitas sekolah</strong>Editor menampilkan <strong>Pratinjau</strong> langsung di sampingnya.</li>
+        <li><strong>Isi nama dan tagline</strong><strong>Nama tampilan</strong> (2 sampai 60 karakter), <strong>Nama singkat</strong> (2 sampai 24), dan <strong>Tagline</strong> (maksimal 100).</li>
+        <li><strong>Unggah logo</strong>Pilih <strong>Berkas logo</strong> berformat JPEG, PNG, atau WebP, sisi minimal 64 piksel, maksimal 2 MB. Untuk menghapus, pilih <strong>Hapus logo</strong> lalu <strong>Ya, hapus logo</strong>.</li>
+        <li><strong>Pilih warna</strong>Ada 8 palet siap pakai (Biru Nusantara, Hijau Madani, Merah Putih, Ungu Cendekia, Oranye Mentari, Teal Samudra, Emas Pertiwi, Grafit Minimalis) atau atur sendiri. Kontras teks dijaga otomatis.</li>
+        <li><strong>Pilih bentuk, kepadatan, dan huruf</strong><strong>Bentuk</strong>: Tegas, Seimbang, atau Bulat. <strong>Kepadatan</strong>: Lega atau Ringkas (Ringkas hanya berlaku di komputer; HP selalu lega). <strong>Huruf</strong>: Modern, Ramah, Jelas, Klasik, atau Teknik.</li>
+        <li><strong>Tekan Simpan identitas</strong>Perubahan baru tampil di aplikasi setelah disimpan.</li>
+      </ol>
+      <figure class="gambar">
+        <img src="gambar/admin-identitas-sekolah.webp" alt="Editor Identitas sekolah dengan isian nama, logo, warna, dan pratinjau langsung" loading="lazy">
+        <figcaption>Editor <strong>Identitas sekolah</strong> dengan pratinjau langsung.</figcaption>
+      </figure>
+      <p>Tombol <strong>Batalkan perubahan</strong> membuang isian. <strong>Kembalikan bawaan</strong> mengembalikan tampilan standar studenthub.id; centang pernyataan konfirmasinya dulu.</p>
+      <div class="callout tips"><strong class="callout-judul">Halaman masuk sekolah</strong><p>Di kartu <strong>Halaman masuk sekolah</strong> ada tombol <strong>Salin tautan</strong> dan <strong>Buka</strong>. Bagikan tautan itu ke siswa dan guru.</p></div>
+      <p>Halaman masuk umum studenthub.id tidak memakai warna sekolah. Warna status (berhasil, bahaya) sama untuk semua sekolah.</p>
+
+      <h2 id="admin-guru">Admin &amp; guru</h2>
+      <p>Menu <strong>Admin &amp; guru</strong> dipakai admin utama untuk membuatkan akun bagi guru atau wali kelas. Mereka masuk dengan email.</p>
+      <ol class="langkah">
+        <li><strong>Buka Admin &amp; guru</strong>Tekan <strong>Akun admin baru</strong>.</li>
+        <li><strong>Isi nama dan email</strong>Email dipakai sebagai ID masuk.</li>
+        <li><strong>Simpan kata sandi sementara</strong>Kata sandi sementara tampil satu kali. Salin dan berikan ke guru. Guru wajib menggantinya saat masuk pertama, dan berlaku 14 hari.</li>
+      </ol>
+      <p>Aksi lain di detail akun: ubah nama atau email, <strong>Nonaktifkan akun</strong> atau <strong>Aktifkan akun</strong>, <strong>Keluarkan dari semua perangkat</strong>, <strong>Reset kata sandi</strong>, dan <strong>Atur notifikasi</strong> (kategori kabar sekolah yang diterima akun itu).</p>
+      <div class="callout penting"><strong class="callout-judul">Satu akun satu orang</strong><p>Jangan berbagi akun. Admin tambahan punya hak yang sama dengan admin sekolah dan belum dibatasi per kelas. Admin tambahan hanya bisa melihat daftar akun; mengelolanya hanya admin utama. Admin utama sendiri hanya bisa diubah oleh super admin. Satu sekolah dapat memiliki sampai 100 akun admin.</p></div>
+
+      <figure class="gambar">
+        <img src="gambar/admin-guru.webp" alt="Daftar admin dan guru yang ikut mengelola sekolah" loading="lazy">
+        <figcaption>Menu <strong>Admin &amp; guru</strong>: daftar akun admin utama dan admin tambahan.</figcaption>
+      </figure>
+
+      <h2 id="hak-akses">Hak akses</h2>
+      <p>Hak akses sebuah akun ditentukan oleh jenis akun dan <em>peran akses</em>-nya. Peran akses dibuat oleh super admin. Admin utama dapat memasang peran yang sudah ada ke akun admin tambahan. Peran akses hanya mempersempit hak: menu yang tidak diizinkan tidak tampil. Perubahan berlaku seketika tanpa perlu masuk ulang. Hak masuk, keamanan akun, dan notifikasi tidak bisa dicabut.</p>
+      <p>Belum ada pemisahan tugas bawaan seperti bendahara atau operator di tingkat sekolah.</p>
+
+      <h2 id="pengaturan-sekolah">Pengaturan sekolah</h2>
+      <p>Menu <strong>Pengaturan sekolah</strong> memuat <strong>Profil &amp; kesiapan sekolah</strong> dan tombol <strong>Ubah jadwal &amp; jenjang</strong>. Rincian jadwal ada di <a href="kehadiran.html#pengaturan">Kehadiran</a>.</p>
+      <p>Lokasi, radius area absen, zona waktu, dan rekening bank SPP hanya dapat diubah super admin. Ini mencegah area absen bergeser dan rekening dialihkan. Perubahannya dicatat dan admin sekolah diberi notifikasi.</p>
+
+      <h2 id="kendala">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Tidak bisa mengubah Identitas sekolah</td><td>Anda admin tambahan.</td><td>Minta admin utama.</td></tr>
+          <tr><td>Tidak bisa membuat akun admin baru</td><td>Hanya admin utama yang boleh.</td><td>Minta admin utama.</td></tr>
+          <tr><td>Siswa tidak bisa diaktifkan</td><td>Belum ada kelas di tahun ajaran aktif atau data wajib belum lengkap.</td><td>Buat kelas dulu, lengkapi data siswa.</td></tr>
+          <tr><td>Siswa tidak bisa absen</td><td>Semester aktif belum diatur.</td><td>Atur semester di <strong>Akademik</strong>.</td></tr>
+          <tr><td>Lokasi atau radius perlu diubah</td><td>Hanya super admin yang bisa.</td><td>Hubungi tim studenthub.id.</td></tr>
+          <tr><td>Menu yang biasa ada hilang</td><td>Peran akses akun dipersempit.</td><td>Tanya super admin atau admin utama.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Terkait</h2>
+      <ul>
+        <li><a href="data-siswa.html">Data siswa &amp; akun</a></li>
+        <li><a href="kehadiran.html">Kehadiran</a></li>
+        <li><a href="masuk-akun.html">Masuk &amp; keamanan akun</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

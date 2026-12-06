@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tambah siswa, impor Excel, data keluarga dan kontak, kartu akun, reset kata sandi, dan status siswa.">
+<title>Data siswa & akun — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Data siswa & akun</li></ol></nav>
+      <h1>Data siswa &amp; akun</h1>
+      <p class="lead">Halaman ini untuk admin sekolah. Anda akan menambah siswa satu per satu atau lewat Excel, mengelola akun masuk mereka, dan mengubah status siswa yang lulus atau pindah.</p>
+
+      <h2 id="status-siswa">Status siswa</h2>
+      <p>Menu <strong>Siswa</strong> menampilkan daftar siswa. Statusnya:</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Status</th><th>Arti</th></tr></thead>
+        <tbody>
+          <tr><td>Draf</td><td>Data disimpan tetapi belum diaktifkan. Belum bisa masuk.</td></tr>
+          <tr><td>Aktif</td><td>Bisa masuk dan absen.</td></tr>
+          <tr><td>Nonaktif</td><td>Akun dihentikan sementara.</td></tr>
+          <tr><td>Lulus</td><td>Sudah lulus. Disembunyikan dari daftar bawaan.</td></tr>
+          <tr><td>Pindah</td><td>Pindah sekolah. Tagihan mendatang dibatalkan otomatis.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Klik sebuah baris untuk membuka detail siswa. Di sana ada aksi <strong>Aktifkan siswa</strong>, <strong>Ubah status siswa</strong>, <strong>Reset kata sandi</strong>, dan hapus (hanya untuk siswa Draf).</p>
+
+      <h2 id="tambah-siswa">Tambah siswa</h2>
+      <ol class="langkah">
+        <li><strong>Tekan Siswa baru</strong>Di menu <strong>Siswa</strong>. Siswa baru dibuat dan langsung diaktifkan.</li>
+        <li><strong>Isi data wajib</strong>Nama (3 sampai 100 karakter), NISN (10 digit), NIS, jenis kelamin, tempat dan tanggal lahir (umur 5 sampai 25 tahun), alamat (10 sampai 500 karakter), nama dan HP wali, serta kelas di tahun ajaran aktif.</li>
+        <li><strong>Simpan</strong>Aplikasi menampilkan <strong>Kata sandi sementara</strong> siswa itu. Catat dan sampaikan ke siswa bersama NISN-nya.</li>
+      </ol>
+      <p>Bila data kurang, aplikasi menampilkan daftar kekurangannya. Untuk menyimpan dulu tanpa mengaktifkan, hilangkan centang <strong>Langsung aktifkan siswa</strong> sehingga siswa tersimpan sebagai Draf, lalu pakai <strong>Aktifkan siswa</strong> setelah datanya lengkap.</p>
+      <figure class="gambar">
+        <img src="gambar/admin-siswa.webp" alt="Daftar siswa dengan pencarian, filter, tombol impor Excel, dan status aktif atau draf" loading="lazy">
+        <figcaption>Daftar <strong>Siswa</strong> dengan pencarian, filter, dan status. Contoh data fiktif.</figcaption>
+      </figure>
+
+      <h2 id="keluarga-kontak">Keluarga &amp; kontak</h2>
+      <p>Profil siswa menyimpan alamat, HP siswa, data ayah dan ibu (nama, pekerjaan, HP), dan wali. Semuanya opsional kecuali nama dan HP wali, yang dibutuhkan untuk mengaktifkan siswa dan menjadi kontak utama. Nomor HP boleh ditulis berawalan 08, 62, atau +62.</p>
+      <p>Orang tua dan wali tidak punya akun masuk. Mereka hanya tercatat sebagai kontak.</p>
+
+      <h2 id="impor-excel">Impor dari Excel</h2>
+      <p>Untuk banyak siswa sekaligus, pakai <strong>Impor dari Excel</strong>.</p>
+      <ol class="langkah">
+        <li><strong>Unduh templat</strong>Di menu <strong>Lainnya</strong>, pilih <strong>Unduh templat Excel</strong>, lalu isi datanya.</li>
+        <li><strong>Unggah dan periksa</strong>Pilih berkas, lalu periksa pratinjau. Tidak ada yang tersimpan pada tahap ini.</li>
+        <li><strong>Simpan</strong>Bila semua baris benar, simpan.</li>
+        <li><strong>Simpan kata sandi sementara</strong>Layar hasil menampilkan daftar kata sandi sementara yang hanya tampil sekali. Unduh CSV atau cetak sebelum menutupnya.</li>
+      </ol>
+      <div class="tabel"><table>
+        <thead><tr><th>Aturan</th><th>Batas</th></tr></thead>
+        <tbody>
+          <tr><td>Format berkas</td><td>.xlsx atau .csv</td></tr>
+          <tr><td>Ukuran berkas</td><td>Maksimal 2 MB</td></tr>
+          <tr><td>Jumlah baris</td><td>Maksimal 1.000 per berkas</td></tr>
+          <tr><td>Bila ada baris salah</td><td>Tidak ada yang tersimpan (semua atau tidak sama sekali). Perbaiki di Excel lalu unggah ulang.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout penting"><strong class="callout-judul">Jangan tutup layar hasil terlalu cepat</strong><p>Daftar kata sandi sementara tidak bisa ditampilkan lagi. Menutup tanpa menyimpan memunculkan peringatan. Bila terlanjur, pakai <strong>Reset kata sandi</strong> per siswa.</p></div>
+
+      <h2 id="kartu-akun">Info akun siswa</h2>
+      <p>Di detail siswa, bagian akun menunjukkan:</p>
+      <ul>
+        <li><strong>NISN</strong>: dipakai siswa untuk masuk.</li>
+        <li><strong>Wajib ganti kata sandi</strong>: <em>Ya</em> berarti siswa belum mengganti kata sandi awal. <strong>Berlaku sampai</strong> menunjukkan batas 14 hari kata sandi awal itu.</li>
+        <li><strong>Terakhir masuk</strong>: kapan siswa terakhir masuk.</li>
+        <li>Aksi <strong>Reset kata sandi</strong> (sekaligus mengeluarkan siswa dari semua perangkat) dan <strong>Ubah status siswa</strong> (pilih Nonaktif untuk menghentikan akses).</li>
+      </ul>
+
+      <figure class="gambar">
+        <img src="gambar/admin-siswa-detail.webp" alt="Dialog detail siswa dengan tombol Ubah dan Reset kata sandi" loading="lazy">
+        <figcaption>Detail siswa dengan aksi <strong>Reset kata sandi</strong>. Contoh data fiktif.</figcaption>
+      </figure>
+
+      <h2 id="reset-password">Reset kata sandi</h2>
+      <p>Siswa tidak bisa mereset sendiri. Bila siswa lupa kata sandi atau kata sandi awalnya kedaluwarsa (14 hari):</p>
+      <ol class="langkah">
+        <li><strong>Buka detail siswa</strong>Cari lewat menu <strong>Siswa</strong>.</li>
+        <li><strong>Tekan Reset kata sandi</strong>Konfirmasi tindakan.</li>
+        <li><strong>Simpan kata sandi sementara</strong>Tampil satu kali. Berikan ke siswa. Siswa wajib menggantinya saat masuk.</li>
+      </ol>
+
+      <h2 id="kelulusan-status">Kelulusan, pindah, dan nonaktif</h2>
+      <p>Buka detail siswa lalu pilih <strong>Ubah status siswa</strong>. Siswa yang lulus atau pindah tidak tampil di daftar bawaan. NISN mereka dilepas sehingga dapat dipakai sekolah lain bila siswa pindah ke sana. Tagihan mendatang siswa yang pindah dibatalkan otomatis.</p>
+      <p>Belum ada fitur kenaikan kelas massal. Pindah kelas dilakukan per siswa.</p>
+
+      <h2 id="kendala">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Siswa gagal diaktifkan</td><td>Data wajib kurang, umur di luar 5 sampai 25 tahun, atau belum ada kelas.</td><td>Lengkapi sesuai daftar kekurangan yang tampil.</td></tr>
+          <tr><td>Impor ditolak "Pilih berkas .xlsx atau .csv"</td><td>Format berkas salah.</td><td>Simpan sebagai .xlsx atau .csv.</td></tr>
+          <tr><td>Impor ditolak "Berkas lebih dari 2 MB"</td><td>Berkas terlalu besar.</td><td>Bagi menjadi beberapa berkas (maksimal 1.000 baris).</td></tr>
+          <tr><td>Pesan "N baris bermasalah"</td><td>Ada baris yang tidak sah.</td><td>Perbaiki baris itu di Excel, unggah ulang.</td></tr>
+          <tr><td>Siswa baru tidak bisa masuk setelah beberapa minggu</td><td>Kata sandi awal lewat 14 hari.</td><td><strong>Reset kata sandi</strong>.</td></tr>
+          <tr><td>Siswa tidak bisa menerima kata sandi karena layar sudah tertutup</td><td>Kata sandi sementara hanya tampil sekali.</td><td>Reset lagi.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Terkait</h2>
+      <ul>
+        <li><a href="masuk-akun.html#lupa-password">Lupa kata sandi</a></li>
+        <li><a href="akademik.html">Akademik &amp; rapor</a></li>
+        <li><a href="kehadiran.html">Kehadiran</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

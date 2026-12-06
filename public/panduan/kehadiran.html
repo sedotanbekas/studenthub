@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pengaturan jadwal dan lokasi, cara siswa absen, pemantauan admin, izin dan sakit, tinjau anomali, rekap, dan kendala umum.">
+<title>Kehadiran — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Kehadiran</li></ol></nav>
+      <h1>Kehadiran</h1>
+      <p class="lead">Halaman ini untuk admin sekolah. Anda akan mengatur jam dan hari absen, memahami cara siswa absen dari HP, lalu memantau, meninjau, dan merekap kehadiran.</p>
+
+      <h2 id="gambaran">Gambaran singkat</h2>
+      <ul>
+        <li>Siswa absen masuk dan pulang dari <strong>browser HP</strong> atau aplikasi yang dipasang. Absen dari komputer ditolak.</li>
+        <li>Absen membutuhkan lokasi (GPS) di dalam area sekolah dan foto wajah dari kamera depan.</li>
+        <li>Setelah jam akhir hari sekolah, siswa yang tidak absen dan tidak punya izin otomatis menjadi <strong>Alpa</strong>.</li>
+        <li>Tanda mencurigakan hanya menjadi penanda untuk Anda tinjau. Penanda tidak menolak absen.</li>
+      </ul>
+
+      <h2 id="pengaturan">Pengaturan jadwal dan lokasi</h2>
+      <p>Buka <strong>Pengaturan sekolah</strong>, lalu tekan <strong>Ubah jadwal &amp; jenjang</strong>. Nilai bawaan sekolah baru:</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Pengaturan</th><th>Bawaan</th><th>Catatan</th></tr></thead>
+        <tbody>
+          <tr><td>Absen dibuka</td><td>06:00</td><td>Sebelum ini absen belum dibuka.</td></tr>
+          <tr><td>Jam masuk</td><td>07:00</td><td></td></tr>
+          <tr><td>Toleransi terlambat (menit)</td><td>15 menit</td><td>Boleh 0 sampai 120 menit. Terlambat bila lewat 07:15.</td></tr>
+          <tr><td>Absen ditutup</td><td>10:00</td><td>Absen masuk ditutup.</td></tr>
+          <tr><td>Absen pulang mulai</td><td>14:00</td><td>Tombol Absen pulang muncul mulai jam ini.</td></tr>
+          <tr><td>Akhir hari sekolah</td><td>15:00</td><td>Hari ditutup dan Alpa otomatis dicatat.</td></tr>
+          <tr><td>Hari sekolah</td><td>Senin sampai Jumat</td><td>Bisa diubah.</td></tr>
+          <tr><td>Radius area absen</td><td>150 m</td><td>Minimal 50 m. Hanya super admin yang mengubah radius dan lokasi.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout penting"><strong class="callout-judul">Aturan jadwal</strong><p>Jam masuk ditambah toleransi harus lebih awal dari jam tutup absen. Akhir hari sekolah minimal 5 menit setelah jam tutup. Jam pulang harus setelah jam masuk. Aplikasi memberi pesan bila ada yang tidak cocok.</p></div>
+      <div class="callout admin"><strong class="callout-judul">Titik lokasi dan radius</strong><p>Titik sekolah di peta, radius, dan zona waktu dikunci agar area absen tidak bergeser. Bila perlu diubah, hubungi tim studenthub.id.</p></div>
+      <p>Jangan lupa mengatur tahun ajaran dan semester aktif di <a href="akademik.html">Akademik</a>. Siswa hanya bisa absen pada tanggal yang masuk semester aktif dan pada hari sekolah.</p>
+
+      <h2 id="cara-siswa-absen">Cara siswa absen</h2>
+      <p>Siswa membuka menu <strong>Kehadiran</strong> atau tombol <strong>Absen masuk</strong> di kartu <strong>Hari ini</strong>. Langkahnya: <strong>Konfirmasi akun</strong>, <strong>Izinkan perangkat</strong> (lokasi dan kamera), <strong>Cek lokasi</strong>, <strong>Foto wajah</strong>, lalu <strong>Periksa &amp; kirim</strong> dengan tombol <strong>Kirim absensi</strong>. Absen pulang memakai alur yang sama dan hanya sekali sehari.</p>
+      <figure class="gambar hp">
+        <img src="gambar/siswa-absen-izin-lokasi-kamera-hp.webp" alt="Layar HP siswa yang meminta izin lokasi dan kamera sebelum absen" loading="lazy">
+        <figcaption>Sebelum absen, siswa harus mengizinkan lokasi dan kamera.</figcaption>
+      </figure>
+      <p>Rincian per langkah ada di <a href="siswa.html">Panduan siswa</a>. Yang perlu Anda ketahui sebagai admin:</p>
+      <ul>
+        <li>Siswa terlambat boleh mengisi alasan (Transportasi atau macet, Hujan atau cuaca, Bangun kesiangan, Keperluan keluarga, Kurang sehat, Lainnya). Alasan terlihat di detail catatan. Setelah Anda mengoreksi status, alasan terkunci.</li>
+        <li>Absen tercatat hanya pada hari sekolah, di luar hari libur, dan dalam jendela jam buka sampai tutup.</li>
+        <li>Satu absen masuk per hari. Kirim ulang yang sama tidak menggandakan.</li>
+      </ul>
+
+      <h2 id="pagar-lokasi">Pagar lokasi (area sekolah)</h2>
+      <p>Absen diterima bila siswa berada di dalam radius area sekolah. Sistem memberi sedikit kelonggaran sesuai akurasi GPS. Bila di luar area, siswa melihat pesan jarak dari sekolah. GPS dengan akurasi terlalu rendah atau data lokasi yang sudah terlalu lama juga ditolak, dan siswa diminta pindah ke area terbuka lalu mencoba lagi.</p>
+      <p>Peta di pemantauan memakai peta OpenStreetMap.</p>
+
+      <h2 id="selfie-retensi">Foto wajah dan masa simpan</h2>
+      <p>Foto diambil langsung dari kamera depan, tanpa unggah dari galeri. Foto diperkecil dan data lokasi di dalam berkas foto dibuang. Foto absen disimpan <strong>180 hari</strong>, lalu foto dihapus. Catatan kehadirannya tetap ada. Percobaan absen yang ditolak disimpan 90 hari.</p>
+
+      <h2 id="deteksi-wajah">Deteksi wajah (opsional)</h2>
+      <p>Aplikasi mencoba mendeteksi wajah di foto sebagai bantuan. Tombol <strong>Ambil foto</strong> tetap aktif begitu kamera siap. Bila wajah tidak terdeteksi, absen tetap diterima tetapi diberi penanda <em>Wajah tak terdeteksi — cek foto</em> agar Anda periksa fotonya.</p>
+      <div class="callout info"><strong class="callout-judul">Belum ada pencocokan wajah</strong><p>Aplikasi belum membandingkan wajah dengan foto terdaftar. Pemeriksaan foto dilakukan manual oleh admin.</p></div>
+
+      <h2 id="gps-palsu">GPS palsu</h2>
+      <p>Browser HP tidak memberi tahu aplikasi bila lokasi dipalsukan, jadi studenthub.id <strong>tidak bisa menjamin</strong> lokasi palsu selalu ketahuan. Setiap absen lewat browser diberi penanda ringan <em>Absen lewat browser</em>. Pola yang janggal mendapat penanda lain sehingga catatannya masuk <strong>Perlu ditinjau</strong>. Periksa foto dan lokasinya, lalu putuskan <strong>Valid</strong> atau <strong>Tidak valid</strong>.</p>
+
+      <h2 id="satu-perangkat">Satu perangkat absen</h2>
+      <p>Setiap siswa punya satu HP absen yang aktif. Saat siswa masuk dari HP lain, HP itu menjadi HP absen dan sesi absen sebelumnya keluar. Bila dua akun dipakai di HP yang sama, absennya diberi penanda <em>HP dipakai siswa lain</em>. Bila siswa pindah ke HP lain, semua absennya selama 7 hari sejak pindah diberi penanda <em>Perangkat baru</em> dan masuk <strong>Perlu ditinjau</strong>. Siswa yang belum pernah absen dari HP lain tidak diberi penanda ini.</p>
+
+      <h2 id="izin-sakit">Izin &amp; sakit dan persetujuan</h2>
+      <p>Siswa mengajukan izin atau sakit dari menu <strong>Izin &amp; sakit</strong>. Anda memprosesnya di modul <strong>Kehadiran</strong>, tab <strong>Data lengkap</strong>, tampilan <strong>Izin &amp; sakit</strong>. Jumlah yang menunggu juga tampil di Beranda, kotak <strong>Perlu ditindaklanjuti</strong>.</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Aturan pengajuan</th><th>Batas</th></tr></thead>
+        <tbody>
+          <tr><td>Tanggal mulai mundur</td><td>Maksimal 7 hari (30 hari bila admin yang mencatatkan)</td></tr>
+          <tr><td>Tanggal selesai</td><td>Paling lambat 30 hari dari hari ini</td></tr>
+          <tr><td>Rentang</td><td>Maksimal 14 hari</td></tr>
+          <tr><td>Alasan</td><td>10 sampai 500 karakter</td></tr>
+          <tr><td>Sakit 3 hari sekolah atau lebih</td><td>Wajib melampirkan foto surat atau bukti (JPEG, PNG, atau WebP, maksimal 8 MiB; PDF tidak didukung)</td></tr>
+          <tr><td>Pengajuan per hari</td><td>Maksimal 5; rentang tidak boleh tumpang tindih</td></tr>
+        </tbody>
+      </table></div>
+      <ol class="langkah">
+        <li><strong>Buka tampilan Izin &amp; sakit</strong>Ada di tab <strong>Data lengkap</strong>. Pengajuan berstatus <strong>Menunggu</strong> tampil di atas.</li>
+        <li><strong>Periksa pengajuan</strong>Baca alasan dan lampiran.</li>
+        <li><strong>Setujui atau tolak</strong>Bila ditolak, wajib mengisi alasan 5 sampai 255 karakter. Alasan dikirim ke siswa.</li>
+      </ol>
+      <p>Pengajuan yang disetujui mengubah status tiap hari sekolah menjadi Izin atau Sakit, tanpa menimpa absen masuk yang sudah ada. Siswa dapat membatalkan pengajuan selama masih Menunggu. Untuk mencatat atas nama siswa, pakai tombol <strong>Catat izin/sakit siswa</strong>. Lampiran pengajuan yang ditolak dihapus setelah 30 hari.</p>
+
+      <h2 id="alpa-otomatis">Alpa otomatis</h2>
+      <p>Setelah jam akhir hari sekolah, siswa wajib absen yang tidak absen dan tidak punya izin disetujui otomatis menjadi <strong>Alpa</strong>. Siswa menerima notifikasi dengan tombol <strong>Ajukan izin/sakit</strong> (selama tanggalnya masih dalam 7 hari). Hari libur tidak dihitung. Bila Anda menambahkan libur untuk tanggal yang sudah lewat, notifikasi Alpa hari itu ditarik.</p>
+      <p>Untuk memperbaiki status satu siswa pada satu tanggal, pakai <strong>Koreksi absensi</strong>. Alasan wajib diisi, dapat dilakukan sampai 45 hari ke belakang, tercatat di riwayat, dan siswa diberi notifikasi.</p>
+
+      <h2 id="pemantauan">Pemantauan</h2>
+      <p>Modul <strong>Kehadiran</strong> punya beberapa tampilan:</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Tab atau tampilan</th><th>Isinya</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Peta &amp; daftar</strong></td><td>Pin tiap siswa berwarna sesuai status, legenda <em>N perlu ditinjau</em>, dan daftar siswa dengan atau tanpa lokasi (izin, sakit, alpa, belum absen). Filter tanggal, kelas, pencarian, dan status.</td></tr>
+          <tr><td><strong>Rekap bulanan</strong> (di HP: <strong>Rekap</strong>)</td><td>Matriks per kelas dan per bulan.</td></tr>
+          <tr><td><strong>Data lengkap</strong></td><td>Tampilan <strong>Harian</strong>, <strong>Rekap kelas</strong>, <strong>Perlu ditinjau</strong>, <strong>Absen ditolak</strong>, <strong>Alasan terlambat</strong>, dan <strong>Izin &amp; sakit</strong>.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="gambar">
+        <img src="gambar/admin-kehadiran-peta.webp" alt="Tab Peta dan daftar dengan ringkasan status, peta lokasi absen beserta radius sekolah, dan daftar siswa" loading="lazy">
+        <figcaption>Tab <strong>Peta &amp; daftar</strong>. Contoh data fiktif.</figcaption>
+      </figure>
+      <figure class="gambar">
+        <img src="gambar/admin-kehadiran-rekap.webp" alt="Tab Rekap bulanan berisi matriks kehadiran satu kelas dan tombol Unduh Excel" loading="lazy">
+        <figcaption>Tab <strong>Rekap bulanan</strong> dengan tombol unduh Excel.</figcaption>
+      </figure>
+      <p>Status kehadiran: <strong>Hadir</strong>, <strong>Terlambat</strong>, <strong>Izin</strong>, <strong>Sakit</strong>, dan <strong>Alpa</strong>. Klik catatan untuk membuka detail: foto, lokasi, jarak, akurasi, perangkat, penanda, jam pulang, dan alasan terlambat.</p>
+
+      <h2 id="tinjau-anomali">Tinjau anomali</h2>
+      <p>Catatan yang punya tanda cukup mencurigakan dan belum diperiksa ditandai <strong>Perlu ditinjau</strong> (pin tanda seru atau label merah). Penanda yang mungkin muncul antara lain <em>Jam HP tidak sinkron</em>, <em>Perangkat beda dari saat login</em>, <em>Selfie mirip sebelumnya</em>, <em>Wajah tak terdeteksi — cek foto</em>, <em>Di luar radius (toleransi GPS)</em>, <em>Akurasi GPS rendah</em>, <em>Perangkat baru</em>, <em>HP dipakai siswa lain</em>, dan <em>Absen lewat browser</em>.</p>
+      <ol class="langkah">
+        <li><strong>Buka tampilan Perlu ditinjau</strong>Di <strong>Data lengkap</strong>, atau klik catatan di peta.</li>
+        <li><strong>Lihat foto dan lokasi</strong>Bandingkan dengan yang Anda kenal.</li>
+        <li><strong>Pilih Valid atau Tidak valid</strong><strong>Valid</strong>: absen tetap, catatan boleh diisi. <strong>Tidak valid</strong>: status menjadi Alpa, alasan wajib minimal 5 karakter dan dikirim ke siswa. Tersedia pilihan cepat seperti <em>Foto bukan wajah siswa</em> dan <em>Tidak berada di sekolah</em>.</li>
+      </ol>
+      <div class="callout bahaya"><strong class="callout-judul">Tidak valid tidak bisa dikembalikan</strong><p>Keputusan <strong>Tidak valid</strong> tidak dapat diubah menjadi Valid. Bila keliru, pulihkan lewat <strong>Koreksi absensi</strong>. Batasnya 45 hari ke belakang.</p></div>
+      <p>Bila muncul pesan bahwa catatan berubah sejak dibuka, muat ulang lalu putuskan lagi.</p>
+
+      <figure class="gambar">
+        <img src="gambar/admin-tinjau-anomali-detail.webp" alt="Dialog detail absen beranomali dengan jarak, akurasi GPS, catatan pemeriksaan, dan kolom catatan peninjauan" loading="lazy">
+        <figcaption>Detail catatan <strong>Perlu ditinjau</strong> tempat admin memilih Valid atau Tidak valid.</figcaption>
+      </figure>
+
+      <h2 id="rekap-ekspor">Rekap &amp; ekspor</h2>
+      <ol class="langkah">
+        <li><strong>Buka Rekap bulanan</strong>Pilih <strong>Kelas</strong> dan geser bulan. Bulan setelah bulan berjalan tidak bisa dibuka.</li>
+        <li><strong>Pilih tampilan</strong><strong>Per tanggal</strong> (matriks) atau <strong>Ringkas</strong> (kartu, bawaan di layar kecil).</li>
+        <li><strong>Unduh Excel</strong>Unduh satu kelas, atau <strong>Unduh semua kelas</strong>.</li>
+      </ol>
+      <div class="tabel"><table>
+        <thead><tr><th>Kode</th><th>Arti</th></tr></thead>
+        <tbody>
+          <tr><td>H</td><td>Hadir</td></tr>
+          <tr><td>T</td><td>Terlambat</td></tr>
+          <tr><td>I</td><td>Izin</td></tr>
+          <tr><td>S</td><td>Sakit</td></tr>
+          <tr><td>A</td><td>Alpa</td></tr>
+          <tr><td>K</td><td>Tercatat di kelas lain</td></tr>
+          <tr><td>L</td><td>Libur</td></tr>
+          <tr><td>?</td><td>Hari belum ditutup</td></tr>
+          <tr><td>–</td><td>Tidak wajib absen</td></tr>
+        </tbody>
+      </table></div>
+      <p>Unduhan Excel tidak memuat NISN, foto, atau lokasi. Ada batas 30 unduhan berhasil per 10 menit, dan tiap unduhan dicatat. Ekspor PDF belum tersedia saat ini.</p>
+      <div class="callout tips"><strong class="callout-judul">Tips</strong><p>Rapor hanya bisa diterbitkan bila semua tanggal absensi sudah ditutup. Tanda <strong>?</strong> di rekap menunjukkan hari yang belum ditutup.</p></div>
+
+      <h2 id="pengingat-notifikasi">Pengingat &amp; notifikasi</h2>
+      <p>Di <strong>Pengaturan sekolah</strong>, kartu <strong>Pengingat absen</strong> menyalakan satu notifikasi per hari sekolah untuk siswa yang belum absen, sejumlah menit sebelum jam masuk (bawaan 15, boleh 5 sampai 120 menit). Pengingat berhenti bila siswa sudah absen atau punya izin. Kartu ini juga menampilkan apakah siswa sudah siap menerima notifikasi HP.</p>
+      <div class="callout penting"><strong class="callout-judul">Jadwal bawaan tidak mengirim pengingat</strong><p>Pengingat tidak dikirim selama jadwal sekolah masih sama persis dengan nilai bawaan (Absen dibuka 06:00, Jam masuk 07:00, toleransi 15 menit, Absen ditutup 10:00, Akhir hari sekolah 15:00, Senin sampai Jumat). Kartu <strong>Pengingat absen</strong> lalu menulis bahwa jam sekolah masih bawaan. Atur jadwal sesuai jam sekolah Anda. Bila jadwal Anda memang sama dengan bawaan, menyimpannya saja tidak cukup: ubah satu nilai, misalnya <strong>Absen dibuka</strong> 06:05.</p></div>
+      <p>Admin menerima <strong>rekap kehadiran harian</strong> saat hari ditutup (Alpa, terlambat, izin, sakit, dan jumlah yang perlu ditinjau) dengan tombol <strong>Buka kehadiran</strong>. Kategori kabar yang diterima tiap akun admin diatur di menu <strong>Notifikasi</strong>, kartu <strong>Kabar sekolah untuk akun ini</strong>, tombol <strong>Atur</strong>. Pilih <strong>Keuangan</strong>, <strong>Kesiswaan</strong>, atau <strong>Kehadiran</strong> lalu <strong>Simpan pilihan</strong>.</p>
+
+      <h2 id="kendala">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Siswa melihat "Absensi hanya dapat dilakukan dari HP"</td><td>Masuk dari komputer, atau sesi lama dari komputer.</td><td>Buka dari HP, atau tekan <strong>Keluar &amp; masuk ulang</strong> di HP.</td></tr>
+          <tr><td>"Hari ini di luar masa semester"</td><td>Semester aktif belum diatur.</td><td>Atur di <strong>Akademik</strong>.</td></tr>
+          <tr><td>"Absensi belum dibuka" atau "sudah ditutup"</td><td>Di luar jam buka dan tutup.</td><td>Cek jam di <strong>Pengaturan sekolah</strong>.</td></tr>
+          <tr><td>"Anda berada N m dari sekolah"</td><td>Di luar radius, atau GPS bergeser.</td><td>Siswa mendekat ke sekolah dan periksa ulang lokasi. Bila radius terlalu kecil, hubungi super admin.</td></tr>
+          <tr><td>"Akurasi GPS terlalu rendah"</td><td>Sinyal GPS lemah di dalam ruangan.</td><td>Pindah ke tempat terbuka. Aktifkan lokasi akurat di pengaturan HP.</td></tr>
+          <tr><td>Siswa tidak menerima pengingat</td><td>Jadwal masih bawaan, pengingat mati, atau notifikasi HP belum aktif.</td><td>Atur jadwal, nyalakan pengingat, minta siswa mengaktifkan notifikasi.</td></tr>
+          <tr><td>Siswa sudah Alpa padahal sakit</td><td>Belum ada pengajuan.</td><td>Siswa mengajukan lewat notifikasi Alpa, atau pakai <strong>Catat izin/sakit siswa</strong> atau <strong>Koreksi absensi</strong>.</td></tr>
+          <tr><td>Absen ditolak karena "sudah tercatat"</td><td>Admin atau Alpa otomatis lebih dulu mencatat.</td><td>Periksa lewat <strong>Data lengkap</strong>, koreksi bila perlu.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Terkait</h2>
+      <ul>
+        <li><a href="siswa.html">Panduan siswa</a></li>
+        <li><a href="aplikasi-hp.html">Pasang di HP &amp; notifikasi</a></li>
+        <li><a href="akademik.html">Akademik &amp; rapor</a></li>
+        <li><a href="pengumuman-kalender.html">Pengumuman &amp; kalender</a></li>
+        <li><a href="privasi-keamanan.html">Privasi &amp; keamanan</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

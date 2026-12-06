@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contoh halaman yang memakai semua komponen situs panduan.">
+<title>Templat halaman — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Templat halaman</li></ol></nav>
+      <h1>Judul halaman</h1>
+      <p class="lead">Satu atau dua kalimat yang menjelaskan isi halaman dan siapa yang perlu membacanya.</p>
+
+      <div class="callout tips"><strong class="callout-judul">Tips</strong><p>Gunakan callout secukupnya; satu atau dua per bagian.</p></div>
+      <div class="callout penting"><strong class="callout-judul">Penting</strong><p>Hal yang bila terlewat menyebabkan masalah.</p></div>
+      <div class="callout siswa"><strong class="callout-judul">Untuk siswa</strong><p>Catatan khusus siswa.</p></div>
+      <div class="callout admin"><strong class="callout-judul">Untuk admin</strong><p>Catatan khusus admin sekolah.</p></div>
+      <div class="callout bahaya"><strong class="callout-judul">Awas</strong><p>Tindakan yang tidak bisa dibatalkan.</p></div>
+      <div class="callout"><strong class="callout-judul">Info</strong><p>Keterangan tambahan netral.</p></div>
+
+      <h2 id="langkah">Langkah bernomor</h2>
+      <ol class="langkah">
+        <li><strong>Buka menu Kehadiran</strong>Penjelasan singkat langkah pertama dengan <kbd>Ctrl</kbd> + <kbd>K</kbd> bila perlu.</li>
+        <li><strong>Pilih kelas</strong>Penjelasan langkah kedua.</li>
+      </ol>
+
+      <h2 id="gambar">Tangkapan layar</h2>
+      <figure class="gambar hp">
+        <img src="aset/apple-icon-180.png" alt="Contoh gambar tampilan HP" width="180" height="180">
+        <figcaption>Gambar 1. Gambar HP dibatasi lebarnya (kelas <code>gambar hp</code>).</figcaption>
+      </figure>
+      <figure class="gambar">
+        <img src="aset/mark.webp" alt="Contoh gambar lebar penuh">
+        <figcaption>Gambar 2. Gambar lebar (kelas <code>gambar</code>).</figcaption>
+      </figure>
+
+      <h2 id="tabel">Tabel</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Kolom A</th><th>Kolom B</th></tr></thead>
+        <tbody><tr><td>Isi 1</td><td>Isi 2</td></tr><tr><td>Isi 3</td><td>Isi 4</td></tr></tbody>
+      </table></div>
+
+      <h2 id="tombol-kartu">Tombol dan kartu peran</h2>
+      <p><a class="tombol" href="mulai.html">Tombol utama</a> <a class="tombol sekunder" href="presentasi.html">Tombol sekunder</a></p>
+      <ul class="kartu-peran">
+        <li><a class="kartu" href="siswa.html"><strong>Siswa</strong><span>Ringkasan satu kalimat.</span></a></li>
+        <li><a class="kartu" href="admin-sekolah.html"><strong>Admin sekolah</strong><span>Ringkasan satu kalimat.</span></a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

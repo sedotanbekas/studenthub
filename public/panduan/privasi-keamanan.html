@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privasi &amp; keamanan — panduan pemakaian studenthub.id.">
+<title>Privasi &amp; keamanan — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Privasi &amp; keamanan</li></ol></nav>
+      <h1>Privasi &amp; keamanan</h1>
+      <p class="lead">Data apa yang dikumpulkan studenthub.id, untuk apa, siapa yang bisa melihat, dan berapa lama disimpan. Ditulis agar mudah dipahami siswa, orang tua, dan sekolah.</p>
+
+      <h2 id="data-terpisah">Data tiap sekolah terpisah</h2>
+      <p>Setiap sekolah memiliki ruang datanya sendiri. Admin sekolah hanya dapat membuka data sekolahnya. Bila seseorang mencoba membuka data sekolah lain, sistem menjawab &ldquo;tidak ditemukan&rdquo;, seolah-olah datanya tidak ada. Admin Pemda hanya melihat sekolah di wilayahnya dan hanya membaca. Siswa hanya melihat datanya sendiri.</p>
+
+      <h2 id="siapa-bisa-melihat">Siapa bisa melihat apa</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Peran</th><th>Yang bisa dilihat</th></tr></thead>
+        <tbody>
+          <tr><td>Siswa</td><td>Datanya sendiri: kehadiran, rapor, tagihan, notifikasi.</td></tr>
+          <tr><td>Admin sekolah</td><td>Data siswa, kehadiran (termasuk foto dan lokasi absen), rapor, dan tagihan di sekolahnya.</td></tr>
+          <tr><td>Admin Pemda</td><td>Sekolah di wilayahnya, baca saja: data siswa (termasuk alamat dan kontak keluarga), kehadiran beserta peta lokasi absen, rapor, tagihan, pengumuman, dan kalender. Tidak dapat membuka foto wajah, bukti bayar, atau lampiran izin.</td></tr>
+          <tr><td>Sponsor</td><td>Hanya statistik iklan miliknya. Tidak ada data pribadi siswa.</td></tr>
+          <tr><td>Super admin (tim studenthub.id)</td><td>Seluruh platform untuk keperluan pengelolaan, termasuk foto absen dan bukti bayar. Setiap perubahan data dan setiap sesi <strong>Masuk sebagai</strong> tercatat di riwayat audit.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="foto-wajah">Foto wajah (selfie) saat absen</h2>
+      <ul>
+        <li>Foto diambil langsung dari kamera depan saat absen. Tidak ada unggah dari galeri.</li>
+        <li>Foto diperkecil, dan data tersembunyi di dalamnya (seperti koordinat lokasi dari kamera) dibuang.</li>
+        <li>Foto dipakai admin sekolah untuk memeriksa kehadiran. Sistem tidak mencocokkan wajah dengan foto terdaftar. Pencocokan wajah belum ada.</li>
+        <li>Foto <strong>dihapus otomatis setelah 180 hari</strong>. Catatan kehadiran (hadir, terlambat, dan seterusnya) tetap tersimpan.</li>
+        <li>Foto dilindungi hak akses: tidak dapat dibuka pihak yang tidak berhak, termasuk Admin Pemda.</li>
+      </ul>
+
+      <h2 id="lokasi">Lokasi hanya saat absen</h2>
+      <p>Aplikasi meminta lokasi hanya ketika kamu absen, untuk memastikan kamu berada di area sekolah. Aplikasi tidak melacak posisimu sepanjang hari. Yang tersimpan adalah lokasi saat absen, jarak ke sekolah, ketepatan GPS, dan kode pengenal perangkat (bukan nomor HP). Percobaan absen yang ditolak disimpan 90 hari dengan lokasi dibulatkan, dan dibuang bila jauh dari sekolah.</p>
+      <p>Peta kehadiran memakai peta terbuka OpenStreetMap, jadi alamat jaringan perangkat yang membuka peta dapat terlihat oleh penyedia petanya.</p>
+
+      <h2 id="lokasi-palsu">Lokasi palsu dan satu perangkat</h2>
+      <ul>
+        <li>Browser HP tidak memberi tahu aplikasi bila lokasi dipalsukan, jadi lokasi palsu <strong>tidak selalu bisa dikenali</strong>. Karena itu absen ditinjau manusia, bukan hanya mesin.</li>
+        <li>Setiap absen lewat browser diberi penanda untuk admin, dan absen yang janggal ditandai <strong>Perlu ditinjau</strong> agar admin memeriksa foto dan lokasinya. Penanda hanya bantuan, bukan hukuman otomatis.</li>
+        <li>Absen hanya dari HP. Satu siswa memakai satu perangkat absen aktif. Bila siswa masuk dari HP lain, sesi absen di HP lama dicabut.</li>
+        <li>Memakai HP yang sama untuk absen dua akun dapat ditandai kepada admin.</li>
+      </ul>
+      <div class="callout"><strong class="callout-judul">Tidak ada hukuman otomatis</strong><p>Admin yang memutuskan. Siswa mendapat notifikasi bila statusnya diubah, lengkap dengan alasan.</p></div>
+
+      <h2 id="password">Kata sandi</h2>
+      <ul>
+        <li>Kata sandi disimpan dalam bentuk acak satu arah (di-hash), sehingga tidak bisa dibaca kembali. Kata sandi awal dari sekolah diketahui admin, karena itu wajib diganti saat masuk pertama. Setelah kamu menggantinya, tidak ada seorang pun yang bisa melihat kata sandimu, termasuk admin sekolah dan tim studenthub.id.</li>
+        <li>Bila lupa, admin hanya bisa mengatur ulang kata sandimu menjadi kata sandi sementara yang wajib diganti saat masuk.</li>
+        <li>Kata sandi harus minimal 8 karakter dengan huruf dan angka, dan tidak boleh memuat NISN, NIS, email, atau tanggal lahir.</li>
+        <li>Jangan membagikan kata sandi kepada siapa pun, termasuk teman atau guru.</li>
+      </ul>
+
+      <h2 id="sesi-perangkat">Sesi dan perangkat</h2>
+      <p>Di <strong>Keamanan akun</strong> kamu dapat melihat <strong>Perangkat yang masuk</strong>, mengeluarkan satu perangkat, atau memilih <strong>Keluar dari semua perangkat</strong>. Mengganti kata sandi otomatis mengeluarkan sesi lain. Jumlah sesi aktif dibatasi per peran, dan login baru menggantikan yang paling lama. Sesi berlaku 30 hari. Bila HP hilang, masuk dari perangkat lain lalu ganti kata sandi (perangkat lain otomatis keluar). Bisa juga minta reset kata sandi ke admin sekolah (untuk siswa) atau tim studenthub.id (untuk akun lain), karena reset juga mengeluarkan semua perangkat.</p>
+
+      <h2 id="riwayat-masuk">Riwayat masuk dan audit</h2>
+      <p>Tim studenthub.id dapat melihat riwayat masuk (berhasil dan gagal) untuk mendeteksi akses mencurigakan. Riwayat ini berisi waktu, perangkat dan browser, alamat IP, serta perkiraan kota dan penyedia internet dari alamat IP itu, dan disimpan 365 hari. Perubahan penting oleh admin dan super admin tercatat di <strong>Riwayat aktivitas</strong>.</p>
+
+      <h2 id="mode-lihat">Mode lihat super admin</h2>
+      <p>Untuk membantu pengguna, super admin dapat membuka tampilan akun dalam mode lihat selama 30 menit, tanpa mengetahui kata sandi. Dalam mode ini data tidak bisa diubah dan aksi keamanan akun diblokir. Awal dan akhir sesi tercatat di audit. Mode ini tidak tersedia untuk akun super admin.</p>
+
+      <h2 id="notifikasi">Notifikasi</h2>
+      <p>Notifikasi HP bersifat opsional dan dapat dimatikan kapan saja di <strong>Keamanan akun</strong>. Isinya pengingat absen, kabar sekolah, dan pemberitahuan tentang akunmu (misalnya tagihan baru, hasil izin, atau rapor terbit). Kotak notifikasi dalam aplikasi disimpan sekitar setahun.</p>
+
+      <h2 id="iklan">Iklan dan data pribadi</h2>
+      <p>Satu slot iklan di beranda siswa dipilih menurut wilayah sekolah, bukan profil pribadi siswa. Sponsor tidak menerima data siswa.</p>
+
+      <h2 id="retensi">Ringkasan masa simpan</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Data</th><th>Disimpan</th></tr></thead>
+        <tbody>
+          <tr><td>Foto wajah absen</td><td>180 hari, lalu dihapus (catatan kehadiran tetap)</td></tr>
+          <tr><td>Percobaan absen ditolak</td><td>90 hari</td></tr>
+          <tr><td>Lampiran izin yang ditolak</td><td>30 hari</td></tr>
+          <tr><td>Riwayat masuk</td><td>365 hari</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="kendala-umum">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Pertanyaan</th><th>Jawaban</th></tr></thead>
+        <tbody>
+          <tr><td>Apakah aplikasi melacak saya di luar jam sekolah?</td><td>Tidak. Lokasi hanya dibaca saat absen.</td></tr>
+          <tr><td>Bisakah guru melihat kata sandi saya?</td><td>Kata sandi awal dari sekolah memang diketahui admin. Setelah kamu menggantinya, tidak ada yang bisa melihatnya karena tersimpan satu arah.</td></tr>
+          <tr><td>Merasa akun dipakai orang lain</td><td>Ganti kata sandi, lalu pilih <strong>Keluar dari semua perangkat</strong>.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Tautan terkait</h2>
+      <ul>
+        <li><a href="masuk-akun.html">Masuk &amp; keamanan akun</a></li>
+        <li><a href="kehadiran.html">Kehadiran</a></li>
+        <li><a href="siswa.html">Panduan siswa</a></li>
+        <li><a href="tanya-jawab.html">Tanya jawab &amp; kendala</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

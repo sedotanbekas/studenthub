@@ -248,6 +248,27 @@ Isi potongan: `client_max_body_size 12m`, HSTS, header proxy (`Host`, `X-Real-IP
 aaPanel (`*.js`, `*.css`, gambar) tidak menyerobot request aplikasi. Port 3030/3031 **tidak**
 perlu dibuka di firewall (app hanya mendengar 127.0.0.1).
 
+### Subdomain panduan.studenthub.id (dokumentasi, mulai cepat, presentasi)
+
+Situs statis `public/panduan/` disajikan aplikasi **produksi** lewat `rewrites().beforeFiles` berdasarkan
+host (`src/lib/panduan/rewrites.ts`); tanpa DNS pun halaman sudah terbuka di
+`https://studenthub.id/panduan/<halaman>.html`.
+
+1. **DNS** (Rumahweb → DNS Management): record **A** `panduan` → IP VPS, TTL 300.
+2. **aaPanel → Website → Add site**: domain `panduan.studenthub.id`, root `/www/wwwroot/panduan.studenthub.id`,
+   PHP **Static**, tanpa database/FTP. Jangan aktifkan *Reverse proxy*/*Cache*.
+3. **SSL**: Let's Encrypt (setelah DNS aktif) lalu **Force HTTPS**.
+4. **Pasang potongan** (Terminal aaPanel, root) — conf situs bawaan aaPanel tidak perlu diedit karena
+   `^~ /aset/` dan `^~ /gambar/` mengalahkan location regex statisnya:
+   ```bash
+   install -d /www/server/panel/vhost/nginx/extension/panduan.studenthub.id
+   cp /www/wwwroot/studenthub/docs/deploy/nginx-studenthub-panduan.conf \
+      /www/server/panel/vhost/nginx/extension/panduan.studenthub.id/studenthub.conf
+   /www/server/nginx/sbin/nginx -t && /www/server/nginx/sbin/nginx -s reload
+   ```
+5. **Cek**: `https://panduan.studenthub.id/` (dokumentasi), `/mulai`, `/presentasi`, `/aset/situs.css` → 200;
+   `/api/health` → 404.
+
 ## Langkah 6 — Cron, backup, log
 
 - `/etc/cron.d/studenthub` (fase `cron`): tick per menit untuk produksi (:3030) & staging (:3031)

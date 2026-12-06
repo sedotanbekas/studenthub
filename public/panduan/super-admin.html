@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Super admin — panduan pemakaian studenthub.id.">
+<title>Super admin — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Super admin</li></ol></nav>
+      <h1>Panduan super admin</h1>
+      <p class="lead">Untuk pengelola platform studenthub.id: mendaftarkan sekolah, mengelola akun, meninjau iklan dan top-up, serta mengatur aplikasi.</p>
+
+      <div class="callout penting"><strong class="callout-judul">Kuasa besar, tanggung jawab besar</strong><p>Super admin dapat melihat dan mengelola semua sekolah. Semua perubahan tercatat di <strong>Riwayat aktivitas platform</strong>. Jangan berbagi akun.</p></div>
+
+      <h2 id="menu">Menu super admin</h2>
+      <p>Sidebar dikelompokkan. Di HP, tab bar bawah berisi <strong>Beranda</strong>, <strong>Sekolah</strong>, <strong>Pengguna</strong>, <strong>Sponsor</strong>, dan <strong>Menu</strong>. Gunakan <strong>Cari menu</strong> (<kbd>Ctrl</kbd> + <kbd>K</kbd>) untuk lompat cepat.</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Grup</th><th>Isi</th></tr></thead>
+        <tbody>
+          <tr><td>Platform</td><td><strong>Sekolah</strong>, <strong>Pengguna</strong>, <strong>Sponsor</strong></td></tr>
+          <tr><td>Tinjauan</td><td><strong>Tinjauan iklan</strong>, <strong>Tinjauan top-up</strong></td></tr>
+          <tr><td>Pemantauan</td><td><strong>Analitik SPP</strong>, <strong>Riwayat aktivitas platform</strong>, <strong>Riwayat masuk</strong></td></tr>
+          <tr><td>Sekolah terpilih</td><td>Kehadiran, Pengumuman, Siswa, Rapor, Kalender, Akademik, Tagihan, Pengaturan sekolah, Identitas sekolah, Admin &amp; guru, Riwayat aktivitas</td></tr>
+          <tr><td>Pengaturan</td><td><strong>Pengaturan aplikasi</strong>, <strong>Kalender nasional</strong>, <strong>Peran &amp; hak akses</strong></td></tr>
+          <tr><td>Akun</td><td>Notifikasi, Keamanan akun</td></tr>
+        </tbody>
+      </table></div>
+      <p>Beranda menampilkan antrean kerja: <strong>Iklan menunggu tinjauan</strong>, <strong>Top-up menunggu verifikasi</strong>, dan <strong>Sponsor menunggu persetujuan</strong>.</p>
+      <figure class="gambar">
+        <img src="gambar/super-beranda.webp" alt="Beranda super admin dengan antrean tinjauan dan statistik platform" loading="lazy">
+        <figcaption>Gambar 1. Beranda super admin.</figcaption>
+      </figure>
+
+      <h2 id="sekolah-terpilih">Sekolah terpilih</h2>
+      <p>Menu sekolah (Kehadiran, Siswa, dan seterusnya) bekerja untuk satu sekolah sekaligus. Ketuk <strong>Pilih sekolah</strong> (atau <strong>Ganti sekolah</strong>) di atas halaman, cari sekolahnya, lalu pilih. Sebelum memilih, grup ini terlipat dengan tulisan &ldquo;Pilih sekolah dulu&rdquo;.</p>
+
+      <h2 id="buat-sekolah">Buat sekolah dan admin utama</h2>
+      <p>Buka <strong>Sekolah</strong>, lalu ketuk <strong>Sekolah baru</strong>. Panduan <strong>Daftarkan sekolah</strong> akan menuntunmu.</p>
+      <ol class="langkah">
+        <li><strong>Identitas &amp; jenjang</strong>Isi nama sekolah (3 sampai 150 karakter), NPSN 8 digit (boleh kosong), dan jenjang (SD, MI, SMP, MTs, SMA, MA, SMK, MAK).</li>
+        <li><strong>Wilayah &amp; lokasi</strong>Pilih wilayah, tandai titik sekolah di peta, dan atur radius area absen (minimal 50 m, bawaan 150 m). Zona waktu otomatis mengikuti provinsi dan bisa diubah.</li>
+        <li><strong>Rekening SPP</strong>Isi semua kolom rekening atau kosongkan semuanya. Nomor rekening 5 sampai 30 digit.</li>
+        <li><strong>Admin utama</strong>Isi nama dan email. Email wajib bila sekolah tanpa NPSN.</li>
+        <li><strong>Selesai</strong>Layar hasil menampilkan cara masuk (&ldquo;Masuk dengan NPSN &hellip;&rdquo; atau &ldquo;Masuk dengan email &hellip;&rdquo;) dan <strong>kata sandi sementara yang hanya tampil sekali</strong>. Simpan sebelum menutup.</li>
+      </ol>
+      <div class="callout penting"><strong class="callout-judul">Lokasi dan rekening hanya super admin</strong><p>Titik sekolah, radius area absen, zona waktu, dan rekening SPP hanya bisa diubah super admin. Setiap perubahan tercatat dan admin sekolah mendapat notifikasi. Rekening yang baru berubah ditandai bagi siswa selama 14 hari.</p></div>
+      <p>Untuk menonaktifkan sekolah, buka detail sekolah lalu pilih <strong>Nonaktifkan sekolah</strong> (alasan wajib). <strong>Aktifkan kembali</strong> membukanya lagi. Detail sekolah juga menampilkan jumlah akun dan kartu akun.</p>
+      <figure class="gambar">
+        <img src="gambar/super-daftar-sekolah.webp" alt="Daftar sekolah dengan NPSN dan status aktif" loading="lazy">
+        <figcaption>Gambar 2. Daftar sekolah.</figcaption>
+      </figure>
+
+      <h2 id="pengguna">Akun dan reset</h2>
+      <p>Menu <strong>Pengguna</strong> berisi semua akun. Ketuk <strong>Akun baru</strong> untuk membuat Super admin, Admin sekolah, Sponsor, atau Admin Pemda. Pilih juga <strong>Peran akses</strong>-nya. Kata sandi sementara tampil sekali dan wajib diganti oleh pemiliknya dalam 14 hari.</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Aksi di kartu akun</th><th>Fungsi</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Reset sandi</strong></td><td>Membuat kata sandi sementara baru dan mengeluarkan akun itu dari semua perangkat. Dipakai untuk admin utama, sponsor, dan Admin Pemda yang lupa kata sandi.</td></tr>
+<tr><td><strong>Riwayat masuk</strong></td><td>Daftar upaya masuk akun itu: waktu, perangkat, dan perkiraan lokasi.</td></tr>
+          <tr><td><strong>Ubah peran</strong></td><td>Memasang peran akses lain.</td></tr>
+          <tr><td><strong>Masuk sebagai</strong></td><td>Membuka akun dalam mode lihat. Lihat bagian berikutnya.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Setiap kartu akun menampilkan ID login dan status kata sandi: &ldquo;Masih kata sandi bawaan&rdquo;, &ldquo;Kata sandi sementara (acak)&rdquo;, &ldquo;Ditentukan admin, belum diganti&rdquo;, atau &ldquo;Sudah diganti pemiliknya&rdquo;. Admin Pemda membutuhkan provinsi (kota opsional) dan email. Satu sekolah dapat memiliki maksimal 100 akun admin.</p>
+      <div class="callout"><strong class="callout-judul">Siapa mereset siapa</strong><p>Siswa direset oleh admin sekolah. Admin tambahan direset oleh admin utama. Admin utama, sponsor, dan Admin Pemda direset oleh super admin. Tidak ada reset mandiri lewat email atau SMS.</p></div>
+
+      <h2 id="riwayat-masuk">Riwayat masuk</h2>
+      <p>Menu <strong>Riwayat masuk</strong> mencatat setiap upaya masuk, berhasil atau gagal, untuk semua peran: waktu, status, perangkat dan browser, penanda perangkat baru, perkiraan lokasi dari alamat jaringan, dan alasan gagal. Lokasi hanyalah perkiraan, bukan GPS. Riwayat disimpan 365 hari. Periksa secara berkala untuk menemukan upaya masuk yang mencurigakan.</p>
+      <p><strong>Riwayat aktivitas platform</strong> mencatat perubahan yang dilakukan super admin dan sistem. Admin sekolah memiliki <strong>Riwayat aktivitas</strong> untuk sekolahnya sendiri.</p>
+
+      <h2 id="masuk-sebagai">Masuk sebagai (mode lihat)</h2>
+      <p>Fitur ini untuk membantu pengguna tanpa meminta kata sandinya. Kamu melihat aplikasi persis seperti yang dilihat pemilik akun.</p>
+      <ol class="langkah">
+        <li><strong>Buka kartu akun</strong>Di <strong>Pengguna</strong> atau detail sekolah, pilih akun yang aktif.</li>
+        <li><strong>Ketuk Masuk sebagai</strong>Dialog menjelaskan: kamu membuka akun ini di browser ini selama 30 menit tanpa kata sandinya.</li>
+        <li><strong>Lihat</strong>Pita di atas menampilkan &ldquo;Kamu masuk sebagai &hellip; &middot; mode lihat &middot; sisa M:SS&rdquo;.</li>
+        <li><strong>Selesai</strong>Ketuk <strong>Kembali ke super admin</strong>. Setelah 30 menit kamu otomatis kembali.</li>
+      </ol>
+      <ul>
+        <li>Semua halaman terbuka, tetapi data <strong>tidak bisa diubah</strong> atas nama pemilik.</li>
+        <li>Aksi keamanan akun pemilik (misalnya ganti kata sandi) ditolak.</li>
+        <li>Sesi asli pemilik tidak terganggu.</li>
+        <li>Mulai dan akhir sesi tercatat di riwayat audit.</li>
+        <li>Tidak tersedia untuk akun super admin.</li>
+      </ul>
+      <figure class="gambar">
+        <img src="gambar/super-pengguna.webp" alt="Halaman Pengguna: akun dikelompokkan per jenis dan per sekolah, dengan tombol Akun baru" loading="lazy">
+        <figcaption>Gambar 3. Menu Pengguna. Buka kelompok sebuah sekolah untuk melihat kartu akun dan tombol Masuk sebagai.</figcaption>
+      </figure>
+
+      <h2 id="tinjauan-iklan">Tinjauan iklan</h2>
+      <p>Buka <strong>Tinjauan iklan</strong> untuk kampanye berstatus menunggu. Periksa banner, judul, dan tujuan tautan. Domain yang tampak mencurigakan (misalnya penulisan karakter yang menyerupai) diberi tanda. Pilih <strong>Setujui</strong>, <strong>Tolak</strong>, atau <strong>Turunkan</strong> (untuk iklan yang sudah tayang). Catatan wajib 5 sampai 255 karakter dan dibaca sponsor. Kamu juga dapat memakai <strong>Sesuaikan saldo</strong> untuk koreksi, dengan catatan, dan tercatat di audit.</p>
+      <figure class="gambar">
+        <img src="gambar/super-moderasi-iklan.webp" alt="Tinjauan iklan: antrean dan detail iklan menunggu persetujuan" loading="lazy">
+        <figcaption>Gambar 4. Halaman Tinjauan iklan.</figcaption>
+      </figure>
+
+      <h2 id="tinjauan-top-up">Tinjauan top-up</h2>
+      <p>Buka <strong>Tinjauan top-up</strong>, bandingkan bukti transfer dengan mutasi rekening, lalu setujui atau tolak dengan alasan. Saldo sponsor bertambah setelah disetujui.</p>
+      <figure class="gambar">
+        <img src="gambar/super-tinjauan-topup.webp" alt="Tinjauan bukti top-up saldo sponsor" loading="lazy">
+        <figcaption>Gambar 5. Halaman Tinjauan top-up.</figcaption>
+      </figure>
+
+      <h2 id="sponsor">Sponsor</h2>
+      <p>Menu <strong>Sponsor</strong> menampilkan akun perusahaan. Akun baru berstatus menunggu persetujuan. Setujui agar sponsor dapat mengajukan iklan dan top-up. Akun yang ditangguhkan hanya bisa melihat data. Penjelasan dari sisi sponsor ada di <a href="sponsor.html">Mitra &amp; sponsor</a>.</p>
+      <figure class="gambar">
+        <img src="gambar/super-sponsor.webp" alt="Daftar mitra sponsor dengan status dan saldo" loading="lazy">
+        <figcaption>Gambar 6. Daftar sponsor.</figcaption>
+      </figure>
+
+      <h2 id="pengaturan-aplikasi">Pengaturan aplikasi</h2>
+      <p>Menu <strong>Pengaturan aplikasi</strong> berisi:</p>
+      <ul>
+        <li><strong>Identitas aplikasi</strong>: nama aplikasi (2 sampai 40 karakter) dan logo (JPEG, PNG, atau WebP, minimal 64 px, maksimal 2 MB). Logo dan nama menggantikan ikon di tab browser, aplikasi terpasang, notifikasi, dan layar pembuka.</li>
+        <li><strong>Pengaturan iklan</strong> (<strong>Ubah pengaturan iklan</strong>): tarif per klik (bawaan Rp 500, batas Rp 100 sampai Rp 100.000), ambang saldo menipis, rekening top-up, dan daftar skema tautan aplikasi yang diizinkan.</li>
+        <li><strong>Tutup ulang hari absensi</strong>: memproses ulang penutupan hari kehadiran bila perlu.</li>
+      </ul>
+      <p>Menu <strong>Kalender nasional</strong> mengatur libur nasional dan cuti bersama yang berlaku untuk semua sekolah.</p>
+
+      <h2 id="peran-hak-akses">Peran &amp; hak akses</h2>
+      <p>Peran akses menyaring hak per akun. Hak yang berlaku adalah irisan dari hak jenis akun dan centang peran, jadi peran hanya bisa mempersempit. Perubahan berlaku seketika tanpa masuk ulang.</p>
+      <ul>
+        <li>Buat peran baru dengan nama, jenis akun, dan centang hak. Kamu dapat menyalin centang dari peran lain.</li>
+        <li>Pasang peran lewat <strong>Ubah peran</strong> di kartu akun, atau kolom <strong>Peran akses</strong> saat membuat akun.</li>
+        <li>Hak dasar (masuk, keamanan akun, notifikasi) terkunci dan tidak bisa dicabut.</li>
+        <li>Kamu tidak bisa mencabut hak kelola peran dari peranmu sendiri.</li>
+        <li>Bila peran buatan dihapus, akun kembali ke peran bawaan.</li>
+      </ul>
+
+      <h2 id="kendala-umum">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Menu sekolah terlipat</td><td>Pilih sekolah dulu lewat <strong>Pilih sekolah</strong>.</td></tr>
+          <tr><td>Masuk sebagai ditolak untuk akun tertentu</td><td>Akun itu nonaktif atau berperan super admin.</td></tr>
+          <tr><td>Aksi ganti kata sandi gagal saat mode lihat</td><td>Memang dilarang. Minta pemilik melakukannya, atau reset dari kartu akun.</td></tr>
+          <tr><td>Kata sandi sementara terlanjur tertutup</td><td>Tekan <strong>Reset sandi</strong> lagi.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Tautan terkait</h2>
+      <ul>
+        <li><a href="sponsor.html">Mitra &amp; sponsor</a></li>
+        <li><a href="admin-pemda.html">Admin Pemda</a></li>
+        <li><a href="privasi-keamanan.html">Privasi &amp; keamanan</a></li>
+        <li><a href="admin-sekolah.html">Persiapan sekolah</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

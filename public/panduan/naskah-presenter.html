@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Naskah penyaji — presentasi studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<style>
+:root{--n-50:#f8fafc;--n-200:#e2e8f0;--n-300:#cbd5e1;--n-600:#475569;--n-700:#334155;--n-800:#1e293b;--n-900:#0f172a;--primary:#1d4ed8;--soft:#e4eafa;--brand:#0330a6;--hub:#640ae0;--warn:#b45309;--warn-soft:#fef3c7;--ok:#15803d;--ok-soft:#dcfce7;--font:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--n-50);color:var(--n-900);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.bungkus{max-width:900px;margin:0 auto;padding:24px 20px 80px}
+a{color:var(--primary)}
+header.atas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0 18px;border-bottom:1px solid var(--n-200);margin-bottom:22px}
+.merek{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}.merek b{color:var(--hub)}
+.aksi{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.tombol{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--primary);color:#fff;font:700 1rem var(--font);text-decoration:none;cursor:pointer}
+.tombol.sek{background:#fff;color:var(--brand);border:2px solid var(--primary)}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:1.55rem;margin:0 0 14px;padding-top:6px;letter-spacing:-.01em;color:var(--brand)}
+h3{font-size:1.2rem;margin:26px 0 8px}
+h4{margin:0 0 6px;font-size:1.05rem}
+.lead{font-size:1.1rem;color:var(--n-700)}
+section.bagian{margin-top:46px}
+nav.isi ol{columns:2;margin:8px 0 0;padding-left:20px}
+nav.isi li{margin-bottom:4px}
+ul,ol{padding-left:22px}li{margin-bottom:5px}
+li.cek{list-style:none;margin-left:-22px;padding-left:30px;position:relative}
+.kotak{position:absolute;left:0;top:.28em;width:17px;height:17px;border:2px solid var(--n-700);border-radius:4px;background:#fff}
+kbd{display:inline-block;min-width:1.5em;padding:0 .4em;border:1px solid var(--n-300);border-bottom-width:2px;border-radius:5px;background:#fff;font:700 .88em var(--font);text-align:center}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--soft);padding:0 .3em;border-radius:4px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.95rem}
+th,td{border:1px solid var(--n-300);padding:6px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}
+.slide-n,.langkah,.qa{background:#fff;border:1px solid var(--n-200);border-radius:12px;padding:14px 18px;margin:14px 0;break-inside:avoid}
+.slide-n h3{margin:0 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.no{display:inline-grid;place-items:center;min-width:2em;height:2em;padding:0 .4em;border-radius:999px;background:var(--primary);color:#fff;font-size:.85rem;font-weight:800}
+.dur{margin-left:auto;font-size:.9rem;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:1px 12px;border-radius:999px}
+.cad{border-style:dashed}
+.bag{display:grid;grid-template-columns:116px 1fr;gap:10px;margin:8px 0}
+.bag>b{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--brand);padding-top:4px}
+.bag.lakukan>b{color:var(--ok)}.bag.tanya>b,.bag.gagal>b{color:var(--warn)}.bag.jembatan>b{color:var(--hub)}
+.bag.katakan>div{font-size:1.04rem}
+.bag ul{margin:0}
+.langkah h4{display:flex;gap:10px;align-items:center}.wkt{color:var(--n-600);font-weight:600}
+.langkah dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:4px 12px}
+.langkah dt{font-weight:700;color:var(--n-700);font-size:.9rem}.langkah dd{margin:0}.langkah dd.kata{font-weight:600}
+.qa .q{font-weight:700;display:flex;gap:10px;align-items:baseline}.qa .a p{margin:6px 0 0 34px}
+.catatan{border-left:5px solid var(--warn);background:var(--warn-soft);padding:10px 16px;border-radius:8px;margin:14px 0}
+footer{margin-top:50px;color:var(--n-600);font-size:.9rem}
+@media (max-width:640px){nav.isi ol{columns:1}.bag{grid-template-columns:1fr;gap:2px}.langkah dl{grid-template-columns:1fr}.dur{margin-left:0}}
+@page{size:A4;margin:14mm}
+@media print{
+ body{background:#fff;font-size:11pt}.bungkus{max-width:none;padding:0}
+ .tanpa-cetak,.aksi{display:none!important}
+ section.bagian{break-before:page;margin-top:0}
+ section.bagian:first-of-type{break-before:auto}
+ .slide-n,.langkah,.qa{border-color:#999}
+ a{color:inherit;text-decoration:none}
+ h2{margin-top:0}
+ .no,.dur,kbd,th,.catatan{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bungkus">
+<header class="atas tanpa-cetak">
+  <img src="aset/icon-96.png" alt="" width="36" height="36" style="border-radius:8px"><span class="merek">studenthub<b>.id</b></span>
+  <div class="aksi">
+    <a class="tombol sek" href="presentasi.html">Buka presentasi</a>
+    <a class="tombol sek" href="presentasi-offline.html" download>Unduh versi tanpa internet</a>
+    <button class="tombol" type="button" onclick="window.print()">Cetak</button>
+  </div>
+</header>
+
+<h1>Naskah penyaji — presentasi studenthub.id</h1>
+<p class="lead">Untuk kunjungan ke calon sekolah, Senin 7 Desember 2026. Durasi sekitar 20 menit (slide ±13,5 menit + demo ±6,5 menit), tanya jawab terpisah. Naskah di bawah boleh dibacakan apa adanya. Halaman ini bisa dibaca di HP dan dicetak di kertas A4.</p>
+<nav class="isi tanpa-cetak" aria-label="Isi naskah"><strong>Isi</strong>
+<ol>
+<li><a href="#ringkas">Ringkasan dan jadwal</a></li>
+<li><a href="#persiapan">Panduan membawakan</a></li>
+<li><a href="#tombol">Cara memakai presentasi</a></li>
+<li><a href="#naskah">Naskah per slide</a></li>
+<li><a href="#demo">Naskah demo klik per klik</a></li>
+<li><a href="#tanya">Bank tanya jawab</a></li>
+<li><a href="#jangan">Jangan dijanjikan</a></li>
+<li><a href="#glosarium">Glosarium</a></li>
+</ol></nav>
+
+<section class="bagian" id="ringkas">
+<h2>1. Ringkasan dan jadwal</h2>
+<p><strong>Pesan inti (1 kalimat):</strong> studenthub.id membuat pekerjaan harian sekolah — absen, izin, rapor, SPP, dan pengumuman — selesai dari HP dan laptop di satu tempat, dengan wajah sekolah sendiri dan data yang terjaga.</p>
+<p><strong>3 masalah sekolah yang dijawab:</strong></p>
+<ol><li><strong>Absen dan rekap menyita waktu, dan rawan titip absen.</strong> → Siswa absen sendiri dari HP dengan pagar lokasi + foto wajah; rekap bulanan tersusun otomatis dan bisa diunduh Excel; alpa ditandai otomatis.</li><li><strong>Kabar, izin, dan bukti bayar tercecer di kertas dan grup chat.</strong> → Izin/sakit diajukan dan disetujui di aplikasi; pengumuman sampai ke HP siswa; bukti transfer SPP diunggah siswa dan diverifikasi admin di satu daftar.</li><li><strong>Data tersebar di banyak buku dan berkas.</strong> → Kehadiran, rapor, dan tagihan saling terhubung; pimpinan melihat ringkasan hari ini di satu Beranda.</li></ol>
+<h3>Jadwal slide</h3>
+<p><strong>Ringkasan waktu:</strong></p>
+<table><thead><tr><th>No</th><th>ID</th><th>Judul</th><th>Durasi</th><th>Jam berjalan</th></tr></thead><tbody><tr><td>01</td><td><kbd>pembuka</kbd></td><td>Sekolah dan siswa, dalam satu tempat</td><td>0:40</td><td>0:40</td></tr><tr><td>02</td><td><kbd>masalah</kbd></td><td>Pagi yang sibuk di sekolah</td><td>1:10</td><td>1:50</td></tr><tr><td>03</td><td><kbd>solusi</kbd></td><td>Satu aplikasi, untuk siswa dan sekolah</td><td>0:50</td><td>2:40</td></tr><tr><td>04</td><td><kbd>absen-siswa</kbd></td><td>Siswa absen dari HP sendiri</td><td>1:10</td><td>3:50</td></tr><tr><td>05</td><td><kbd>absen-jujur</kbd></td><td>Absen jujur, titip absen sulit</td><td>1:10</td><td>5:00</td></tr><tr><td>06</td><td><kbd>pantau</kbd></td><td>Sekolah langsung tahu siapa belum datang</td><td>1:10</td><td>6:10</td></tr><tr><td>07</td><td><kbd>izin-alpa</kbd></td><td>Izin, sakit, dan alpa tanpa kertas</td><td>1:00</td><td>7:10</td></tr><tr><td>08</td><td><kbd>rapor-kabar</kbd></td><td>Rapor, pengumuman, dan kalender</td><td>1:00</td><td>8:10</td></tr><tr><td>09</td><td><kbd>spp</kbd></td><td>SPP tercatat rapi</td><td>1:00</td><td>9:10</td></tr><tr><td>10</td><td><kbd>identitas</kbd></td><td>Tampil dengan wajah sekolah sendiri</td><td>0:45</td><td>9:55</td></tr><tr><td>11</td><td><kbd>demo</kbd></td><td>Mari kita lihat langsung</td><td>6:30</td><td>16:25</td></tr><tr><td>11A</td><td><kbd>cadangan-siswa</kbd></td><td>(cadangan) Siswa absen</td><td>—</td><td>—</td></tr><tr><td>11B</td><td><kbd>cadangan-admin</kbd></td><td>(cadangan) Sekolah memantau</td><td>—</td><td>—</td></tr><tr><td>11C</td><td><kbd>cadangan-lainnya</kbd></td><td>(cadangan) Rapor, SPP, identitas</td><td>—</td><td>—</td></tr><tr><td>12</td><td><kbd>keamanan</kbd></td><td>Data siswa aman dan terbatas</td><td>1:15</td><td>17:40</td></tr><tr><td>13</td><td><kbd>mitra</kbd></td><td>Kartu mitra: kecil dan terbuka</td><td>0:45</td><td>18:25</td></tr><tr><td>14</td><td><kbd>mulai</kbd></td><td>Mulai dalam tiga langkah</td><td>1:00</td><td>19:25</td></tr><tr><td>15</td><td><kbd>penutup</kbd></td><td>Langkah berikutnya: kita lanjutkan bersama</td><td>0:45</td><td>20:10</td></tr></tbody></table>
+<p>Bila waktu mepet: lewati butir &quot;Kalau ditanya&quot; dan pakai <strong>demo versi pendek</strong> (bagian 5), total ±17 menit.</p>
+</section>
+
+<section class="bagian" id="persiapan">
+<h2>2. Panduan membawakan</h2>
+<h3>Persiapan H-1 (Minggu, 6 Desember)</h3><ul><li class="cek"><span class="kotak" aria-hidden="true"></span>Isi penuh baterai laptop dan HP. Siapkan charger laptop dan kabel HP.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Siapkan kabel/adaptor ke proyektor: <strong>HDMI</strong>, dan <strong>adaptor HDMI-ke-VGA</strong> (banyak proyektor sekolah masih VGA).</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Buka presentasi di laptop yang akan dipakai. Coba semua slide dengan <kbd>→</kbd>, coba <kbd>N</kbd>, <kbd>F</kbd>, <kbd>P</kbd>, <kbd>C</kbd>, <kbd>B</kbd>.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Simpan <strong>versi tanpa internet</strong> di laptop <strong>dan</strong> di flashdisk. Matikan Wi-Fi, buka berkas presentasinya, pastikan gambar muncul.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Latihan demo minimal <strong>dua kali</strong> dengan laptop dan browser (Chrome) yang sama. Buka <code>https://staging.studenthub.id/hub</code>. Saat diminta izin <strong>lokasi</strong> dan <strong>kamera</strong>, pilih <strong>&quot;Izinkan&quot;</strong> (agar besok tidak ditanya lagi).</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Di Windows: <strong>Pengaturan → Privasi &amp; keamanan → Lokasi</strong> = Aktif; <strong>Kamera</strong> = Aktif.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Setelah latihan, klik <strong>&quot;Keluar demo&quot;</strong> agar kembali ke halaman masuk.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Siapkan <strong>hotspot HP</strong> dengan kuota cukup sebagai cadangan internet.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Baca naskah keras-keras satu kali dengan stopwatch. Target ±20 menit.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Hafalkan tiga kalimat aman (bagian 6).</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Cetak satu lembar ringkasan: urutan slide + tiga kalimat aman (untuk jaga-jaga bila laptop mati).</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Siapkan buku catatan dan pulpen untuk mencatat pertanyaan.</li></ul>
+<h3>Satu jam sebelum</h3><ul><li class="cek"><span class="kotak" aria-hidden="true"></span>Datang lebih awal. Tanyakan letak stopkontak dan kabel proyektor.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Sambungkan laptop ke proyektor. Tekan <kbd>Windows</kbd> + <kbd>P</kbd>:<ul><li>pilih <strong>&quot;Duplikat&quot;</strong> (paling sederhana: layar laptop = layar proyektor), atau</li><li>pilih <strong>&quot;Perluas&quot;</strong> bila ingin jendela presenter (<kbd>P</kbd>) di laptop dan slide di proyektor (geser jendela slide ke layar proyektor lalu tekan <kbd>F</kbd>).</li></ul></li><li class="cek"><span class="kotak" aria-hidden="true"></span>Sambungkan internet (Wi-Fi sekolah atau hotspot HP). Uji dengan membuka <code>studenthub.id</code>.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Buka presentasi (jendela 1). Buka jendela browser kedua (jendela 2) di <code>https://staging.studenthub.id/hub</code> → halaman masuk.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Uji cepat demo: klik <strong>&quot;Siswa · Alya&quot;</strong> → <strong>&quot;Absen masuk&quot;</strong> → <strong>&quot;Ya, ini saya&quot;</strong> sampai peta muncul → tutup (X) → <strong>&quot;Keluar demo&quot;</strong>.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Atur kecerahan laptop maksimal; matikan screensaver/mode tidur; nyalakan mode <strong>Jangan Ganggu / Fokus</strong> di laptop dan HP agar notifikasi tidak muncul di proyektor.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Tutup aplikasi lain (terutama Zoom/Meet/WhatsApp Desktop) agar kamera dan internet tidak terpakai.</li></ul>
+<h3>Lima menit sebelum</h3><ul><li class="cek"><span class="kotak" aria-hidden="true"></span>Presentasi di slide 01, layar penuh (<kbd>F</kbd>).</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Jendela demo terbuka di halaman masuk (tidak sedang dalam mode demo).</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Baterai laptop ≥ 80% atau tersambung charger.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>HP dalam mode senyap. Air minum di dekat Anda.</li><li class="cek"><span class="kotak" aria-hidden="true"></span>Tarik napas. Kalimat pertama: &quot;Selamat pagi, Bapak dan Ibu…&quot;</li></ul>
+<h3>Bila ada masalah</h3><ul><li><strong>Proyektor tidak menampilkan gambar:</strong> tekan <kbd>Windows</kbd> + <kbd>P</kbd> → &quot;Duplikat&quot;. Cabut-pasang kabel. Tekan tombol <strong>Source/Input</strong> di proyektor/remote proyektor. Bila 3 menit tetap gagal: lanjutkan dari layar laptop yang dihadapkan ke audiens, ringkas slide, perbanyak demo.</li><li><strong>Internet mati atau sangat lambat:</strong> presentasi tetap jalan (versi tanpa internet). Untuk demo, sambungkan ke hotspot HP. Bila tetap gagal: di slide Demo tekan <kbd>C</kbd>, bacakan slide cadangan. Kalimat: &quot;Saya tunjukkan lewat gambar layar yang sama persis.&quot;</li><li><strong>Demo macet di tengah:</strong> tunggu 10 detik, tekan <kbd>F5</kbd>. Bila masih macet, lanjut ke slide cadangan. Jangan memperbaiki pengaturan lebih dari 30 detik di depan audiens.</li><li><strong>Muncul kotak &quot;Kembali ke Produksi&quot;:</strong> abaikan. Jangan diklik.</li><li><strong>Laptop mati/hang:</strong> tetap tenang. Pakai lembar ringkasan cetak dan bawakan secara lisan; tawarkan peserta mencoba demo di HP Anda saat tanya jawab.</li><li><strong>Pertanyaan sulit atau soal biaya:</strong> pakai kalimat aman, catat, lanjutkan.</li><li><strong>Waktu tinggal sedikit:</strong> lewati &quot;Kalau ditanya&quot;, pakai demo versi pendek (bagian 5).</li></ul>
+</section>
+
+<section class="bagian" id="tombol">
+<h2>3. Cara memakai presentasi</h2>
+<p>Buka <a href="presentasi.html">presentasi.html</a> di browser Chrome, atau berkas versi tanpa internet (<a href="presentasi-offline.html" download>unduh di sini</a>, lalu klik dua kali).</p>
+<table><thead><tr><th>Tombol</th><th>Fungsi</th></tr></thead><tbody><tr><td><kbd>→</kbd>, <kbd>Spasi</kbd>, klik, tombol maju remote</td><td>Slide berikutnya</td></tr><tr><td><kbd>←</kbd>, tombol mundur remote</td><td>Slide sebelumnya</td></tr><tr><td><kbd>N</kbd></td><td>Tampilkan/sembunyikan catatan presenter (naskah)</td></tr><tr><td><kbd>F</kbd></td><td>Layar penuh; <kbd>Esc</kbd> untuk keluar</td></tr><tr><td><kbd>P</kbd></td><td>Jendela presenter: slide sekarang, slide berikutnya, naskah, dan jam</td></tr><tr><td><kbd>C</kbd></td><td>Di slide Demo: buka slide tangkapan layar cadangan; tekan lagi untuk kembali</td></tr><tr><td><kbd>B</kbd></td><td>Layar hitam sementara (tekan lagi untuk kembali)</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Tab</kbd></td><td>Pindah antara presentasi dan jendela demo</td></tr></tbody></table>
+<div class="catatan">Tips: bila memakai <strong>&quot;Duplikat&quot;</strong>, jangan tekan <kbd>N</kbd> saat audiens melihat (naskah ikut tampil di proyektor). Pakai lembar cetak atau HP untuk membaca naskah, atau gunakan <strong>&quot;Perluas&quot;</strong> + <kbd>P</kbd>.</div>
+<p>Di jendela presenter (<kbd>P</kbd>), slide ikut berpindah di kedua jendela, jadi Anda bisa menekan tombol di jendela mana pun. Slide cadangan demo (11A–11C) tidak muncul pada urutan biasa; hanya terbuka lewat <kbd>C</kbd> di slide Demo.</p>
+</section>
+
+<section class="bagian" id="naskah">
+<h2>4. Naskah per slide</h2>
+<p>Durasi di kanan judul adalah target tiap slide. Bila waktu mepet, lewati bagian “Kalau ditanya” dan pakai demo versi pendek.</p>
+<article class="slide-n" id="slide-1">
+<h3><span class="no">1</span> Sekolah dan siswa, dalam satu tempat.<span class="dur">±0:40</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Selamat pagi, Bapak dan Ibu. Terima kasih sudah meluangkan waktu untuk kami. Perkenalkan, saya [sebut nama Anda], dari tim studenthub.id. Hari ini saya ingin mengenalkan studenthub.id: satu aplikasi yang membantu sekolah mengurus kehadiran siswa, rapor, tagihan SPP, dan pengumuman, di satu tempat. Siswa memakainya dari HP, sekolah memakainya dari laptop atau HP. Waktunya kira-kira dua puluh menit. Sekitar sepuluh menit saya ceritakan isinya, lalu saya tunjukkan langsung aplikasinya, lalu kita tutup dengan langkah berikutnya. Pertanyaan sangat kami tunggu. Agar runtut, boleh dicatat dulu, lalu kita bahas bersama di akhir.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>berdiri di samping layar, bukan di depannya. Tatap audiens, bukan layar. Siapkan buku catatan untuk mencatat pertanyaan.</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Sebelum masuk ke aplikasinya, mari kita mulai dari keseharian di sekolah.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-2">
+<h3><span class="no">2</span> Pagi yang sibuk di sekolah<span class="dur">±1:10</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Mari kita bayangkan pagi yang biasa di sekolah. Bel berbunyi, guru membuka buku absen dan memanggil nama satu per satu. Di akhir bulan, staf TU atau wali kelas menghitung ulang semuanya untuk rekap. Lalu ada surat izin yang terselip, siswa yang titip absen ke temannya, dan bukti transfer SPP yang dikirim lewat chat dan harus dicocokkan satu per satu. Pengumuman penting tenggelam di antara ratusan pesan grup. Datanya sebenarnya ada, tetapi tersebar: di buku, di berkas Excel, di HP masing-masing. Akibatnya, pertanyaan sederhana seperti 'hari ini siapa yang belum datang?' atau 'siapa yang belum bayar bulan ini?' butuh waktu untuk dijawab. Mungkin sebagian terasa akrab bagi Bapak dan Ibu. Kami tidak datang untuk mengubah cara kerja sekolah. Kami ingin pekerjaan yang berulang ini menjadi lebih ringan.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>jeda sebentar setelah &quot;terasa akrab&quot; — biarkan audiens mengangguk atau menanggapi. Jangan menyindir sekolah; nada empati.</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Untuk itulah studenthub.id kami buat.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-3">
+<h3><span class="no">3</span> Satu aplikasi, untuk siswa dan sekolah<span class="dur">±0:50</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Inilah studenthub.id. Satu aplikasi dengan dua sisi. Di sisi siswa, dari HP masing-masing, siswa bisa absen masuk dan pulang, mengajukan izin atau sakit, melihat rapor, melihat tagihan, dan membaca pengumuman. Di sisi sekolah, admin, staf TU, dan guru bisa memantau kehadiran hari itu, menyetujui izin, mengisi dan menerbitkan rapor, serta memeriksa pembayaran. Semua tersimpan di satu tempat dan saling terhubung. Satu hal penting: data setiap sekolah terpisah. Sekolah lain yang juga memakai studenthub.id tidak bisa melihat data sekolah Bapak dan Ibu. Sekarang mari kita lihat satu per satu, dimulai dari yang terjadi setiap pagi: absen.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>tunjuk gambar kiri saat menyebut &quot;sisi siswa&quot;, gambar kanan saat menyebut &quot;sisi sekolah&quot;.</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Ini aplikasi atau situs web?”</em> — Keduanya. Dibuka lewat browser, dan bisa dipasang di layar utama HP seperti aplikasi biasa, tanpa Play Store.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Kita mulai dari sudut pandang seorang siswa di pagi hari.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-4">
+<h3><span class="no">4</span> Siswa absen dari HP sendiri<span class="dur">±1:10</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Begini siswa absen. Siswa membuka aplikasi di HP-nya, lalu menekan tombol 'Absen masuk'. Pertama, muncul nama dan kelasnya. Siswa menekan 'Ya, ini saya', supaya tidak salah akun. Kedua, aplikasi memeriksa lokasi: apakah siswa benar-benar berada di area sekolah. Ketiga, siswa mengambil foto wajah langsung dari kamera depan. Terakhir, siswa memeriksa sekali lagi, lalu menekan 'Kirim absensi'. Selesai. Jam masuknya tercatat, tepat waktu atau terlambat. Bila terlambat, siswa boleh memilih alasannya, misalnya macet atau hujan. Sore harinya ada 'Absen pulang' dengan cara yang sama, dan jamnya diatur sekolah. Sekolah juga bisa menyalakan pengingat: siswa yang belum absen menerima notifikasi di HP beberapa menit sebelum jam masuk.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>tunjuk keempat gambar berurutan sambil menyebut langkahnya.</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Bisa absen dari laptop?”</em> — Untuk siswa, tidak. Absen hanya dari HP, karena memakai GPS dan kamera depan.</li><li><em>“Kalau siswa tidak punya HP?”</em> — Admin atau guru bisa mencatat kehadiran siswa itu secara manual, dan alasannya ikut tercatat.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Pertanyaan yang biasanya langsung muncul: bagaimana kalau ada yang titip absen?&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-5">
+<h3><span class="no">5</span> Absen jujur, titip absen sulit<span class="dur">±1:10</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Pertanyaan yang paling sering kami dengar: bagaimana dengan titip absen? Ada beberapa lapis pengaman. Pertama, pagar lokasi sekolah. Sekolah punya titik dan batas area, dan absen hanya diterima bila siswa berada di dalamnya. Kedua, foto wajah wajib, dan diambil langsung dari kamera saat itu juga. Foto dari galeri tidak bisa dipakai. Ketiga, satu akun siswa terikat pada satu HP. Bila akun itu masuk di HP lain, HP sebelumnya otomatis keluar. Kami juga ingin jujur: di browser HP, lokasi palsu tidak selalu bisa dikenali, dan tidak ada sistem yang kebal seratus persen. Tetapi titip absen jadi sulit, dan yang janggal langsung kelihatan oleh sekolah. Absen lewat browser diberi penanda, dan absen yang janggal ditandai 'Perlu ditinjau', agar admin bisa memeriksa fotonya dan memutuskan valid atau tidak. Keputusan akhir tetap di tangan sekolah.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>tunjuk pin hijau (di dalam pagar) dan pin merah (di luar pagar).</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Wajahnya dicocokkan otomatis?”</em> — Belum. HP hanya membantu memastikan ada wajah di foto, dan itu pun tidak menolak absen. Pencocokan wajah otomatis belum tersedia. Foto yang janggal diperiksa admin.</li><li><em>“Fotonya disimpan berapa lama?”</em> — 180 hari, lalu fotonya dihapus otomatis. Catatan kehadirannya tetap.</li><li><em>“Bagaimana cara sistem tahu lokasi palsu?”</em> — Jujur saja: browser HP tidak memberi tahu aplikasi bila lokasi dipalsukan, jadi tidak semuanya bisa dikenali. Perlindungannya berlapis: pagar lokasi, foto langsung dari kamera, satu akun di satu HP, dan absen yang janggal ditandai untuk ditinjau admin.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Begitu siswa absen, apa yang dilihat sekolah?&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-6">
+<h3><span class="no">6</span> Sekolah langsung tahu siapa belum datang<span class="dur">±1:10</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Begitu siswa absen, sekolah langsung bisa melihatnya. Di Beranda, admin melihat ringkasan hari ini: berapa yang hadir, terlambat, izin, sakit, alpa, dan yang belum absen. Ada juga kotak 'Perlu ditindaklanjuti'. Isinya pekerjaan yang sedang menunggu, misalnya izin yang belum disetujui atau bukti transfer yang belum diperiksa, lengkap dengan tombolnya. Di menu Kehadiran ada peta lokasi absen dan daftar siswa yang bisa disaring per kelas. Lalu bagian yang biasanya paling menyita waktu: rekap bulanan. Cukup pilih kelas dan bulan, tabelnya tersusun sendiri, lengkap dengan jumlah hadir, terlambat, izin, sakit, alpa, dan persentase kehadiran. Rekap ini bisa diunduh sebagai Excel, untuk satu kelas atau semua kelas sekaligus.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>tunjuk kotak &quot;Perlu ditindaklanjuti&quot; lalu tabel rekap.</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Bisa dicetak?”</em> — Rekap bulanan diunduh sebagai Excel, lalu bisa dicetak dari Excel.</li><li><em>“Guru bisa melihat juga?”</em> — Bisa, dengan akun guru yang dibuat admin utama sekolah.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Lalu bagaimana dengan siswa yang izin, sakit, atau tidak datang sama sekali?&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-7">
+<h3><span class="no">7</span> Izin, sakit, dan alpa tanpa kertas<span class="dur">±1:00</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Untuk izin dan sakit, siswa mengajukan langsung dari HP. Pilih izin atau sakit, isi tanggal dan alasan, lalu lampirkan foto surat bila perlu. Untuk sakit tiga hari sekolah atau lebih, foto surat wajib. Pengajuan masuk ke sekolah, lalu admin menyetujui atau menolak. Bila menolak, alasannya dikirim ke siswa. Bagaimana dengan siswa yang tidak absen dan tidak izin? Setelah hari sekolah selesai, sistem menandainya alpa secara otomatis. Siswa menerima pemberitahuan, dan bila ternyata ia sakit, ada tombol untuk langsung mengajukan izin. Admin menerima satu rekap harian. Libur nasional sudah terisi otomatis, dan sekolah bisa menambah libur sendiri, jadi tidak ada siswa yang tercatat alpa di hari libur.&quot;</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Surat dokter berbentuk PDF?”</em> — Saat ini lampiran berupa foto. Surat cukup difoto dengan HP.</li><li><em>“Bisa mengajukan untuk hari yang sudah lewat?”</em> — Bisa, sampai 7 hari ke belakang.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Data kehadiran ini juga langsung dipakai di rapor.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-8">
+<h3><span class="no">8</span> Rapor, pengumuman, dan kalender<span class="dur">±1:00</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Selain kehadiran, ada rapor, pengumuman, dan kalender. Untuk rapor, nilai diisi per kelas dan per mata pelajaran, lewat panduan langkah demi langkah. Begitu nilai satu kelas lengkap, rapor diterbitkan, dan siswa bisa membacanya dari HP. Rapor tampil rapi seperti dokumen rapor, dan bisa dicetak. Jumlah sakit, izin, dan alpa di rapor diambil langsung dari data kehadiran, jadi tidak perlu dihitung ulang. Untuk pengumuman, sekolah bisa mengirim ke semua siswa, ke satu kelas, atau ke siswa tertentu saja. Pengumuman itu masuk ke aplikasi siswa, dan muncul sebagai notifikasi di HP bila notifikasinya dinyalakan. Kalender menampilkan hari belajar dan hari libur sekolah.&quot;</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Format rapornya sesuai kurikulum kami?”</em> — Rapor berisi nilai angka, predikat, deskripsi, dan rekap ketidakhadiran. Untuk kop, tanda tangan, dan format khusus sekolah, kami perlu melihat contoh rapor sekolah dulu. Boleh kami minta contohnya untuk pertemuan berikutnya?</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Berikutnya, urusan yang sering paling merepotkan TU: SPP.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-9">
+<h3><span class="no">9</span> SPP tercatat rapi, tanpa tumpukan bukti<span class="dur">±1:00</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Lalu SPP. Admin membuat tagihan, satu per satu atau sekaligus untuk satu periode, misalnya SPP satu bulan untuk semua kelas. Siswa melihat tagihannya di HP, lengkap dengan rekening sekolah. Siswa membayar seperti biasa, transfer ke rekening sekolah, lalu mengunggah foto bukti transfernya. Admin mencocokkan dengan mutasi rekening, lalu menyetujui. Pembayaran sebagian atau cicilan boleh, dan pembayaran tunai di sekolah juga bisa dicatat. Setiap pembayaran mendapat nomor kuitansi. Perlu kami tegaskan: uang tetap langsung masuk ke rekening sekolah. studenthub.id tidak memegang uang SPP. Ada juga grafik Analitik SPP untuk melihat siapa yang menunggak, tanpa harus membuka buku kas.&quot;</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Bisa bayar lewat QRIS atau virtual account?”</em> — Belum ada pembayaran online. Siswa transfer seperti biasa lalu mengunggah buktinya, atau membayar tunai di sekolah.</li><li><em>“Siapa yang bisa mengubah rekening sekolah?”</em> — Demi keamanan, rekening SPP diatur oleh tim studenthub.id, bukan dari akun sekolah. Setiap perubahan tercatat dan admin sekolah diberi tahu.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Satu hal lagi sebelum demo: aplikasinya tampil dengan wajah sekolah Bapak dan Ibu sendiri.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-10">
+<h3><span class="no">10</span> Tampil dengan wajah sekolah sendiri<span class="dur">±0:45</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Kami ingin aplikasi ini terasa sebagai milik sekolah. Di menu Identitas sekolah, admin utama bisa memasang logo, nama, warna, bentuk tampilan, dan gaya huruf. Begitu disimpan, tampilan untuk admin dan seluruh siswa ikut berubah. Sekolah juga mendapat halaman masuk sendiri, dengan logo dan nama sekolah, di alamat studenthub.id garis miring s garis miring NPSN sekolah. Tautan ini bisa dibagikan ke siswa, sehingga yang mereka lihat pertama kali adalah wajah sekolahnya sendiri.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>tunjuk logo dan warna di gambar HP.</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Cukup penjelasannya. Sekarang izinkan saya menunjukkan aplikasinya secara langsung.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-11">
+<h3><span class="no">11</span> Mari kita lihat langsung<span class="dur">±6:30</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Yang akan saya buka ini adalah lingkungan contoh studenthub.id. Semua nama, sekolah, dan angka di dalamnya rekaan, jadi aman untuk diperagakan. Di layar nanti terlihat tulisan 'STAGING'. Itu tanda bahwa ini lingkungan contoh, bukan data sekolah sungguhan. Setelah masuk, di bagian atas juga ada pita kuning bertuliskan 'Mode demo, data contoh'; artinya sama. Apa pun yang saya klik di sini tidak mengubah data siapa pun. Saya akan memerankan dua orang. Pertama, seorang siswa bernama Alya yang belum absen. Lalu, admin sekolah yang memantau dari kantor.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>tekan <kbd>Alt</kbd> + <kbd>Tab</kbd> ke jendela browser demo, lalu ikuti <strong>Naskah demo (bagian 3)</strong>. Selesai demo, <kbd>Alt</kbd> + <kbd>Tab</kbd> kembali ke presentasi (tekan <kbd>F</kbd> bila tidak layar penuh) lalu <kbd>→</kbd> ke slide 12.</div></div>
+<div class="bag gagal"><b>Kalau demo gagal</b><div>tekan <kbd>C</kbd> → slide 11A–11C, bacakan naskahnya. Kalimat peralihan: &quot;Sepertinya koneksinya sedang kurang bersahabat. Tidak apa-apa, saya tunjukkan lewat gambar layar yang sama persis.&quot;</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Itulah sekilas aplikasinya. Sekarang soal yang paling penting bagi sekolah: data siswa.&quot;</div></div>
+</article>
+<article class="slide-n cad" id="slide-11A">
+<h3><span class="no">11A</span> Siswa absen, langkah demi langkah<span class="dur">cadangan · ±2:30</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Ini beranda Alya, seorang siswa. Di kartu 'Hari ini' terlihat jam, status 'Kamu belum absen', dan jam absen sekolahnya. Di bawahnya ada enam menu: Kehadiran, Izin &amp; sakit, Rapor, Tagihan, Kalender, dan Profil. Alya menekan 'Absen masuk'. Muncul namanya, kelasnya, dan empat angka terakhir NISN-nya. Alya menekan 'Ya, ini saya'. Lalu HP meminta izin lokasi dan kamera; keduanya wajib. Aplikasi menampilkan peta, jarak ke sekolah, dan batas area. Bila lokasinya sesuai, Alya lanjut ke foto wajah, lalu memeriksa dan mengirim. Hasilnya layar 'Absen masuk tercatat', lengkap dengan jamnya dan keterangan tepat waktu atau terlambat.&quot;</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Sekarang dari sisi sekolah.&quot; (tekan <kbd>→</kbd> ke 11B)</div></div>
+</article>
+<article class="slide-n cad" id="slide-11B">
+<h3><span class="no">11B</span> Sekolah memantau dari Beranda<span class="dur">cadangan · ±2:30</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Ini Beranda admin sekolah. Di kiri atas, kotak 'Perlu ditindaklanjuti' berisi pekerjaan yang menunggu: izin yang belum disetujui, absen yang perlu ditinjau, bukti transfer yang belum diperiksa, beserta tombolnya. Di kanan, ringkasan kehadiran hari ini. Bila menekan 'Lihat peta kehadiran', terbuka menu Kehadiran: peta lokasi absen dan daftar siswa, bisa disaring per kelas atau per status seperti terlambat dan belum absen. Tab 'Rekap bulanan' menyusun tabel satu kelas satu bulan secara otomatis, dan bisa diunduh sebagai Excel. Absen yang janggal bisa dibuka satu per satu: admin melihat foto dan lokasinya, lalu menandai valid atau tidak valid.&quot;</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Terakhir, rapor, SPP, dan identitas sekolah.&quot; (tekan <kbd>→</kbd> ke 11C)</div></div>
+</article>
+<article class="slide-n cad" id="slide-11C">
+<h3><span class="no">11C</span> Rapor, SPP, dan identitas sekolah<span class="dur">cadangan · ±1:30</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Rapor yang sudah diterbitkan bisa dibaca siswa langsung dari HP. Di menu Tagihan, admin membuka tab 'Bukti transfer', mencocokkan bukti dengan mutasi rekening, lalu menyetujui atau menolak. Dan di menu Identitas sekolah, admin utama memilih logo, warna, bentuk, dan huruf; pratinjaunya langsung terlihat sebelum disimpan. Bila nanti koneksinya sudah baik, dengan senang hati saya tunjukkan langsung di sesi tanya jawab.&quot;</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Sekarang soal yang paling penting bagi sekolah: data siswa.&quot; (tekan <kbd>→</kbd> ke slide 12)</div></div>
+</article>
+<article class="slide-n" id="slide-12">
+<h3><span class="no">12</span> Data siswa aman dan terbatas<span class="dur">±1:15</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Sekarang soal yang paling penting: data siswa. Pertama, data setiap sekolah terpisah. Akun sekolah lain tidak bisa membuka data sekolah Bapak dan Ibu. Kedua, setiap orang masuk dengan akunnya sendiri. Kata sandi awal wajib diganti saat pertama kali masuk. Kata sandi yang sudah diganti disimpan dalam bentuk teracak, sehingga tidak bisa dibaca siapa pun, termasuk tim kami. Ketiga, akses dibatasi menurut peran. Siswa hanya melihat datanya sendiri, dan mitra atau sponsor tidak pernah melihat data siswa. Keempat, foto absen disimpan 180 hari, lalu dihapus otomatis; catatan kehadirannya tetap. Kelima, perubahan penting tercatat di Riwayat aktivitas, sehingga sekolah tahu siapa mengubah apa. Koneksinya pun terenkripsi, ditandai gembok di browser.&quot;</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Datanya disimpan di mana?”</em> — Di server yang dikelola tim studenthub.id. Untuk detail teknis seperti lokasi server dan pencadangan, akan kami catat dan dijawab tim kami di pertemuan berikutnya.</li><li><em>“Siapa saja yang bisa melihat data siswa?”</em> — lihat bank tanya jawab no. 5.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Tadi di beranda siswa Bapak dan Ibu sempat melihat kartu bertuliskan 'Sponsor'. Izinkan saya menjelaskannya secara terbuka.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-13">
+<h3><span class="no">13</span> Kartu mitra: kecil dan terbuka<span class="dur">±0:45</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Di beranda siswa ada satu kartu kecil berlabel 'Sponsor', dari mitra studenthub.id. Kami ingin terbuka soal ini. Hanya ada satu tempat, yaitu di beranda siswa. Kartu ini tidak pernah muncul di halaman absen, rapor, atau tagihan. Tidak ada pop-up, tidak ada suara, dan tidak ada video. Setiap iklan ditinjau tim kami sebelum tayang. Iklan dipilih berdasarkan wilayah sekolah, bukan dari data pribadi siswa, dan mitra tidak pernah melihat nama atau data siswa. Siswa juga bisa menekan 'Kenapa ada ini?' untuk membaca penjelasan singkatnya.&quot;</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Bisa dimatikan untuk sekolah kami?”</em> — Saat ini belum ada pengaturan untuk mematikannya per sekolah. Masukan ini kami catat untuk dibahas tim kami.</li><li><em>“Iklannya seperti apa?”</em> — Contohnya promo alat tulis untuk pelajar. Semua ditinjau tim kami sebelum tayang. Kriteria detailnya akan kami catat dan dijawab tim kami.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Lalu, bagaimana kalau sekolah ingin mulai?&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-14">
+<h3><span class="no">14</span> Mulai dalam tiga langkah<span class="dur">±1:00</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Bagaimana memulainya? Langkahnya sedikit, dan setiap langkah ada panduannya. Pertama, tim kami mendaftarkan sekolah: nama, jenjang, titik lokasi dan pagar lokasinya, rekening SPP, serta akun admin utama. Kedua, admin sekolah masuk dan mengikuti kartu 'Siapkan sekolahmu' di Beranda: mengisi tahun ajaran, semester, kelas, serta jam dan hari absen. Data siswa tidak perlu diketik satu per satu. Cukup isi templat Excel, dan aplikasi memeriksanya dulu sebelum disimpan. Ketiga, siswa memasang aplikasinya. Tidak perlu Play Store: cukup pindai kode QR, buka lewat browser, lalu tambahkan ke layar utama HP. Siswa masuk dengan NISN dan kata sandi awal dari sekolah, menggantinya dengan kata sandi sendiri, dan siap absen.&quot;</div></div>
+<div class="bag tanya"><b>Kalau ditanya</b><div><ul><li><em>“Berapa lama sampai siap?”</em> — Lamanya terutama tergantung kesiapan data siswa. Jadwal tepatnya akan kami sepakati bersama di pertemuan berikutnya.</li></ul></div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>&quot;Sebelum tanya jawab, izinkan saya menutup dengan satu usulan.&quot;</div></div>
+</article>
+<article class="slide-n" id="slide-15">
+<h3><span class="no">15</span> Langkah berikutnya: kita lanjutkan bersama<span class="dur">±0:45</span></h3>
+<div class="bag katakan"><b>Katakan</b><div>&quot;Sebagai penutup, inti studenthub.id sederhana: pekerjaan harian sekolah menjadi lebih ringan, dan data sekolah tersusun rapi di satu tempat. Kami tidak meminta keputusan hari ini. Usulan kami, kita lanjutkan dengan pertemuan berikutnya bersama tim kami, untuk membahas kebutuhan sekolah dan rencana uji coba. Agar pertemuan itu lebih bermanfaat, akan sangat membantu bila kami bisa melihat contoh rapor sekolah dan jadwal jam sekolah. Alamatnya mudah diingat: studenthub.id. Kode QR di layar bisa dipindai untuk membukanya. Terima kasih banyak atas waktu dan perhatian Bapak dan Ibu. Sekarang, dengan senang hati saya menjawab pertanyaan.&quot;</div></div>
+<div class="bag lakukan"><b>Lakukan</b><div>biarkan slide ini tetap tampil selama tanya jawab. Catat setiap pertanyaan yang belum bisa dijawab. Di akhir, tanyakan: &quot;Kapan waktu yang nyaman bagi Bapak dan Ibu untuk pertemuan berikutnya?&quot; dan catat jawabannya.</div></div>
+<div class="bag jembatan"><b>Jembatan</b><div>— (masuk ke tanya jawab)</div></div>
+</article>
+</section>
+
+<section class="bagian" id="demo">
+<h2>5. Naskah demo klik per klik (±6:30)</h2>
+<h3>Pilihan perangkat</h3><p><strong>Disarankan: laptop saja, browser Chrome biasa, tanpa mode HP.</strong> Tampilan laptop sudah menampilkan semua yang perlu dilihat, dan langkah absen di mode demo bisa dijalankan dari laptop (lokasi dan akurasi GPS disimulasikan). Tidak perlu menyambungkan HP ke proyektor.</p>
+<p>Syarat laptop (diuji H-1): kamera laptop berfungsi; lokasi Windows menyala (<strong>Pengaturan → Privasi &amp; keamanan → Lokasi → Aktif</strong>); di Chrome, izin <strong>Lokasi</strong> dan <strong>Kamera</strong> untuk situs demo sudah &quot;Izinkan&quot; (otomatis tersimpan saat latihan).</p>
+<p><em>Opsional, hanya bila sudah dilatih:</em> tampilan HP di laptop — di Chrome tekan <kbd>F12</kbd>, lalu <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>, pilih perangkat (mis. &quot;Pixel 7&quot;) di bilah atas; tekan <kbd>F12</kbd> lagi untuk kembali. Jangan dicoba pertama kali di depan audiens.</p>
+<p><em>Bonus setelah sesi:</em> buka situs demo di HP Anda sendiri dan persilakan peserta mencoba tombol &quot;Siswa · Alya&quot; saat tanya jawab.</p>
+<h3>Keadaan awal</h3><ul><li>Jendela browser kedua (terpisah dari presentasi) sudah membuka <code>https://staging.studenthub.id/hub</code> di <strong>halaman masuk</strong> — terlihat formulir &quot;Senang bertemu lagi.&quot;, tombol <strong>&quot;Masuk&quot;</strong>, tulisan <strong>&quot;Pasang aplikasi di HP&quot;</strong>, bagian <strong>&quot;Coba tanpa login&quot;</strong> dengan enam kartu, dan kotak bertuliskan <strong>&quot;Kamu di STAGING — uji coba dengan data contoh.&quot;</strong> dengan tombol <strong>&quot;Kembali ke Produksi&quot;</strong>.</li><li>Bila masih masuk demo dari latihan, klik <strong>&quot;Keluar demo&quot;</strong> di pita kuning atas agar kembali ke halaman masuk.</li><li><strong>JANGAN PERNAH menekan &quot;Kembali ke Produksi&quot;</strong> (itu mengeluarkan Anda dari lingkungan contoh dan membuka situs asli tanpa demo).</li><li>Jangan mengetik NISN/kata sandi sungguhan di depan audiens.</li></ul>
+<h3>Langkah demo</h3>
+<article class="langkah">
+<h4><span class="no">D1</span> <span class="wkt">0:00–0:30</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd><kbd>Alt</kbd>+<kbd>Tab</kbd> ke jendela demo. Tunjuk kotak STAGING dan bagian &quot;Coba tanpa login&quot;.</dd>
+<dt>Yang akan terlihat</dt><dd>Halaman masuk + enam kartu: &quot;Admin sekolah · Adinda Putri&quot;, &quot;Siswa · Alya · X IPA 1 · belum absen&quot;, &quot;Siswa · Bima · X IPA 1 · sudah hadir&quot;, &quot;Siswa · Citra · XI IPS 2 · terlambat&quot;, &quot;Sponsor · PT Cahaya Ilmu Nusantara&quot;, &quot;Super admin · Pengelola platform&quot;.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Ini halaman masuk. Siswa masuk dengan NISN, admin sekolah dengan NPSN. Karena ini lingkungan contoh, ada tombol 'Coba tanpa login' untuk memerankan tokoh rekaan. Kotak bertuliskan STAGING ini penanda lingkungan contoh, jadi tidak perlu khawatir.&quot;</dd>
+<dt>Kalau macet</dt><dd>Halaman tidak terbuka: tekan <kbd>F5</kbd>. Masih gagal setelah 10 detik → kembali ke presentasi, tekan <kbd>C</kbd> (cadangan).</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D2</span> <span class="wkt">0:30–1:15</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik kartu <strong>&quot;Siswa · Alya&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Animasi logo sebentar (normal), lalu Beranda siswa: pita kuning &quot;Mode demo · data contoh&quot;, nama &quot;Alya Putri Ramadhani&quot;, kartu &quot;HARI INI&quot; dengan jam, &quot;Kamu belum absen&quot;, &quot;Absen dibuka 06:00–10:00. Tepat waktu sampai 07:15.&quot;, titik &quot;Masuk / Pulang&quot;, tombol biru <strong>&quot;Absen masuk&quot;</strong>, enam menu, bagian &quot;Dari mitra studenthub.id&quot;, &quot;Kabar terbaru&quot;.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Ini beranda Alya. Semua yang ia perlukan ada di satu layar: jam, status absen, dan satu tombol besar 'Absen masuk'. Di bawahnya enam menu: Kehadiran, Izin &amp; sakit, Rapor, Tagihan, Kalender, dan Profil.&quot; Lalu klik <strong>&quot;Kenapa ada ini?&quot;</strong> sekali: &quot;Ini kartu mitra yang nanti saya jelaskan; penjelasannya bisa dibaca siswa di sini.&quot;</dd>
+<dt>Kalau macet</dt><dd>Beranda kosong/berputar lama: tunggu 10 detik, <kbd>F5</kbd>.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D3</span> <span class="wkt">1:15–1:35</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik <strong>&quot;Absen masuk&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Layar penuh &quot;Konfirmasi akun&quot;: kartu <strong>&quot;Absen sebagai&quot;</strong> + nama, kelas, NISN tersamar; tombol <strong>&quot;Ya, ini saya&quot;</strong> dan <strong>&quot;Bukan saya&quot;</strong>; kotak biru &quot;Mode demo: area sekolah dan akurasi GPS disimulasikan di sekitarmu; absensi tidak disimpan.&quot;</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Langkah pertama: memastikan yang absen benar-benar Alya, bukan akun orang lain di HP pinjaman.&quot;</dd>
+<dt>Kalau macet</dt><dd>—</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D4</span> <span class="wkt">1:35–2:15</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik <strong>&quot;Ya, ini saya&quot;</strong>. Bila browser bertanya izin lokasi/kamera, klik <strong>&quot;Izinkan&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Judul &quot;Izinkan perangkat&quot; → setelah izin, judul <strong>&quot;Cek lokasi&quot;</strong> (1/3): peta dengan area sekolah dan posisi, kotak &quot;Jarak ke sekolah&quot;, &quot;Batas area&quot;, &quot;Akurasi GPS&quot;; muncul pesan hijau &quot;Lokasi valid (simulasi demo).&quot;</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Absen wajib memakai lokasi dan kamera. Aplikasi memeriksa apakah siswa berada di dalam pagar lokasi sekolah. Di demo ini, sekolahnya disimulasikan di dekat kita.&quot;</dd>
+<dt>Kalau macet</dt><dd>Layar tetap &quot;Nyalakan lokasi dan kamera&quot; / &quot;Coba izinkan lagi&quot;: klik ikon di kiri alamat situs → izinkan <strong>Lokasi</strong> dan <strong>Kamera</strong> → klik <strong>&quot;Coba izinkan lagi&quot;</strong>. Masih gagal → tutup (X), katakan &quot;Izin di laptop ini sedang tertutup, saya tunjukkan lewat gambar&quot;, buka presentasi, tekan <kbd>C</kbd>.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D5</span> <span class="wkt">2:15–2:45</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik <strong>&quot;Lanjut ke foto wajah&quot;</strong>, lalu <strong>&quot;Ambil foto&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Judul &quot;Foto wajah&quot; (2/3), &quot;Hadapkan wajah ke kamera&quot;, wajah Anda tampil (dari kamera laptop). Setelah foto: judul <strong>&quot;Periksa &amp; kirim&quot;</strong> (3/3), &quot;Pastikan semuanya benar&quot;, foto, jarak, Status &quot;Tepat waktu&quot; atau &quot;Terlambat&quot;. Bila lewat 07:15 muncul juga &quot;Kenapa terlambat?&quot;.</dd>
+<dt>Katakan</dt><dd class="kata">Senyum ke kamera (cairkan suasana): &quot;Fotonya diambil langsung dari kamera, tidak bisa dari galeri.&quot; Bila muncul &quot;Kenapa terlambat?&quot;: &quot;Karena sekarang sudah lewat jam masuk, siswa boleh memilih alasannya. Ini tidak wajib dan tidak menahan absen.&quot;</dd>
+<dt>Kalau macet</dt><dd>Kamera hitam/tidak muncul: tutup aplikasi lain yang memakai kamera (Zoom/Meet), lalu ulangi. Masih gagal → lewati ke D7.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D6</span> <span class="wkt">2:45–3:05</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik <strong>&quot;Kirim absensi&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Pesan merah: &quot;Mode demo: absensi tidak disimpan. Masuk dengan akun siswa dari HP untuk absen sungguhan.&quot;</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Di lingkungan contoh, absen sengaja tidak disimpan. Di HP siswa sungguhan, langkah ini berakhir dengan layar 'Absen masuk tercatat' beserta jamnya.&quot;</dd>
+<dt>Kalau macet</dt><dd>— (pesan ini memang yang diharapkan)</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D7</span> <span class="wkt">3:05–3:20</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik tombol <strong>X</strong> di kiri atas (&quot;Tutup absensi&quot;). Lalu di pita kuning atas, buka kotak pilihan peran (tertulis &quot;Siswa · Alya&quot;) dan pilih <strong>&quot;Admin sekolah&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Beranda admin: &quot;Selamat datang, Adinda&quot;, kotak <strong>&quot;Perlu ditindaklanjuti&quot;</strong>, kartu <strong>&quot;Kehadiran hari ini&quot;</strong> dengan grafik lingkaran, angka &quot;Siswa aktif&quot;, &quot;Kehadiran hari ini&quot;, &quot;SPP terkumpul&quot;, &quot;Rapor diterbitkan&quot;.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Sekarang saya berganti peran menjadi admin sekolah.&quot;</dd>
+<dt>Kalau macet</dt><dd>Kotak pilihan tidak terlihat: klik <strong>&quot;Keluar demo&quot;</strong>, lalu klik kartu <strong>&quot;Admin sekolah&quot;</strong> di halaman masuk.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D8</span> <span class="wkt">3:20–4:10</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Tunjuk &quot;Perlu ditindaklanjuti&quot; lalu klik <strong>&quot;Lihat peta kehadiran&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Menu <strong>Kehadiran</strong>, tab <strong>&quot;Peta &amp; daftar&quot;</strong>: tanggal, pilihan kelas, tombol status (Semua, Hadir, Terlambat, Izin, Sakit, Alpa, Belum absen), &quot;Peta lokasi absen&quot;, &quot;Daftar siswa&quot;.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Di Beranda, pekerjaan yang menunggu dikumpulkan di satu kotak, lengkap dengan tombolnya. Di menu Kehadiran, admin melihat siapa yang sudah absen, di mana, dan jam berapa. Bisa disaring, misalnya hanya yang belum absen.&quot; Klik tombol <strong>&quot;Belum absen&quot;</strong> untuk menyaring.</dd>
+<dt>Kalau macet</dt><dd>Peta lambat dimuat: tidak apa-apa, tunjuk &quot;Daftar siswa&quot; di kanan.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D9</span> <span class="wkt">4:10–4:50</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik tab <strong>&quot;Rekap bulanan&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Tabel satu kelas satu bulan berisi huruf H/T/I/S/A, ringkasan persentase, tombol <strong>&quot;Unduh Excel&quot;</strong> dan <strong>&quot;Unduh semua kelas&quot;</strong>.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Ini yang biasanya memakan waktu di akhir bulan. Rekapnya tersusun sendiri per kelas, dan bisa diunduh sebagai Excel.&quot;</dd>
+<dt>Kalau macet</dt><dd>—</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D10</span> <span class="wkt">4:50–5:30</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik menu <strong>&quot;Tagihan&quot;</strong> di kiri, lalu tab <strong>&quot;Bukti transfer&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Daftar bukti transfer siswa dengan statusnya.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Di sini bukti transfer SPP dari siswa terkumpul di satu daftar. Admin membukanya, mencocokkan dengan mutasi rekening, lalu menyetujui atau menolak.&quot;</dd>
+<dt>Kalau macet</dt><dd>Menu kiri tidak terlihat (layar sempit): klik <strong>&quot;Cari menu&quot;</strong> di atas, ketik &quot;Tagihan&quot;, tekan <kbd>Enter</kbd>.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D11</span> <span class="wkt">5:30–6:15</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd>Klik <strong>&quot;PENGATURAN&quot;</strong> di menu kiri untuk membukanya, lalu <strong>&quot;Identitas sekolah&quot;</strong>. Di bagian &quot;Warna&quot;, klik salah satu pilihan di <strong>&quot;Mulai dari palet&quot;</strong>.</dd>
+<dt>Yang akan terlihat</dt><dd>Editor identitas: &quot;Nama &amp; logo&quot;, &quot;Warna&quot;, &quot;Bentuk&quot;, &quot;Kepadatan&quot;, &quot;Huruf&quot;, dan panel <strong>&quot;Pratinjau&quot;</strong> yang langsung berubah warna.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Inilah tempat sekolah memasang logo dan warnanya sendiri. Pratinjaunya langsung terlihat. Di akun sungguhan, setelah disimpan, seluruh tampilan admin dan siswa ikut berubah.&quot;</dd>
+<dt>Kalau macet</dt><dd>Tidak menemukan menu: klik <strong>&quot;Cari menu&quot;</strong>, ketik &quot;Identitas&quot;, <kbd>Enter</kbd>.</dd>
+</dl></article>
+<article class="langkah">
+<h4><span class="no">D12</span> <span class="wkt">6:15–6:30</span></h4>
+<dl>
+<dt>Klik / lakukan</dt><dd><kbd>Alt</kbd>+<kbd>Tab</kbd> kembali ke presentasi; tekan <kbd>F</kbd> bila tidak layar penuh; tekan <kbd>→</kbd> ke slide 12.</dd>
+<dt>Yang akan terlihat</dt><dd>Slide 12 &quot;Data siswa aman dan terbatas&quot;.</dd>
+<dt>Katakan</dt><dd class="kata">&quot;Itulah sekilas aplikasinya.&quot;</dd>
+<dt>Kalau macet</dt><dd>—</dd>
+</dl></article>
+<h3>Demo versi pendek (±4 menit)</h3><p>D1 → D2 → D3 → D4 → D6 (lewati foto: dari &quot;Cek lokasi&quot; langsung jelaskan &quot;lalu foto wajah dan kirim&quot;) → D7 → D8 → D12.</p>
+<h3>Kalimat aman saat demo tersendat</h3><ul><li>&quot;Koneksinya sedang lambat. Sambil menunggu, saya jelaskan dulu…&quot; (jelaskan langkah berikutnya secara lisan, tunggu paling lama 10 detik).</li><li>&quot;Sepertinya koneksinya kurang bersahabat. Saya tunjukkan lewat gambar layar yang sama persis.&quot; → kembali ke presentasi, <kbd>C</kbd>.</li><li>Jangan meminta maaf berulang kali, jangan mencoba memperbaiki pengaturan teknis di depan audiens lebih dari 30 detik.</li></ul>
+</section>
+
+<section class="bagian" id="tanya">
+<h2>6. Bank tanya jawab</h2>
+<p>Tiga kalimat aman yang dihafal:</p>
+<ol><li><strong>Biaya:</strong> &quot;Skema kerja sama akan dibahas di pertemuan lanjutan bersama tim kami.&quot;</li><li><strong>Tidak tahu / di luar wewenang:</strong> &quot;Pertanyaan yang bagus. Akan kami catat dan jawab tim kami di pertemuan berikutnya.&quot;</li><li><strong>Fitur belum ada:</strong> &quot;Saat ini belum tersedia. Masukan ini kami catat untuk tim kami.&quot;</li></ol>
+<p>Selalu tulis pertanyaan yang dijawab dengan kalimat 2 atau 3 di buku catatan, beserta nama penanyanya.</p><h3>Biaya &amp; kerja sama</h3><div class="qa"><div class="q"><span class="no">1</span>Berapa biayanya? Ada biaya bulanan?</div><div class="a"><p>&quot;Skema kerja sama akan dibahas di pertemuan lanjutan bersama tim kami, menyesuaikan kebutuhan sekolah. Hari ini kami ingin memastikan dulu aplikasinya cocok untuk sekolah Bapak dan Ibu.&quot; <em>(Jangan menyebut angka, &quot;gratis&quot;, diskon, atau perkiraan apa pun.)</em></p></div></div><div class="qa"><div class="q"><span class="no">2</span>Karena ada iklan, berarti gratis?</div><div class="a"><p>&quot;Itu juga bagian dari skema kerja sama yang dibahas tim kami di pertemuan berikutnya. Yang bisa saya pastikan: kartu mitra hanya satu di beranda siswa, dan tidak pernah muncul di absen, rapor, atau tagihan.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">3</span>Bisa dicoba dulu?</div><div class="a"><p>&quot;Bisa. Lingkungan contoh yang tadi saya tunjukkan bisa dicoba. Uji coba di sekolah dengan data sungguhan kita rencanakan bersama di pertemuan lanjutan. Akan kami catat.&quot;</p></div></div>
+<h3>Data &amp; keamanan</h3><div class="qa"><div class="q"><span class="no">4</span>Data siswa disimpan di mana? Aman?</div><div class="a"><p>&quot;Data disimpan di server yang dikelola tim studenthub.id, dengan koneksi terenkripsi dan akses berkata sandi. Data setiap sekolah terpisah. Untuk detail teknis seperti lokasi server dan pencadangan, akan kami catat dan dijawab tim kami di pertemuan berikutnya.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">5</span>Siapa saja yang bisa melihat data siswa?</div><div class="a"><p>&quot;Admin dan guru sekolah ini yang punya akun. Siswa hanya melihat datanya sendiri. Sekolah lain tidak bisa. Mitra atau sponsor tidak pernah melihat data siswa. Tim pengelola studenthub.id punya akses untuk keperluan dukungan, dan perubahan penting tercatat di Riwayat aktivitas.&quot;</p><p><em>Bila ditanya lanjut soal dinas:</em> &quot;Ada jenis akun pemantauan untuk pemerintah daerah yang sifatnya hanya membaca, tanpa akses ke foto absen dan bukti bayar. Ketentuan pemberiannya akan kami catat dan dijelaskan tim kami.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">6</span>Foto wajah siswa untuk apa? Disimpan berapa lama?</div><div class="a"><p>&quot;Hanya sebagai bukti kehadiran. Foto bisa dilihat siswa itu sendiri dan admin sekolahnya. Foto dihapus otomatis setelah 180 hari; catatan kehadirannya tetap.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">7</span>Apakah wajah dicocokkan otomatis (pengenal wajah)?</div><div class="a"><p>&quot;Belum. Saat ini HP hanya membantu memastikan ada wajah di foto, dan itu pun tidak menolak absen. Pencocokan wajah otomatis belum tersedia. Foto yang janggal diperiksa admin.&quot;</p></div></div>
+<h3>Absen &amp; perangkat</h3><div class="qa"><div class="q"><span class="no">8</span>Bisa diakali dengan GPS palsu atau titip absen?</div><div class="a"><p>&quot;Tidak ada sistem yang kebal 100%, dan di browser HP lokasi palsu tidak selalu bisa dikenali. Tetapi ada beberapa lapis: pagar lokasi, foto wajah yang harus diambil langsung dari kamera, dan satu akun siswa terikat pada satu HP. Absen lewat browser diberi penanda, dan yang janggal masuk daftar 'Perlu ditinjau' untuk diperiksa admin. Titip absen jadi sulit dan yang janggal langsung kelihatan oleh sekolah.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">9</span>Butuh internet?</div><div class="a"><p>&quot;Ya. Absen perlu internet, karena waktu dan lokasi diperiksa langsung saat itu juga. Absen tanpa internet belum tersedia.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">10</span>Sinyal di sekolah kami lemah.</div><div class="a"><p>&quot;Jam absen bisa diatur cukup lebar, misalnya mulai pukul enam sampai sepuluh, sehingga siswa bisa mencoba lagi. Aplikasi memeriksa lokasi dulu sebelum foto, jadi siswa langsung tahu. Bila GPS kurang akurat, aplikasi menyarankan pindah ke tempat terbuka. Bila benar-benar tidak bisa, admin dapat mencatat kehadiran siswa secara manual dengan alasan. Kondisi sinyal di sini sebaiknya kita cek bersama saat uji coba.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">11</span>Ada siswa yang tidak punya HP.</div><div class="a"><p>&quot;Absen mandiri memang butuh HP. Untuk siswa tanpa HP, admin atau guru bisa mencatat kehadirannya secara manual, dan alasannya tercatat. Meminjam HP teman tidak kami sarankan, karena akun pemilik HP itu akan keluar dan absennya ditandai untuk ditinjau. Bila jumlahnya banyak, akan kami catat untuk dicarikan cara terbaik bersama tim kami.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">12</span>HP siswa banyak yang jadul.</div><div class="a"><p>&quot;Yang dibutuhkan HP Android atau iPhone dengan kamera depan, GPS, dan browser Chrome atau Safari yang masih diperbarui. Tidak perlu memasang aplikasi besar. Untuk notifikasi di iPhone, perlu iOS 16.4 ke atas. Sebaiknya saat uji coba kita coba di beberapa HP siswa.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">13</span>Perlu instal dari Play Store?</div><div class="a"><p>&quot;Tidak. Aplikasi dipasang langsung dari browser, lewat halaman studenthub.id/pasang atau kode QR. Di Android cukup ketuk Pasang; di iPhone lewat tombol Bagikan, lalu Tambah ke Layar Utama. Tidak ada berkas APK yang perlu diunduh.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">14</span>Bisa absen dari laptop atau komputer?</div><div class="a"><p>&quot;Untuk siswa, tidak. Absen hanya dari HP karena memakai GPS dan kamera depan. Admin dan guru bisa memakai laptop atau HP.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">15</span>Satu HP dipakai bergantian, misalnya kakak-adik?</div><div class="a"><p>&quot;Satu akun siswa aktif di satu HP. Bila dua siswa absen dari HP yang sama, absennya tetap tercatat, tetapi dapat ditandai agar diperiksa admin.&quot;</p></div></div>
+<h3>Persiapan, guru, orang tua</h3><div class="qa"><div class="q"><span class="no">16</span>Berapa lama persiapannya?</div><div class="a"><p>&quot;Langkahnya sedikit dan berpanduan: tim kami mendaftarkan sekolah, lalu admin mengisi tahun ajaran, kelas, jam absen, dan mengimpor data siswa dari Excel. Lamanya terutama tergantung kesiapan data siswa. Jadwal tepatnya akan kami sepakati bersama di pertemuan berikutnya.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">17</span>Ada pelatihan atau pendampingan?</div><div class="a"><p>&quot;Ada panduan tertulis bergambar untuk admin, guru, dan siswa, dan setiap langkah di aplikasi punya penjelasan singkat. Untuk bentuk pelatihan atau pendampingan, akan kami catat dan dijawab tim kami di pertemuan berikutnya.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">18</span>Data siswa kami ada di Excel. Harus diketik ulang?</div><div class="a"><p>&quot;Tidak. Data siswa bisa diimpor dari Excel memakai templat kami, sampai 1.000 baris per berkas. Aplikasi memeriksa dulu dan menunjukkan baris yang perlu diperbaiki sebelum menyimpan. Untuk riwayat lama seperti nilai atau absen tahun lalu, akan kami catat dan dijawab tim kami.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">19</span>Bagaimana dengan guru dan wali kelas?</div><div class="a"><p>&quot;Setiap guru bisa punya akun sendiri, dibuat oleh admin utama sekolah di menu Admin &amp; guru, jadi tidak perlu berbagi akun. Saat ini akun guru setara akun admin sekolah; hak aksesnya bisa dipersempit lewat pengaturan peran yang disiapkan tim kami. Pembatasan per kelas, misalnya wali kelas hanya melihat kelasnya, belum tersedia. Masukan ini kami catat.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">20</span>Orang tua bisa memantau? Ada notifikasi WhatsApp ke orang tua?</div><div class="a"><p>&quot;Saat ini belum ada akun khusus orang tua, dan belum ada pengiriman WhatsApp atau SMS. Data kontak orang tua dan wali tersimpan di data siswa. Masukan ini kami catat untuk dibahas tim kami.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">21</span>Format rapor sesuai kurikulum kami?</div><div class="a"><p>&quot;Rapor berisi nilai angka 0 sampai 100, predikat, deskripsi, dan rekap ketidakhadiran, dan tampil sebagai dokumen rapor yang bisa dicetak. Untuk kop, tanda tangan, dan format khusus sekolah, kami perlu melihat contoh rapor sekolah dulu. Boleh kami minta contohnya untuk pertemuan berikutnya?&quot;</p></div></div><div class="qa"><div class="q"><span class="no">22</span>Terhubung dengan Dapodik atau e-Rapor?</div><div class="a"><p>&quot;Saat ini belum terhubung. Data siswa diisi lewat impor Excel. Akan kami catat.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">23</span>Kenaikan kelas tiap tahun bagaimana?</div><div class="a"><p>&quot;Saat ini pindah kelas dilakukan per siswa. Kenaikan kelas sekaligus untuk satu angkatan belum tersedia. Akan kami catat dan dijawab tim kami.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">24</span>Bisa untuk SD, SMP, SMK, atau madrasah?</div><div class="a"><p>&quot;Bisa. Jenjang yang tersedia: SD, MI, SMP, MTs, SMA, MA, SMK, dan MAK.&quot;</p></div></div>
+<h3>SPP &amp; lain-lain</h3><div class="qa"><div class="q"><span class="no">25</span>Bisa bayar SPP online (QRIS, virtual account)?</div><div class="a"><p>&quot;Belum ada pembayaran online. Siswa transfer ke rekening sekolah seperti biasa, lalu mengunggah foto buktinya, dan admin memverifikasi. Tunai di sekolah juga bisa dicatat, dan cicilan boleh.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">26</span>Siapa yang bisa mengubah rekening sekolah?</div><div class="a"><p>&quot;Demi keamanan, rekening SPP dan titik lokasi sekolah diatur oleh tim studenthub.id, bukan dari akun sekolah. Setiap perubahan tercatat, admin sekolah diberi tahu, dan siswa melihat tanda bila rekening baru saja berubah.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">27</span>Iklan bisa dimatikan? Iklannya seperti apa?</div><div class="a"><p>&quot;Hanya satu kartu mitra di beranda siswa, ditinjau tim kami sebelum tayang, dan tidak pernah di absen, rapor, atau tagihan. Saat ini belum ada pengaturan untuk mematikannya per sekolah. Untuk kriteria mitra, akan kami catat dan dijawab tim kami.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">28</span>Kalau siswa lupa kata sandi?</div><div class="a"><p>&quot;Siswa meminta admin sekolah mengatur ulang kata sandinya, cukup beberapa klik. Setelah diatur ulang, siswa wajib menggantinya lagi saat masuk. Bila admin utama yang lupa, tim studenthub.id yang membantu.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">29</span>Siswa yang lulus atau pindah?</div><div class="a"><p>&quot;Status siswa bisa diubah menjadi lulus, pindah, atau nonaktif. Riwayatnya tetap tersimpan.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">30</span>Laporan untuk yayasan atau dinas?</div><div class="a"><p>&quot;Rekap kehadiran bulanan bisa diunduh sebagai Excel, dan ada grafik Analitik SPP. Akun yayasan yang memantau beberapa sekolah sekaligus belum tersedia. Akan kami catat.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">31</span>Kalau aplikasinya bermasalah, kami menghubungi siapa?</div><div class="a"><p>&quot;Tim studenthub.id. Jalur dukungan dan kontaknya akan kami sampaikan di pertemuan berikutnya.&quot;</p></div></div><div class="qa"><div class="q"><span class="no">32</span>Kapan bisa mulai dipakai?</div><div class="a"><p>&quot;Itu yang ingin kami bahas di pertemuan berikutnya, setelah kami memahami kebutuhan dan kesiapan data sekolah.&quot;</p></div></div>
+</section>
+
+<section class="bagian" id="jangan">
+<h2>7. Jangan dijanjikan / jangan dikatakan</h2>
+<p><strong>Harga &amp; komitmen</strong></p>
+<ul><li>Harga, biaya, tarif, &quot;gratis&quot;, diskon, masa uji coba gratis, atau perkiraan angka apa pun.</li><li>Tanggal mulai/go-live, &quot;siap dalam X hari&quot;, jadwal fitur baru, atau isi rencana pengembangan internal.</li><li>Nama/nomor/email orang tertentu di slide (keputusan pemilik). Kontak disampaikan tim di pertemuan berikutnya.</li><li>Janji atas nama tim (pelatihan, pendampingan, SLA, kustomisasi) — pakai kalimat aman.</li></ul>
+<p><strong>Fitur yang BELUM ada (jangan diklaim, jangan disiratkan)</strong></p>
+<ul><li>Pencocokan wajah otomatis / &quot;AI pengenal wajah&quot; (yang ada hanya deteksi ada-wajah di HP, opsional).</li><li>Peran guru/wali kelas yang dibatasi per kelas (sekarang akun guru = akun admin tambahan).</li><li>Akun orang tua; notifikasi WhatsApp, SMS, atau email.</li><li>Pembayaran online (QRIS, virtual account, e-wallet, kartu); denda keterlambatan SPP.</li><li>Absen tanpa internet; absen siswa dari laptop/komputer.</li><li>Aplikasi di Play Store/App Store atau berkas APK (keputusan: dipasang lewat browser saja).</li><li>Lampiran PDF (sekarang hanya foto).</li><li>Kenaikan kelas massal; integrasi Dapodik/e-Rapor; akun yayasan multi-sekolah; mematikan kartu mitra per sekolah; lupa kata sandi mandiri lewat email/OTP; mode gelap; pengumuman terjadwal; ekspor rekap PDF.</li><li>Format rapor &quot;sudah persis sesuai sekolah Anda&quot; (harus dibahas dengan contoh rapor).</li></ul>
+<p><strong>Klaim berlebihan</strong></p>
+<ul><li>&quot;100% anti curang&quot;, &quot;GPS palsu pasti ketahuan&quot;, &quot;mustahil titip absen&quot;.</li><li>&quot;Datanya disimpan di Indonesia&quot;, &quot;server bersertifikat …&quot;, &quot;dicadangkan di tempat lain&quot; — detail server dijawab tim.</li><li>&quot;Paling murah/paling lengkap/satu-satunya&quot;, membandingkan atau menjelekkan aplikasi lain.</li><li>&quot;Absen cuma 10 detik&quot; atau angka kecepatan/kuota data apa pun.</li><li>&quot;Sudah dipakai sekian sekolah&quot; atau nama sekolah lain.</li></ul>
+<p><strong>Hal teknis yang tidak dibuka di depan umum</strong></p>
+<ul><li>Kata sandi awal bawaan siswa (sebut saja &quot;kata sandi awal dari sekolah&quot;).</li><li>Rincian cara sistem mendeteksi kecurangan (ambang, tanda-tanda), alamat server, akun uji.</li><li>Jangan menekan &quot;Kembali ke Produksi&quot; dan jangan masuk dengan akun sungguhan saat demo.</li></ul>
+</section>
+
+<section class="bagian" id="glosarium">
+<h2>8. Glosarium untuk penyaji</h2>
+<table><thead><tr><th>Istilah</th><th>Artinya</th></tr></thead><tbody><tr><td>Pagar lokasi (geofence)</td><td>Titik sekolah + batas jarak di sekelilingnya. Absen hanya diterima di dalam batas ini. Diatur tim studenthub.id.</td></tr><tr><td>Staging (lingkungan contoh)</td><td>Versi studenthub.id berisi data rekaan untuk demo. Bukan data sekolah sungguhan.</td></tr><tr><td>Mode demo / persona</td><td>Masuk tanpa kata sandi sebagai tokoh rekaan (Alya, Adinda, dll.). Tidak ada yang tersimpan.</td></tr><tr><td>Produksi</td><td>Situs asli <code>studenthub.id</code> yang dipakai sekolah sungguhan. Tidak punya tombol demo.</td></tr><tr><td>Aplikasi lewat browser (PWA)</td><td>Aplikasi yang dipasang dari Chrome/Safari ke layar utama HP, tanpa Play Store.</td></tr><tr><td>Notifikasi HP</td><td>Pemberitahuan yang muncul di HP walau aplikasi tertutup, setelah pengguna menekan &quot;Aktifkan&quot;.</td></tr><tr><td>NISN</td><td>Nomor induk siswa nasional, 10 angka. Dipakai siswa untuk masuk.</td></tr><tr><td>NPSN</td><td>Nomor pokok sekolah nasional, 8 angka. Dipakai admin utama untuk masuk.</td></tr><tr><td>Admin utama</td><td>Akun utama sekolah (masuk dengan NPSN). Membuat akun guru dan mengatur identitas sekolah.</td></tr><tr><td>Akun guru (admin tambahan)</td><td>Akun pribadi guru/wali kelas, dibuat admin utama, masuk dengan email.</td></tr><tr><td>Tim studenthub.id (super admin)</td><td>Tim pengelola: mendaftarkan sekolah, mengatur lokasi dan rekening, meninjau iklan.</td></tr><tr><td>Alpa otomatis</td><td>Siswa yang tidak absen dan tidak izin ditandai alpa setelah hari sekolah selesai.</td></tr><tr><td>Perlu ditinjau</td><td>Tanda pada absen yang janggal, agar admin memeriksa foto dan lokasinya.</td></tr><tr><td>Impor Excel / templat</td><td>Memasukkan banyak data siswa sekaligus dari berkas Excel berformat tetap.</td></tr><tr><td>Kartu mitra (Sponsor)</td><td>Satu kartu iklan kecil di beranda siswa, ditinjau tim sebelum tayang.</td></tr></tbody></table>
+</section>
+
+<footer class="tanpa-cetak">Berkas ini tidak untuk dibagikan ke audiens. <a href="presentasi.html">Buka presentasi</a> · <a href="presentasi-offline.html" download>Unduh versi tanpa internet</a></footer>
+</div>
+</body>
+</html>

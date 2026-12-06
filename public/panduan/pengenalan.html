@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Konsep dasar studenthub.id: sekolah, peran, perangkat, istilah penting, dan fitur yang belum tersedia.">
+<title>Mengenal studenthub.id — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Mengenal studenthub.id</li></ol></nav>
+      <h1>Mengenal studenthub.id</h1>
+      <p class="lead">Halaman ini untuk siapa pun yang baru memakai studenthub.id. Setelah membacanya, Anda paham peran yang ada, perangkat yang didukung, dan arti istilah yang sering muncul.</p>
+
+      <h2 id="apa-itu">Apa itu studenthub.id</h2>
+      <p>studenthub.id adalah platform manajemen sekolah berbasis web. Fungsi intinya: kehadiran siswa (absen masuk dan pulang dari HP dengan lokasi dan foto wajah), izin dan sakit, rapor, tagihan SPP, pengumuman, serta kalender dan hari libur. Di beranda siswa juga ada satu slot kecil untuk mitra sponsor.</p>
+      <p>Aplikasi berbahasa Indonesia. Zona waktu diatur per sekolah: WIB, WITA, atau WIT.</p>
+
+      <h2 id="sekolah-dan-data">Sekolah dan data terpisah</h2>
+      <p>Satu platform melayani banyak sekolah. Data tiap sekolah terpisah: admin sekolah A tidak bisa melihat siswa sekolah B. Tiap sekolah punya identitas sendiri (nama, logo, warna) dan halaman masuk sendiri di <code>/s/NPSN</code>.</p>
+      <div class="callout info"><strong class="callout-judul">Semua akun dibuat oleh admin</strong><p>Tidak ada pendaftaran mandiri. Sekolah didaftarkan oleh tim studenthub.id, siswa dibuat oleh admin sekolah.</p></div>
+
+      <h2 id="peran">Peran di aplikasi</h2>
+      <p>Ada lima jenis akun.</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Peran</th><th>Siapa</th><th>Masuk dengan</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Siswa</strong></td><td>Murid sekolah</td><td>NISN (10 digit)</td></tr>
+          <tr><td><strong>Admin sekolah</strong> (admin utama)</td><td>Pengelola sekolah</td><td>NPSN (8 digit)</td></tr>
+          <tr><td><strong>Admin sekolah</strong> (admin tambahan)</td><td>Guru atau wali kelas</td><td>Email</td></tr>
+          <tr><td><strong>Sponsor</strong></td><td>Perusahaan mitra pemasang kampanye</td><td>Email</td></tr>
+          <tr><td><strong>Super admin</strong></td><td>Pengelola platform (tim studenthub.id)</td><td>Email</td></tr>
+          <tr><td><strong>Admin Pemda</strong></td><td>Pemerintah daerah, hanya memantau</td><td>Email</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout penting"><strong class="callout-judul">Tidak ada akun Guru terpisah</strong><p>Guru dan wali kelas memakai akun admin sekolah tambahan milik masing-masing. Jangan berbagi satu akun. Akun ini punya hak yang sama dengan admin sekolah dan belum dibatasi per kelas. Lihat <a href="admin-sekolah.html#admin-guru">Admin &amp; guru</a>.</p></div>
+      <p>Orang tua atau wali tidak punya akun. Data orang tua hanya disimpan sebagai kontak pada profil siswa.</p>
+      <p>Selain jenis akun, ada <em>peran akses</em> yang bisa mempersempit menu dan hak sebuah akun. Peran akses diatur oleh super admin. Karena itu dua akun dengan jenis sama bisa melihat menu yang berbeda.</p>
+
+      <h2 id="perangkat">Perangkat yang didukung</h2>
+      <ul>
+        <li><strong>HP Android</strong> (Chrome) dan <strong>iPhone</strong> (Safari): untuk absen dan pemakaian harian siswa.</li>
+        <li><strong>Komputer atau laptop</strong>: nyaman untuk admin sekolah, super admin, sponsor, dan Admin Pemda. Absen siswa tidak bisa dilakukan dari komputer.</li>
+        <li>Aplikasi dapat dipasang di layar utama HP tanpa Play Store atau App Store. Lihat <a href="aplikasi-hp.html">Pasang di HP</a>.</li>
+      </ul>
+
+      <h2 id="istilah">Istilah penting</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Istilah</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td>NISN</td><td>Nomor Induk Siswa Nasional, 10 digit. ID masuk siswa.</td></tr>
+          <tr><td>NIS</td><td>Nomor induk siswa di sekolah.</td></tr>
+          <tr><td>NPSN</td><td>Nomor Pokok Sekolah Nasional, 8 digit. ID masuk admin utama sekolah.</td></tr>
+          <tr><td>Admin utama</td><td>Admin sekolah yang masuk dengan NPSN. Hanya dia yang mengatur admin tambahan dan identitas sekolah.</td></tr>
+          <tr><td>Admin tambahan (guru)</td><td>Akun admin sekolah lain, masuk dengan email.</td></tr>
+          <tr><td>Sekolah terpilih</td><td>Sekolah yang sedang dibuka oleh super admin atau Admin Pemda lewat tombol <strong>Pilih sekolah</strong>.</td></tr>
+          <tr><td>Kehadiran</td><td>Modul absensi. Aksinya disebut <strong>Absen masuk</strong> dan <strong>Absen pulang</strong>.</td></tr>
+          <tr><td>Alpa</td><td>Status tidak hadir tanpa izin yang disetujui.</td></tr>
+          <tr><td>Area sekolah</td><td>Lingkaran di sekitar titik sekolah tempat siswa boleh absen (radius area absen).</td></tr>
+          <tr><td>Foto wajah</td><td>Foto selfie saat absen.</td></tr>
+          <tr><td>Perlu ditinjau</td><td>Catatan absen yang memiliki tanda mencurigakan dan belum diperiksa admin.</td></tr>
+          <tr><td>SPP</td><td>Sumbangan pembinaan pendidikan, yaitu tagihan bulanan sekolah.</td></tr>
+          <tr><td>KKM</td><td>Kriteria ketuntasan minimal untuk nilai mapel.</td></tr>
+          <tr><td>Pemda</td><td>Pemerintah daerah.</td></tr>
+          <tr><td>PWA</td><td>Aplikasi web yang dipasang di layar utama HP.</td></tr>
+          <tr><td>Top-up</td><td>Isi saldo sponsor.</td></tr>
+          <tr><td>Panduan (wizard)</td><td>Layar langkah demi langkah untuk pekerjaan besar, misalnya impor siswa.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="belum-tersedia">Yang belum tersedia saat ini</h2>
+      <p>Agar tidak menunggu fitur yang belum ada, berikut hal yang belum tersedia saat ini.</p>
+      <ul>
+        <li>Pembayaran SPP online (QRIS, virtual account). Pembayaran lewat transfer manual dan unggah bukti.</li>
+        <li>Aplikasi di Play Store atau App Store. Pakai versi yang dipasang dari browser.</li>
+        <li>Pencocokan wajah dengan foto terdaftar. Foto ditinjau manual oleh admin.</li>
+        <li>Akun orang tua dan peran guru khusus per kelas.</li>
+        <li>Lupa kata sandi mandiri. Kata sandi direset oleh admin.</li>
+        <li>Kirim email, WhatsApp, atau SMS. Kabar dikirim lewat notifikasi di aplikasi dan notifikasi HP.</li>
+        <li>Kenaikan kelas massal, pengumuman terjadwal, dan ekspor PDF rekap kehadiran.</li>
+        <li>Absen tanpa internet dan mode gelap.</li>
+      </ul>
+
+      <h2 id="terkait">Lanjut membaca</h2>
+      <ul>
+        <li><a href="masuk-akun.html">Masuk &amp; keamanan akun</a></li>
+        <li><a href="aplikasi-hp.html">Pasang di HP &amp; notifikasi</a></li>
+        <li><a href="admin-sekolah.html">Persiapan sekolah</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

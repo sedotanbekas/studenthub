@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cara masuk ke studenthub.id per peran, ganti kata sandi pertama, aturan kata sandi, lupa kata sandi, dan riwayat masuk.">
+<title>Masuk & keamanan akun — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <button class="menu-tombol" id="tombol-menu" type="button" aria-expanded="false" aria-controls="nav-situs">Menu</button>
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<div class="tata">
+  <aside class="sidebar"><nav id="nav-situs" aria-label="Daftar isi panduan"><a href="index.html">Daftar isi panduan</a></nav></aside>
+  <main class="isi" id="isi">
+    <article class="artikel">
+      <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Masuk & keamanan akun</li></ol></nav>
+      <h1>Masuk &amp; keamanan akun</h1>
+      <p class="lead">Halaman ini untuk semua pengguna. Anda akan tahu cara masuk dengan ID yang benar, mengganti kata sandi awal, dan apa yang dilakukan bila lupa kata sandi.</p>
+
+      <h2 id="id-masuk">ID masuk per peran</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Peran</th><th>ID masuk</th></tr></thead>
+        <tbody>
+          <tr><td>Siswa</td><td>NISN, 10 digit</td></tr>
+          <tr><td>Admin utama sekolah</td><td>NPSN, 8 digit</td></tr>
+          <tr><td>Admin tambahan (guru), sponsor, super admin, Admin Pemda</td><td>Email</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout info"><strong class="callout-judul">Sekolah tanpa NPSN</strong><p>Admin utama sekolah yang belum punya NPSN masuk dengan email.</p></div>
+
+      <h2 id="cara-masuk">Cara masuk</h2>
+      <ol class="langkah">
+        <li><strong>Buka studenthub.id</strong>Atau buka halaman masuk sekolah Anda (lihat bagian berikutnya).</li>
+        <li><strong>Isi kolom NISN, NPSN, atau email</strong>Aplikasi memberi petunjuk saat Anda mengetik: 10 digit dibaca sebagai NISN, 8 digit sebagai NPSN, dan teks ber-@ sebagai email. Spasi, titik, dan tanda hubung pada angka dibuang otomatis.</li>
+        <li><strong>Isi kolom Kata sandi</strong>Lalu tekan <strong>Masuk</strong>.</li>
+      </ol>
+      <p>Bila ID atau kata sandi salah, muncul pesan <em>NISN/NPSN/email atau kata sandi salah.</em> Pesan ini sengaja sama untuk semua kasus.</p>
+
+      <h2 id="halaman-sekolah">Halaman masuk sekolah</h2>
+      <p>Setiap sekolah punya alamat masuk sendiri: <code>studenthub.id/s/NPSN</code>, misalnya <code>/s/12345678</code>. Halaman ini menampilkan logo, nama, dan tagline sekolah. Formulirnya sama dengan halaman masuk umum.</p>
+      <ul>
+        <li>Admin sekolah membagikan tautannya dari menu <strong>Identitas sekolah</strong>, kartu <strong>Halaman masuk sekolah</strong>, tombol <strong>Salin tautan</strong>.</li>
+        <li>Saat keluar, Anda kembali ke halaman masuk sekolah itu.</li>
+        <li>Bila NPSN tidak dikenal, yang tampil adalah halaman tidak ditemukan.</li>
+      </ul>
+      <figure class="gambar hp">
+        <img src="gambar/masuk-sekolah-hp.webp" alt="Halaman masuk sekolah di HP dengan logo, nama sekolah, dan formulir masuk" loading="lazy">
+        <figcaption>Halaman masuk sekolah di <code>/s/NPSN</code>. Contoh sekolah fiktif.</figcaption>
+      </figure>
+
+      <h2 id="ganti-password-pertama">Ganti kata sandi saat masuk pertama</h2>
+      <p>Kata sandi awal dari sekolah hanya untuk masuk pertama. Setelah masuk, aplikasi langsung membuka menu <strong>Keamanan akun</strong> dan menu lain terkunci sampai kata sandi diganti.</p>
+      <div class="callout penting"><strong class="callout-judul">Batas waktu 14 hari</strong><p>Kata sandi awal dan kata sandi sementara hasil reset berlaku 14 hari. Lewat dari itu, login ditolak sampai admin mereset lagi.</p></div>
+      <ol class="langkah">
+        <li><strong>Masuk dengan kata sandi awal</strong>Minta kata sandi awal ke admin sekolah.</li>
+        <li><strong>Isi kata sandi baru</strong>Ikuti aturan di bawah.</li>
+        <li><strong>Tekan Simpan kata sandi baru</strong>Isi <strong>Kata sandi awal</strong>, <strong>Kata sandi baru</strong>, dan <strong>Ulangi kata sandi baru</strong> lebih dulu. Setelah itu menu lain terbuka dan sesi di perangkat lain otomatis dikeluarkan.</li>
+      </ol>
+
+      <h2 id="aturan-password">Aturan kata sandi</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Aturan</th><th>Pesan di aplikasi</th></tr></thead>
+        <tbody>
+          <tr><td>Panjang minimal 8 karakter</td><td>Kata sandi minimal 8 karakter.</td></tr>
+          <tr><td>Mengandung huruf</td><td>Kata sandi harus memuat huruf.</td></tr>
+          <tr><td>Mengandung angka</td><td>Kata sandi harus memuat angka.</td></tr>
+          <tr><td>Tidak memuat NISN, NIS, email, atau tanggal lahir</td><td>Kata sandi tidak boleh memuat NISN, NIS, email, atau tanggal lahir.</td></tr>
+          <tr><td>Bukan kata umum</td><td>Kata sandi terlalu umum.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout tips"><strong class="callout-judul">Tips</strong><p>Pakai kalimat pendek yang mudah Anda ingat, campur huruf dan angka, dan jangan memakai tanggal lahir.</p></div>
+
+      <h2 id="lupa-password">Lupa kata sandi</h2>
+      <p>Belum ada fitur lupa kata sandi mandiri. Kata sandi direset oleh orang lain, dan kata sandi sementara baru tampil <strong>satu kali</strong>.</p>
+      <div class="tabel"><table>
+        <thead><tr><th>Yang lupa</th><th>Yang mereset</th><th>Caranya</th></tr></thead>
+        <tbody>
+          <tr><td>Siswa</td><td>Admin sekolah</td><td>Detail siswa, tombol <strong>Reset kata sandi</strong></td></tr>
+          <tr><td>Admin tambahan (guru)</td><td>Admin utama</td><td><strong>Admin &amp; guru</strong>, detail akun, <strong>Reset kata sandi</strong></td></tr>
+          <tr><td>Admin utama, sponsor, Admin Pemda</td><td>Super admin / tim studenthub.id</td><td>Menu <strong>Pengguna</strong>, kartu akun, tombol <strong>Reset sandi</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>Setelah reset, masuk dengan kata sandi sementara lalu ganti seperti di atas.</p>
+
+      <h2 id="keamanan-akun">Menu Keamanan akun</h2>
+      <p>Semua peran punya menu <strong>Keamanan akun</strong>. Isinya:</p>
+      <ul>
+        <li><strong>Ganti kata sandi</strong>.</li>
+        <li>Daftar <strong>Perangkat yang masuk</strong>, dengan tombol <strong>Keluarkan perangkat ini</strong>.</li>
+        <li><strong>Keluar dari semua perangkat</strong>: dipakai bila HP hilang atau dipinjam. Anda diminta mencentang <em>Saya memahami dampaknya</em>.</li>
+        <li>Kartu <strong>Notifikasi di perangkat ini</strong> (lihat <a href="aplikasi-hp.html#notifikasi-hp">Notifikasi HP</a>).</li>
+      </ul>
+
+      <h2 id="ingat-perangkat">Lama sesi dan batas perangkat</h2>
+      <p>Setelah masuk, Anda tetap masuk di perangkat itu sampai 30 hari, jadi tidak perlu mengetik kata sandi tiap hari. Ada batas jumlah perangkat yang masuk bersamaan: siswa 2, admin sekolah dan sponsor 5, super admin dan Admin Pemda 3. Masuk di perangkat baru mengeluarkan yang paling lama.</p>
+      <p>Untuk siswa, absen hanya bisa dari satu HP yang aktif. Masuk dari HP lain memindahkan HP absen ke HP baru itu.</p>
+
+      <h2 id="riwayat-masuk">Riwayat masuk</h2>
+      <p>Setiap masuk, berhasil maupun gagal, dicatat untuk keamanan: waktu, perangkat dan browser, serta perkiraan lokasi dari alamat internet. Riwayat lengkap hanya dilihat super admin (tim studenthub.id). Anda sendiri dapat melihat daftar <strong>Perangkat yang masuk</strong> di <strong>Keamanan akun</strong>. Admin sekolah hanya melihat kapan siswa terakhir masuk dan apakah kata sandi awalnya sudah diganti.</p>
+
+      <h2 id="keluar">Keluar</h2>
+      <p>Pakai tombol keluar di menu. Di HP, buka tombol <strong>Menu</strong> di tab bar bawah.</p>
+
+      <h2 id="kendala">Kendala umum</h2>
+      <div class="tabel"><table>
+        <thead><tr><th>Masalah</th><th>Penyebab</th><th>Solusi</th></tr></thead>
+        <tbody>
+          <tr><td>Pesan "NISN/NPSN/email atau kata sandi salah."</td><td>ID atau kata sandi keliru, atau salah jenis ID.</td><td>Cek jumlah digit. Pastikan tidak tertukar NISN dan NPSN.</td></tr>
+          <tr><td>Kata sandi benar tapi tetap ditolak (siswa baru)</td><td>Kata sandi awal sudah lewat 14 hari.</td><td>Minta admin sekolah memakai <strong>Reset kata sandi</strong>.</td></tr>
+          <tr><td>Pesan "Akun tidak aktif."</td><td>Akun atau sekolah dinonaktifkan, siswa belum diaktifkan, atau sudah pindah.</td><td>Hubungi admin sekolah.</td></tr>
+          <tr><td>Pesan "Sesi tidak berlaku. Silakan login ulang."</td><td>Sesi dikeluarkan atau habis.</td><td>Masuk lagi.</td></tr>
+          <tr><td>Menu terkunci setelah masuk</td><td>Kata sandi awal belum diganti.</td><td>Ganti kata sandi di <strong>Keamanan akun</strong>.</td></tr>
+          <tr><td>Masuk berkali-kali gagal lalu tertahan</td><td>Terlalu sering salah.</td><td>Tunggu sebentar lalu coba lagi.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="terkait">Terkait</h2>
+      <ul>
+        <li><a href="data-siswa.html#reset-password">Reset kata sandi siswa</a></li>
+        <li><a href="aplikasi-hp.html">Pasang di HP &amp; notifikasi</a></li>
+        <li><a href="privasi-keamanan.html">Privasi &amp; keamanan</a></li>
+      </ul>
+    </article>
+    <div id="nav-urut"></div>
+  </main>
+</div>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+  <p class="kecil">Diperbarui 6 Desember 2026</p>
+</footer>
+</body>
+</html>

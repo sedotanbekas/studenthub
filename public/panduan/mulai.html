@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mulai cepat studenthub.id: pilih peran Anda (admin sekolah, guru, siswa, atau mitra) lalu ikuti langkah bergambar yang mudah dari atas ke bawah.">
+<title>Mulai cepat — Panduan studenthub.id</title>
+<link rel="icon" type="image/png" href="aset/icon-96.png">
+<link rel="apple-touch-icon" href="aset/apple-icon-180.png">
+<link rel="stylesheet" href="aset/situs.css">
+<script src="aset/situs.js" defer></script>
+<style>
+  /* Gaya khusus halaman Mulai cepat: satu kolom lebar, huruf besar, ramah HP. */
+  .mulai { max-width: 820px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 56px; font-size: 1.125rem; line-height: 1.7; }
+  .mulai h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 8px 0 12px; }
+  .mulai .lead { font-size: 1.25rem; color: var(--text-2); margin-bottom: 28px; }
+  .mulai a:focus-visible, .mulai summary:focus-visible { outline: 3px solid var(--primary-ink); outline-offset: 3px; }
+
+  /* Pemilih peran */
+  .pilih-peran { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .pilih-peran li { margin: 0; }
+  .peran-kartu { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px 18px; background: var(--n-0); border: 2px solid var(--border-strong); border-radius: 16px; text-decoration: none; color: var(--text-1); box-shadow: var(--shadow-1); }
+  .peran-kartu:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--text-1); }
+  .peran-kartu[aria-current="true"] { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px var(--primary); }
+  .peran-kartu svg { flex: none; width: 52px; height: 52px; color: var(--primary-ink); }
+  .peran-kartu strong { display: block; font-size: 1.3125rem; line-height: 1.3; }
+  .peran-kartu span { display: block; font-size: 1rem; color: var(--text-3); }
+  @media (min-width: 640px) { .pilih-peran { grid-template-columns: 1fr 1fr; } }
+  .petunjuk-pilih { color: var(--text-3); font-size: 1rem; margin: 0 0 8px; }
+
+  /* Satu peran */
+  .peran { margin-top: 40px; padding-top: 28px; border-top: 4px solid var(--primary); scroll-margin-top: calc(var(--header-h) + 8px); }
+  .peran h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: clamp(1.625rem, 5vw, 2.125rem); }
+  .peran-buka { font-size: 1.1875rem; margin-bottom: 20px; }
+
+  /* Kotak */
+  .kotak { margin: 20px 0; padding: 16px 18px; border-radius: 14px; border: 2px solid var(--border); background: var(--n-0); }
+  .kotak > strong { display: block; margin-bottom: 6px; font-size: 1.1875rem; }
+  .kotak ul { margin: 0; padding-left: 1.3em; }
+  .kotak li { margin-bottom: 8px; }
+  .kotak p:last-child { margin-bottom: 0; }
+  .kotak.siap { border-color: var(--info-line); background: var(--info-soft); color: var(--info-ink); }
+  .kotak.bisa { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok-ink); }
+  .kotak.bisa ul { list-style: none; padding-left: 0; }
+  .kotak.bisa li { position: relative; padding-left: 36px; }
+  .kotak.bisa li::before { content: ""; position: absolute; left: 0; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--ok-line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
+  .kotak.nanti { border-color: var(--n-300); background: var(--n-100); }
+  .kotak.tips { border-color: var(--warn-line); background: var(--warn-soft); color: var(--warn-ink); }
+  .kotak.selesai { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok-ink); }
+  .catatan { margin: 16px 0 0; padding: 12px 16px; border-left: 6px solid var(--warn-line); background: var(--warn-soft); color: var(--warn-ink); border-radius: 0 12px 12px 0; }
+  .catatan strong { color: inherit; }
+
+  /* Langkah bernomor besar */
+  .langkah-besar { list-style: none; margin: 24px 0; padding: 0; counter-reset: lg; }
+  .langkah-besar > li { counter-increment: lg; position: relative; margin: 0 0 28px; padding: 0 0 0 68px; min-height: 56px; }
+  .langkah-besar > li::before { content: counter(lg); position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 800; font-size: 1.75rem; line-height: 52px; text-align: center; box-shadow: var(--shadow-2); }
+  .langkah-besar h3 { margin: 4px 0 6px; font-size: 1.4375rem; line-height: 1.35; }
+  .langkah-besar p { margin: 0 0 12px; }
+  .langkah-besar .gambar { margin: 14px 0; }
+  .langkah-besar .gambar.hp { margin-inline: 0; }
+  .langkah-besar .gambar-baris { display: flex; flex-wrap: wrap; gap: 14px; }
+  .langkah-besar .gambar-baris .gambar { flex: 0 1 220px; margin: 0; }
+  .gagal { margin: 12px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff7ed; border: 1px dashed var(--warn-line); color: var(--warn-ink); }
+  .gagal::before { content: "?"; display: inline-block; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--warn-line); color: #fff; font-weight: 800; text-align: center; line-height: 26px; vertical-align: 1px; }
+  .gagal strong { color: inherit; }
+  .ilustrasi { display: block; width: 100%; max-width: 300px; height: auto; margin: 14px 0; border: 1px solid var(--border); border-radius: 14px; background: var(--n-0); }
+  @media (max-width: 560px) {
+    .langkah-besar > li { padding-left: 0; padding-top: 64px; }
+    .langkah-besar > li::before { top: 0; }
+    .langkah-besar h3 { margin-top: 0; }
+  }
+
+  /* Tombol-tombol */
+  .mulai .tombol { min-height: 52px; padding: 0 22px; font-size: 1.125rem; }
+  .aksi-akhir { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
+  .selengkapnya { margin: 20px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--n-0); border: 2px solid var(--border); }
+  .selengkapnya strong { display: block; margin-bottom: 6px; }
+  .selengkapnya ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .selengkapnya li { margin: 0; }
+  .selengkapnya a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--primary-soft); color: var(--brand-ink); font-weight: 700; text-decoration: none; }
+  .selengkapnya a:hover { background: var(--primary); color: var(--on-primary); }
+  .kaki-bantuan { margin-top: 48px; padding: 20px; border-radius: 16px; background: var(--primary-soft); color: var(--brand-ink); }
+  .kaki-bantuan p { margin: 0 0 8px; }
+  .kaki-bantuan p:last-child { margin: 0; }
+  .kaki-bantuan a { color: var(--brand-ink); font-weight: 700; }
+  .js .peran[hidden] { display: none; }
+  @media print { .js .peran[hidden] { display: block; } .pilih-peran { display: none; } }
+</style>
+</head>
+<body>
+<a class="lewati" href="#isi">Lewati ke isi</a>
+<header class="situs-header">
+  <a class="brand" href="index.html"><img src="aset/icon-96.png" alt="" width="32" height="32"><span class="brand-name">studenthub<span class="brand-hub">.id</span></span><span class="brand-sub">Panduan</span></a>
+  <nav class="nav-atas" id="nav-atas" aria-label="Pintasan"><a href="mulai.html">Mulai cepat</a><a href="presentasi.html">Presentasi</a></nav>
+  <a class="tautan-aplikasi" href="https://studenthub.id">Kembali ke aplikasi</a>
+</header>
+<main id="isi">
+<article class="mulai">
+  <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="index.html">Panduan</a></li><li>Mulai cepat</li></ol></nav>
+  <h1>Mulai cepat</h1>
+  <p class="lead">Pilih peran Anda. Ikuti langkahnya dari atas ke bawah. Setiap langkah hanya butuh beberapa menit.</p>
+
+  <p class="petunjuk-pilih" id="petunjuk-pilih">Ketuk salah satu kotak di bawah ini.</p>
+  <ul class="pilih-peran" aria-labelledby="petunjuk-pilih">
+    <li><a class="peran-kartu" href="#admin" data-peran="admin">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 42V18l16-10 16 10v24"/><path d="M4 42h40"/><path d="M18 42V30h12v12"/><path d="M16 21h4M28 21h4"/></svg>
+      <div><strong>Saya admin sekolah</strong><span>TU atau operator sekolah</span></div></a></li>
+    <li><a class="peran-kartu" href="#guru" data-peran="guru">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="25" rx="3"/><path d="M12 15h14M12 22h20"/><path d="M14 42l6-10M34 42l-6-10"/></svg>
+      <div><strong>Saya guru</strong><span>guru atau wali kelas</span></div></a></li>
+    <li><a class="peran-kartu" href="#siswa" data-peran="siswa">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M8 42c0-9 7-15 16-15s16 6 16 15"/></svg>
+      <div><strong>Saya siswa</strong><span>absen dari HP</span></div></a></li>
+    <li><a class="peran-kartu" href="#mitra" data-peran="mitra">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z"/></svg>
+      <div><strong>Saya mitra/sponsor</strong><span>pemasang iklan</span></div></a></li>
+  </ul>
+
+  <!-- ===================== ADMIN SEKOLAH ===================== -->
+  <section class="peran" id="admin" aria-labelledby="h-admin">
+    <h2 id="h-admin">Saya admin sekolah</h2>
+    <p class="peran-buka">Panduan ini untuk hari pertama. Tujuannya: siswa sudah bisa absen.</p>
+
+    <div class="kotak siap"><strong>Sebelum mulai</strong>
+      <ul>
+        <li>Tim studenthub.id mendaftarkan sekolah Anda lebih dulu.</li>
+        <li>Tim mengatur lokasi sekolah, batas area absen, dan rekening SPP.</li>
+        <li>Anda menerima <strong>NPSN</strong> untuk masuk dan <strong>kata sandi sementara</strong>.</li>
+        <li>Siapkan data siswa dalam Excel (nama, NISN, kelas, data lahir, alamat, nama dan nomor HP wali).</li>
+      </ul>
+    </div>
+
+    <ol class="langkah-besar">
+      <li><h3>Masuk dengan NPSN</h3>
+        <p>Buka <strong>studenthub.id</strong> di laptop atau HP. Ketik NPSN sekolah (8 angka) dan kata sandi sementara, lalu klik <strong>“Masuk”</strong>.</p>
+        <figure class="gambar"><img src="gambar/masuk-desktop.webp" alt="Halaman masuk studenthub.id dengan isian NISN, NPSN, atau email." loading="lazy"><figcaption>Bagian &ldquo;Coba tanpa login&rdquo; di gambar hanya ada di situs demo, tidak di studenthub.id.</figcaption></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Pastikan NPSN 8 angka tanpa spasi. Bila tetap ditolak, minta kata sandi baru ke tim studenthub.id.</p></li>
+      <li><h3>Ganti kata sandi awal</h3>
+        <p>Aplikasi langsung meminta kata sandi baru. Isi <strong>“Kata sandi awal”</strong>, <strong>“Kata sandi baru”</strong>, dan <strong>“Ulangi kata sandi baru”</strong>, lalu klik <strong>“Simpan kata sandi baru”</strong>.</p>
+        <svg class="ilustrasi" viewBox="0 0 300 190" role="img" aria-label="Ilustrasi tiga isian kata sandi dan tombol Simpan kata sandi baru."><rect x="8" y="8" width="284" height="174" rx="12" fill="#f8fafc"/><g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155"><text x="22" y="30">Kata sandi awal</text><text x="22" y="72">Kata sandi baru</text><text x="22" y="114">Ulangi kata sandi baru</text></g><g fill="#fff" stroke="#64748b" stroke-width="1.5"><rect x="22" y="35" width="256" height="22" rx="6"/><rect x="22" y="77" width="256" height="22" rx="6"/><rect x="22" y="119" width="256" height="22" rx="6"/></g><g fill="#64748b"><circle cx="34" cy="46" r="3"/><circle cx="46" cy="46" r="3"/><circle cx="58" cy="46" r="3"/><circle cx="70" cy="46" r="3"/><circle cx="34" cy="88" r="3"/><circle cx="46" cy="88" r="3"/><circle cx="58" cy="88" r="3"/><circle cx="34" cy="130" r="3"/><circle cx="46" cy="130" r="3"/><circle cx="58" cy="130" r="3"/></g><rect x="22" y="150" width="256" height="24" rx="8" fill="#1d4ed8"/><text x="150" y="166" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">Simpan kata sandi baru</text></svg>
+        <p class="gagal"><strong>Kalau gagal:</strong> Pakai minimal 8 karakter berisi huruf dan angka, dan jangan memuat email Anda.</p></li>
+      <li><h3>Siapkan akademik</h3>
+        <p>Di <strong>Beranda</strong>, cari kartu <strong>“Siapkan sekolahmu”</strong>. Klik <strong>“Buka panduan Akademik”</strong>, lalu isi berurutan: <strong>Jenjang sekolah</strong>, <strong>Tahun ajaran</strong>, <strong>Semester</strong>, dan <strong>Kelas</strong>.</p>
+        <figure class="gambar"><img src="gambar/admin-panduan-akademik.webp" alt="Panduan pengaturan akademik dengan langkah jenjang, tahun ajaran, semester, kelas, mata pelajaran." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Ikuti urutannya. Semester dan kelas baru bisa dibuat setelah tahun ajaran ada.</p>
+        <p class="catatan"><strong>Catatan kecil:</strong> <strong>Mata pelajaran</strong> boleh menyusul. Mapel baru dibutuhkan saat mengisi rapor.</p></li>
+      <li><h3>Atur jam dan hari absen</h3>
+        <p>Di kartu “Siapkan sekolahmu”, klik <strong>“Periksa jadwal”</strong>. Klik <strong>“Ubah jadwal &amp; jenjang”</strong>, isi <strong>“Absen dibuka”</strong>, <strong>“Jam masuk”</strong>, <strong>“Toleransi terlambat (menit)”</strong>, <strong>“Absen ditutup”</strong>, <strong>“Akhir hari sekolah”</strong>, <strong>“Absen pulang mulai”</strong>, dan <strong>“Hari sekolah”</strong>. Lalu simpan.</p>
+        <p class="gagal"><strong>Kalau gagal:</strong> Jam masuk ditambah toleransi harus lebih awal dari jam absen ditutup.</p></li>
+      <li><h3>Masukkan data siswa dari Excel</h3>
+        <p>Buka menu <strong>Siswa</strong>, klik <strong>“Impor dari Excel”</strong>. Unduh templat, isi satu siswa per baris, unggah berkasnya, lalu klik <strong>“Periksa berkas”</strong> dan <strong>“Lanjut simpan”</strong>.</p>
+        <figure class="gambar"><img src="gambar/admin-siswa.webp" alt="Daftar siswa dengan tombol Impor dari Excel." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Lihat kolom <strong>“Masalah”</strong>, perbaiki baris itu di Excel, lalu unggah ulang. Belum ada yang tersimpan sampai semua baris benar.</p>
+        <p class="catatan"><strong>Penting:</strong> Di langkah terakhir muncul daftar <strong>kata sandi awal</strong> setiap siswa. Klik <strong>“Unduh CSV”</strong> atau <strong>“Cetak”</strong> sebelum menutup jendela. Daftar ini hanya tampil sekali. Biarkan centang <strong>“Langsung aktifkan siswa”</strong> menyala agar siswa bisa langsung masuk.</p></li>
+      <li><h3>Bagikan ke siswa</h3>
+        <p>Berikan setiap siswa NISN dan kata sandi awalnya (misalnya dari daftar yang dicetak). Bagikan juga tautan <strong>studenthub.id/pasang</strong> atau kode QR-nya ke grup kelas, agar siswa memasang aplikasinya.</p>
+        <figure class="gambar hp"><img src="gambar/pasang-hp.webp" alt="Halaman Pasang aplikasi dengan kode QR dan tombol Kirim lewat WhatsApp." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Siswa tidak bisa masuk? Buka <strong>Siswa</strong>, klik nama siswanya, lalu klik <strong>“Reset kata sandi”</strong>.</p></li>
+    </ol>
+
+    <div class="kotak bisa"><strong>Siswa sudah bisa absen bila…</strong>
+      <ul>
+        <li>Hari ini masuk masa semester.</li>
+        <li>Siswa berstatus aktif dan sudah punya kelas.</li>
+        <li>Hari ini hari sekolah, bukan hari libur.</li>
+        <li>Jam absen sedang dibuka.</li>
+      </ul>
+    </div>
+    <div class="kotak nanti"><strong>Boleh menyusul</strong>
+      <ul>
+        <li><strong>Libur sekolah:</strong> menu <strong>Kalender</strong> → <strong>“Libur baru”</strong>. Libur nasional dan cuti bersama diisi tim studenthub.id untuk semua sekolah; periksa di menu <strong>Kalender</strong>.</li>
+        <li><strong>Logo dan warna sekolah:</strong> menu <strong>Identitas sekolah</strong> (di bawah <strong>Pengaturan</strong>), lalu <strong>“Simpan identitas”</strong>.</li>
+        <li><strong>Akun guru:</strong> menu <strong>Admin &amp; guru</strong> → <strong>“Akun admin baru”</strong>. Satu guru, satu akun.</li>
+        <li><strong>Pengingat absen:</strong> menu <strong>Pengaturan sekolah</strong>, kartu <strong>“Pengingat absen”</strong>.</li>
+        <li><strong>Masuk pakai email:</strong> menu <strong>Keamanan akun</strong> → <strong>“Tambahkan email (bisa untuk login)”</strong>.</li>
+      </ul>
+    </div>
+    <div class="selengkapnya"><strong>Pelajari lebih lengkap</strong>
+      <ul><li><a href="admin-sekolah.html">Persiapan sekolah</a></li><li><a href="akademik.html">Akademik</a></li><li><a href="data-siswa.html">Data siswa</a></li><li><a href="kehadiran.html">Kehadiran</a></li></ul></div>
+    <p class="aksi-akhir"><a class="tombol sekunder" href="#petunjuk-pilih" data-ke-atas>&uarr; Kembali ke atas / pilih peran lain</a></p>
+  </section>
+
+  <!-- ===================== GURU ===================== -->
+  <section class="peran" id="guru" aria-labelledby="h-guru">
+    <h2 id="h-guru">Saya guru</h2>
+    <p class="peran-buka">Guru dan wali kelas memakai akun sendiri. Jangan berbagi akun dengan guru lain.</p>
+
+    <ol class="langkah-besar">
+      <li><h3>Minta akun ke admin utama</h3>
+        <p>Admin utama sekolah membuat akun Anda di menu <strong>Admin &amp; guru</strong> → <strong>“Akun admin baru”</strong>. Anda menerima email untuk masuk dan kata sandi sementara.</p>
+        <figure class="gambar"><img src="gambar/admin-guru.webp" alt="Daftar Admin &amp; guru dengan tombol Akun admin baru." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Admin utama adalah akun yang masuk dengan NPSN sekolah. Mintalah bantuan kepadanya.</p></li>
+      <li><h3>Masuk dengan email</h3>
+        <p>Buka <strong>studenthub.id</strong>. Ketik email dan kata sandi sementara Anda, lalu klik <strong>“Masuk”</strong>.</p>
+        <figure class="gambar"><img src="gambar/masuk-desktop.webp" alt="Halaman masuk studenthub.id." loading="lazy"><figcaption>Bagian &ldquo;Coba tanpa login&rdquo; hanya ada di situs demo.</figcaption></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Minta admin utama menekan <strong>“Reset kata sandi”</strong> pada akun Anda.</p></li>
+      <li><h3>Ganti kata sandi awal</h3>
+        <p>Isi <strong>“Kata sandi awal”</strong>, <strong>“Kata sandi baru”</strong>, dan <strong>“Ulangi kata sandi baru”</strong>. Klik <strong>“Simpan kata sandi baru”</strong>.</p>
+        <p class="gagal"><strong>Kalau gagal:</strong> Pakai minimal 8 karakter berisi huruf dan angka, dan jangan memuat email Anda.</p></li>
+      <li><h3>Lihat kehadiran hari ini</h3>
+        <p>Buka menu <strong>Kehadiran</strong>. Tab <strong>“Peta &amp; daftar”</strong> menunjukkan siapa yang sudah absen dan siapa yang belum. Pilih kelas atau klik <strong>“Belum absen”</strong> untuk menyaring.</p>
+        <figure class="gambar"><img src="gambar/admin-kehadiran-peta.webp" alt="Halaman Kehadiran dengan peta lokasi absen dan daftar siswa." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Menu tidak muncul? Hak akses akun Anda diatur sekolah. Tanyakan kepada admin utama.</p></li>
+      <li><h3>Kerjakan yang menunggu</h3>
+        <p>Di <strong>Beranda</strong>, kotak <strong>“Perlu ditindaklanjuti”</strong> berisi pekerjaan yang menunggu, misalnya izin dan sakit. Klik tombol di sebelahnya, misalnya <strong>“Tinjau”</strong>.</p>
+        <figure class="gambar"><img src="gambar/admin-beranda.webp" alt="Beranda admin dengan kotak Perlu ditindaklanjuti." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Tertulis “Semua beres hari ini.”? Berarti tidak ada yang menunggu.</p></li>
+      <li><h3>Isi nilai rapor</h3>
+        <p>Buka menu <strong>Rapor</strong>, klik <strong>“Isi nilai per kelas”</strong>. Ikuti langkahnya: <strong>Semester &amp; kelas</strong>, <strong>Mapel kelas</strong>, <strong>Isi nilai</strong>, lalu <strong>Terbitkan</strong>.</p>
+        <figure class="gambar"><img src="gambar/admin-rapor.webp" alt="Halaman Rapor." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Rapor hanya bisa terbit bila nilai semua mapel di kelas itu sudah lengkap.</p></li>
+    </ol>
+
+    <div class="selengkapnya"><strong>Pelajari lebih lengkap</strong>
+      <ul><li><a href="kehadiran.html">Kehadiran</a></li><li><a href="akademik.html">Akademik</a></li><li><a href="masuk-akun.html">Masuk &amp; akun</a></li></ul></div>
+    <p class="aksi-akhir"><a class="tombol sekunder" href="#petunjuk-pilih" data-ke-atas>&uarr; Kembali ke atas / pilih peran lain</a></p>
+  </section>
+
+  <!-- ===================== SISWA ===================== -->
+  <section class="peran" id="siswa" aria-labelledby="h-siswa">
+    <h2 id="h-siswa">Saya siswa</h2>
+    <p class="peran-buka">Kamu butuh HP sendiri, NISN, dan kata sandi awal dari sekolah. Absen hanya bisa dari HP, tidak bisa dari laptop.</p>
+
+    <ol class="langkah-besar">
+      <li><h3>Siapkan HP</h3>
+        <p>Pakai HP milikmu sendiri. Nyalakan GPS (Lokasi) dan internet. Buka <strong>Chrome</strong> (Android) atau <strong>Safari</strong> (iPhone).</p>
+        <figure class="gambar hp"><img src="gambar/siswa-menu-hp.webp" alt="Tampilan studenthub.id di HP." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Tidak punya HP sendiri? Beri tahu wali kelasmu. Jangan masuk di HP teman.</p></li>
+      <li><h3>Pasang aplikasinya</h3>
+        <p>Buka <strong>studenthub.id/pasang</strong>. Di Android, ketuk <strong>“Pasang sekarang”</strong>. Tidak ada tombolnya? Ketuk menu ⋮, lalu <strong>Instal aplikasi</strong>. Di iPhone, ketuk tombol <strong>Bagikan</strong>, lalu <strong>Tambah ke Layar Utama</strong>, lalu <strong>Tambah</strong>.</p>
+        <figure class="gambar hp"><img src="gambar/pasang-hp.webp" alt="Halaman Pasang aplikasi di HP." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Buka lewat Chrome atau Safari, bukan dari dalam WhatsApp atau Instagram. Langkah ini juga boleh dilewati.</p>
+        <p class="catatan"><strong>Catatan kecil:</strong> Tidak perlu Play Store atau App Store. Setelah terpasang, buka aplikasi dari ikon barunya.</p></li>
+      <li><h3>Masuk dengan NISN</h3>
+        <p>Ketik NISN-mu (10 angka) dan kata sandi awal dari sekolah. Ketuk <strong>“Masuk”</strong>.</p>
+        <figure class="gambar hp"><img src="gambar/masuk-hp.webp" alt="Halaman masuk di HP dengan isian NISN, NPSN, atau email." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Periksa NISN-mu. Bila masih ditolak, minta admin sekolah mengatur ulang kata sandimu.</p></li>
+      <li><h3>Buat kata sandi baru</h3>
+        <p>Isi <strong>“Kata sandi awal”</strong>, lalu buat <strong>“Kata sandi baru”</strong> dan ketik ulang. Ketuk <strong>“Simpan kata sandi baru”</strong>. Ingat baik-baik, jangan beri tahu teman.</p>
+        <p class="gagal"><strong>Kalau gagal:</strong> Kata sandi harus 8 karakter atau lebih, ada huruf dan angka, dan tidak boleh memuat NISN atau tanggal lahirmu.</p></li>
+      <li><h3>Nyalakan notifikasi</h3>
+        <p>Saat muncul tawaran <strong>“Aktifkan notifikasi”</strong>, ketuk <strong>“Aktifkan”</strong>, lalu izinkan. Kamu akan menerima pengingat absen dan kabar sekolah.</p>
+        <p class="gagal"><strong>Kalau gagal:</strong> Di iPhone, notifikasi hanya jalan bila aplikasi dibuka dari ikon di layar utama (iOS 16.4 atau lebih baru).</p>
+        <p class="catatan"><strong>Catatan kecil:</strong> Langkah ini boleh dilewati. Tombolnya juga ada di menu <strong>Keamanan akun</strong>.</p></li>
+      <li><h3>Absen masuk pertama</h3>
+        <p>Saat sudah di sekolah, ketuk <strong>“Absen masuk”</strong> di Beranda. Ketuk <strong>“Ya, ini saya”</strong>, lalu <strong>“Izinkan lokasi &amp; kamera”</strong>. Tunggu tanda hijau, ketuk <strong>“Lanjut ke foto wajah”</strong>, <strong>“Ambil foto”</strong>, lalu <strong>“Kirim absensi”</strong>.</p>
+        <div class="gambar-baris">
+          <figure class="gambar hp"><img src="gambar/siswa-beranda-hp.webp" alt="Beranda siswa dengan kartu Hari ini dan tombol Absen masuk." loading="lazy"></figure>
+          <figure class="gambar hp"><img src="gambar/siswa-absen-konfirmasi-hp.webp" alt="Layar Absen sebagai dengan tombol Ya, ini saya." loading="lazy"></figure>
+          <figure class="gambar hp"><img src="gambar/siswa-absen-izin-lokasi-kamera-hp.webp" alt="Layar izin lokasi dan kamera." loading="lazy"></figure>
+        </div>
+        <p class="gagal"><strong>Kalau gagal:</strong> Lokasi ditolak? Pindah ke tempat terbuka, tunggu sebentar, lalu ketuk <strong>“Periksa ulang lokasi”</strong>.</p></li>
+    </ol>
+
+    <div class="kotak selesai"><strong>Selesai!</strong>
+      <p>Muncul tulisan <strong>“Absen masuk tercatat”</strong>? Kamu sudah absen. Ketuk <strong>“Selesai”</strong>.</p></div>
+    <div class="kotak tips"><strong>Tips</strong>
+      <ul>
+        <li><strong>Absen pulang:</strong> sore hari, ketuk <strong>“Absen pulang”</strong> di Beranda. Caranya sama.</li>
+        <li><strong>Terlambat?</strong> Kamu boleh memilih alasannya. Tidak wajib.</li>
+        <li><strong>Izin atau sakit:</strong> menu <strong>Izin &amp; sakit</strong> → <strong>“Ajukan izin/sakit”</strong>. Lampirkan foto surat bila ada.</li>
+        <li><strong>Jangan masuk di HP teman.</strong> Akun di HP-mu sendiri akan keluar, dan absennya diperiksa admin.</li>
+        <li><strong>Lupa kata sandi?</strong> Minta admin sekolah mengatur ulang.</li>
+      </ul>
+    </div>
+    <div class="selengkapnya"><strong>Pelajari lebih lengkap</strong>
+      <ul><li><a href="siswa.html">Panduan siswa</a></li><li><a href="aplikasi-hp.html">Aplikasi di HP</a></li><li><a href="kehadiran.html">Kehadiran</a></li></ul></div>
+    <p class="aksi-akhir"><a class="tombol sekunder" href="#petunjuk-pilih" data-ke-atas>&uarr; Kembali ke atas / pilih peran lain</a></p>
+  </section>
+
+  <!-- ===================== MITRA ===================== -->
+  <section class="peran" id="mitra" aria-labelledby="h-mitra">
+    <h2 id="h-mitra">Saya mitra/sponsor</h2>
+    <p class="peran-buka">Akun mitra dibuat oleh tim studenthub.id. Kartu mitra tampil di beranda siswa setelah ditinjau tim.</p>
+
+    <ol class="langkah-besar">
+      <li><h3>Masuk dengan email</h3>
+        <p>Buka <strong>studenthub.id</strong>. Ketik email dan kata sandi sementara dari tim studenthub.id, lalu klik <strong>“Masuk”</strong>.</p>
+        <figure class="gambar"><img src="gambar/masuk-desktop.webp" alt="Halaman masuk studenthub.id." loading="lazy"><figcaption>Bagian &ldquo;Coba tanpa login&rdquo; hanya ada di situs demo.</figcaption></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Minta kata sandi baru ke tim studenthub.id.</p></li>
+      <li><h3>Ganti kata sandi awal</h3>
+        <p>Isi kata sandi awal dan kata sandi baru Anda. Klik <strong>“Simpan kata sandi baru”</strong>.</p>
+        <p class="gagal"><strong>Kalau gagal:</strong> Pakai minimal 8 karakter berisi huruf dan angka, dan jangan memuat email Anda.</p></li>
+      <li><h3>Tunggu persetujuan akun</h3>
+        <p>Di <strong>Beranda</strong>, lihat langkah <strong>“Persetujuan akun”</strong>. Selama ditinjau, Anda sudah boleh menyiapkan draf kampanye.</p>
+        <figure class="gambar"><img src="gambar/sponsor-beranda.webp" alt="Beranda sponsor dengan langkah persetujuan, saldo, kampanye, dan tayang." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Tertulis akun ditangguhkan? Hubungi tim studenthub.id.</p></li>
+      <li><h3>Isi saldo</h3>
+        <p>Buka menu <strong>Saldo</strong>, klik <strong>“Isi saldo”</strong>. Transfer ke rekening yang tertera, lalu kirim foto buktinya.</p>
+        <figure class="gambar"><img src="gambar/sponsor-saldo.webp" alt="Halaman Saldo dengan tombol Isi saldo." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Saldo belum bertambah? Bukti masih diperiksa. Saldo bertambah setelah disetujui.</p></li>
+      <li><h3>Buat kampanye</h3>
+        <p>Buka menu <strong>Kampanye</strong>, klik <strong>“Kampanye baru”</strong>. Isi judul, unggah banner (perbandingan 2:1, lebar minimal 800 piksel), isi tujuan klik dan jangkauan, lalu klik <strong>“Simpan &amp; ajukan tinjauan”</strong>.</p>
+        <figure class="gambar"><img src="gambar/sponsor-editor-kampanye.webp" alt="Editor kampanye dengan pratinjau kartu di layar HP." loading="lazy"></figure>
+        <p class="gagal"><strong>Kalau gagal:</strong> Kampanye ditolak? Baca catatan peninjau, perbaiki, lalu ajukan lagi.</p></li>
+    </ol>
+
+    <div class="kotak tips"><strong>Perlu diketahui</strong>
+      <ul>
+        <li>Kartu mitra hanya tampil di beranda siswa, satu tempat saja.</li>
+        <li>Mitra tidak pernah melihat nama atau data siswa.</li>
+        <li>Tautan tujuan harus diawali <code>https://</code>.</li>
+      </ul>
+    </div>
+    <div class="selengkapnya"><strong>Pelajari lebih lengkap</strong>
+      <ul><li><a href="sponsor.html">Panduan mitra &amp; sponsor</a></li></ul></div>
+    <p class="aksi-akhir"><a class="tombol sekunder" href="#petunjuk-pilih" data-ke-atas>&uarr; Kembali ke atas / pilih peran lain</a></p>
+  </section>
+
+  <aside class="kaki-bantuan" aria-label="Bantuan">
+    <p><strong>Masih bingung?</strong> Baca <a href="tanya-jawab.html">Tanya jawab &amp; kendala</a> atau tanyakan kepada admin sekolah Anda.</p>
+    <p>Siswa: ada masalah dengan akunmu? Hubungi admin sekolahmu.</p>
+  </aside>
+</article>
+</main>
+<footer class="situs-footer">
+  <p>&copy; studenthub.id &middot; <a href="index.html">Beranda panduan</a> <a href="privasi-keamanan.html">Privasi &amp; keamanan</a> <a href="https://studenthub.id">Buka aplikasi</a></p>
+</footer>
+<script>
+(function () {
+  // Dengan JavaScript: tampilkan satu peran saja; tanpa JavaScript semua peran tampil berurutan.
+  var KUNCI = "studenthub-panduan-peran";
+  var daftar = ["admin", "guru", "siswa", "mitra"];
+  var kartu = document.querySelectorAll(".peran-kartu");
+  var bagian = document.querySelectorAll(".peran");
+  function simpan(id) { try { localStorage.setItem(KUNCI, id); } catch (e) { /* abaikan */ } }
+  function baca() { try { return localStorage.getItem(KUNCI); } catch (e) { return null; } }
+  function tampil(id, gulir) {
+    Array.prototype.forEach.call(bagian, function (s) { s.hidden = s.id !== id; });
+    Array.prototype.forEach.call(kartu, function (k) {
+      if (k.dataset.peran === id) k.setAttribute("aria-current", "true"); else k.removeAttribute("aria-current");
+    });
+    if (gulir) document.getElementById(id).scrollIntoView();
+  }
+  function dariAlamat() { var id = location.hash.slice(1); return daftar.indexOf(id) >= 0 ? id : null; }
+  var awal = dariAlamat();
+  var tersimpan = baca();
+  if (awal) { tampil(awal, true); simpan(awal); }
+  else if (tersimpan && daftar.indexOf(tersimpan) >= 0) tampil(tersimpan, false);
+  Array.prototype.forEach.call(kartu, function (k) {
+    k.addEventListener("click", function (e) {
+      e.preventDefault();
+      var id = k.dataset.peran;
+      history.replaceState(null, "", "#" + id);
+      tampil(id, true);
+      simpan(id);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ke-atas]"), function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      history.replaceState(null, "", location.pathname);
+      document.getElementById("petunjuk-pilih").scrollIntoView();
+      var pertama = document.querySelector(".peran-kartu");
+      if (pertama) pertama.focus({ preventScroll: true });
+    });
+  });
+  window.addEventListener("hashchange", function () { var id = dariAlamat(); if (id) { tampil(id, true); simpan(id); } });
+})();
+</script>
+</body>
+</html>
