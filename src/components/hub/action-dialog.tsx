@@ -14,7 +14,7 @@ import type { AdminMutableCategory } from "@/lib/notifications/rules";
 import { useHub } from "./context";
 import { Fields, defaults } from "./fields";
 import { Details } from "./data-view";
-import { useDiscardGuard } from "./academics/form-kit";
+import { useDiscardGuard } from "./discard-guard";
 import { Icon } from "./icon";
 
 /** Teks tombol/judul yang menyebut objeknya (src/lib/frontend/workspace-rules.ts), cadangan: judul operasi. */
