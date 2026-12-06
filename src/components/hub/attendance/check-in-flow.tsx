@@ -14,7 +14,8 @@ import { AttendanceMap, type SchoolArea } from "./attendance-map";
 import { bestPosition, useDeviceAccess, useLivePosition } from "./device-access";
 import { FaceCamera } from "./face-camera";
 import { IdentityStep } from "./identity-step";
-import { DoneLateReason, EMPTY_LATE_DRAFT, LateReasonPicker } from "./late-reason-form";
+import { CheckInSuccess, type FlowResult } from "./check-in-success";
+import { EMPTY_LATE_DRAFT, LateReasonPicker } from "./late-reason-form";
 import type { LateReasonDraft } from "@/lib/attendance/late-reason-rules";
 
 /**
@@ -23,7 +24,6 @@ import type { LateReasonDraft } from "@/lib/attendance/late-reason-rules";
  * mode "out" = absen pulang (2026-10-07): langkah sama, precheck purpose CHECK_OUT, kirim ke /check-out, tanpa alasan terlambat.
  */
 export type FlowMode = "in" | "out";
-type FlowResult = { readonly mode: "in"; readonly result: CheckInResultDto } | { readonly mode: "out"; readonly result: CheckOutResultDto };
 type Step = "location" | "face" | "review" | "done";
 type Verdict = Pick<PrecheckResultDto, "ok" | "message" | "wouldBeLate">;
 const LOCATION_CODES = new Set(["INVALID_LOCATION", "MOCK_LOCATION", "LOCATION_STALE", "GPS_ACCURACY_TOO_LOW", "OUTSIDE_GEOFENCE"]);
@@ -46,7 +46,7 @@ function useSchoolArea(today: TodayDto, demoFix: Fix | null, demo: boolean): Sch
 interface FlowProps { today: TodayDto; mode?: FlowMode; identityConfirmed: boolean; onIdentityConfirmed: () => void; onClose: () => void; onDone: (done: { checkOutTimeLocal: string | null }) => void }
 
 function stepTitle(mode: FlowMode, step: Step): string {
-  if (step === "done") return mode === "out" ? "Absen pulang tercatat" : "Absensi tercatat";
+  if (step === "done") return mode === "out" ? "Absen pulang tercatat" : "Absen masuk tercatat";
   if (mode === "out") return "Absen pulang";
   return step === "location" ? "Cek lokasi" : step === "face" ? "Foto wajah" : "Periksa & kirim";
 }
@@ -91,7 +91,7 @@ export function CheckInFlow({ today, mode = "in", identityConfirmed, onIdentityC
         : step === "location" ? <LocationStep mode={mode} today={today} school={school} live={live} distance={distance} inside={inside} verdict={verdict} onVerdict={setVerdict} onNext={() => setStep("face")} />
         : step === "face" && access.stream ? <section className="checkin-step-body"><div className="step-intro"><h2>Hadapkan wajah ke kamera</h2><p>Lepas masker/kacamata hitam dan pastikan wajahmu terang. Foto tetap bisa diambil walau wajah belum terdeteksi; admin sekolah akan memeriksanya.</p></div><FaceCamera stream={access.stream} onCapture={(blob, faceCheck) => { setPhoto({ blob, url: URL.createObjectURL(blob), faceCheck }); setStep("review"); }} /></section>
         : step === "review" && photo ? <ReviewStep mode={mode} checkInTimeLocal={today.record?.checkInTimeLocal ?? null} maxAccuracyM={today.geofence.maxAccuracyM} photo={photo} distance={distance} verdict={verdict} draft={reasonDraft} onDraft={setReasonDraft} onRetake={() => setStep("face")} onLocationError={message => { setVerdict({ ok: false, message, wouldBeLate: false }); setStep("location"); }} onImageError={() => setStep("face")} onDone={done => { setResult(done); setStep("done"); }} />
-        : result ? <DoneStep done={result} draft={reasonDraft} onFinish={() => { onDone({ checkOutTimeLocal: result.mode === "out" ? result.result.attendance.checkOutTimeLocal : null }); onClose(); }} /> : null}
+        : result ? <CheckInSuccess done={result} draft={reasonDraft} checkOutOpensAt={today.window.checkOutOpensAt ?? null} onFinish={() => { onDone({ checkOutTimeLocal: result.mode === "out" ? result.result.attendance.checkOutTimeLocal : null }); onClose(); }} /> : null}
     </div>
   </dialog>;
 }
@@ -178,28 +178,4 @@ function AccuracyHint({ live, maxAccuracyM }: { live: Fix | null; maxAccuracyM: 
   useEffect(() => { if (!searching) return; const timer = setInterval(() => setSeconds(s => s + 1), 1000); return () => clearInterval(timer); }, [searching]);
   if (!advice || advice.level === "good") return live ? null : <p className="info-message" role="status">Mencari sinyal GPS… {seconds} dtk</p>;
   return <div className={advice.level === "coarse" ? "error-message" : "warning-message"} role="status"><span>{advice.message}</span><small className="gps-wait">Akurasi terus diperbarui otomatis · {seconds} dtk</small></div>;
-}
-
-function DoneStep({ done, draft, onFinish }: { done: FlowResult; draft: LateReasonDraft; onFinish: () => void }) {
-  if (done.mode === "out") return <CheckOutDone result={done.result} onFinish={onFinish} />;
-  const { result } = done;
-  const late = result.attendance.status === "TERLAMBAT";
-  return <section className="checkin-step-body done-step">
-    <span className={`done-icon ${late ? "late" : ""}`}><Icon name="check" size={44} /></span>
-    <h2>{late ? `Tercatat terlambat ${result.attendance.lateMinutes ?? 0} menit` : "Kamu hadir tepat waktu"}</h2>
-    <p className="done-time">Pukul {result.attendance.checkInTimeLocal}</p>
-    <p>{result.message}</p>
-    {late && <DoneLateReason attendance={result.attendance} draft={draft} />}
-    <button className="button primary block large" onClick={onFinish}>Selesai</button>
-  </section>;
-}
-
-function CheckOutDone({ result, onFinish }: { result: CheckOutResultDto; onFinish: () => void }) {
-  return <section className="checkin-step-body done-step">
-    <span className="done-icon"><Icon name="logout" size={44} /></span>
-    <h2>Kamu sudah absen pulang</h2>
-    <p className="done-time">Pukul {result.attendance.checkOutTimeLocal}</p>
-    <p>{result.message}</p>
-    <button className="button primary block large" onClick={onFinish}>Selesai</button>
-  </section>;
 }
