@@ -1,0 +1,68 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Rekap bulanan kehadiran: bilah alat, matriks per tanggal, daftar ringkas HP. Warna sel = token --att-*. */
+  .recap-view { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .recap-toolbar { flex-flow: row wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
+  .recap-month { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .recap-month strong { min-width: 9.5em; font-size: var(--text-sm); text-align: center; }
+  .recap-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
+  .recap-panel { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .recap-panel.is-loading :is(.recap-scroll, .recap-compact) { opacity: 0.55; transition: opacity var(--dur-fast); }
+  .recap-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+  .recap-head h2 { margin: 0; font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .recap-summary { margin: 0; font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+  .recap-notice { margin: 0; }
+  .recap-scroll { max-width: 100%; overflow-x: auto; border: var(--border-w) solid var(--border-2); border-radius: var(--radius-md); background: var(--surface-1); overscroll-behavior-x: contain; }
+  .recap-table { border-collapse: separate; border-spacing: 0; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+  .recap-table :is(th, td) { padding: 0; border-bottom: var(--border-w) solid var(--border-1); background-clip: padding-box; text-align: center; }
+  .recap-table th { color: var(--text-1); font-size: var(--text-xs); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .recap-table thead th { background: var(--surface-1); }
+  .recap-table .recap-day { min-width: 28px; padding: var(--space-1) 0; font-weight: var(--weight-heavy); }
+  .recap-day :is(span, small) { display: block; }
+  .recap-day small { color: var(--text-3); font-weight: var(--weight-semibold); }
+  .recap-table thead .recap-day.is-off { background: var(--att-off-soft); }
+  .recap-table .recap-sticky { position: sticky; z-index: 1; background: var(--surface-1); }
+  .recap-table .recap-no { left: 0; min-width: 36px; color: var(--text-3); }
+  .recap-table .recap-name { left: 36px; min-width: 180px; max-width: 220px; padding: var(--space-2) var(--space-3); box-shadow: inset -1px 0 0 var(--border-2); text-align: left; }
+  .recap-name > span { display: block; overflow: hidden; font-weight: var(--weight-bold); text-overflow: ellipsis; white-space: nowrap; }
+  .recap-name > small { display: block; color: var(--text-3); font-weight: var(--weight-semibold); }
+  .recap-table .recap-name.recap-foot { left: 0; }
+  .recap-badges { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: 2px; }
+  .recap-table .recap-total { min-width: 40px; padding: 0 var(--space-2); font-weight: var(--weight-bold); }
+  .recap-table tfoot :is(th, td) { border-top: 2px solid var(--border-2); border-bottom: 0; font-weight: var(--weight-heavy); }
+  .recap-cell { height: 30px; min-width: 28px; font-weight: var(--weight-heavy); }
+  .recap-cell.s-hadir { background: var(--att-hadir-soft); color: var(--att-hadir-ink); }
+  .recap-cell.s-terlambat { background: var(--att-terlambat-soft); color: var(--att-terlambat-ink); }
+  .recap-cell.s-izin { background: var(--att-izin-soft); color: var(--att-izin-ink); }
+  .recap-cell.s-sakit { background: var(--att-sakit-soft); color: var(--att-sakit-ink); }
+  .recap-cell.s-alpha { background: var(--att-alpha-soft); color: var(--att-alpha-ink); }
+  .recap-cell.s-other { background: var(--att-other-soft); color: var(--att-other-ink); }
+  .recap-cell.s-holiday { background: var(--att-holiday-soft); color: var(--att-holiday-ink); }
+  .recap-cell.s-off { background: var(--att-off-soft); color: var(--att-off-ink); }
+  .recap-cell.s-pending { background: var(--att-pending-soft); color: var(--att-pending-ink); font-weight: var(--weight-semibold); }
+  .recap-cell.s-unclosed { background: var(--att-unclosed-soft); color: var(--att-unclosed-ink); }
+  .recap-cell.s-none { background: var(--att-none-soft); color: var(--att-none-ink); font-weight: var(--weight-semibold); }
+  .recap-legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; color: var(--text-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); list-style: none; }
+  .recap-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .recap-legend .recap-cell { display: inline-grid; place-items: center; width: 22px; min-width: 22px; height: 22px; border: var(--border-w) solid var(--border-1); border-radius: var(--radius-badge); }
+  .recap-compact { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .recap-compact > li { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); }
+  .recap-compact-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+  .recap-compact-head :is(strong, small) { display: block; }
+  .recap-compact-head small { color: var(--text-3); font-size: var(--text-xs); font-weight: var(--weight-semibold); }
+  .recap-compact-pct { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+  .recap-compact-totals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); margin: 0; }
+  .recap-compact-totals div { text-align: center; }
+  .recap-compact-totals dt { color: var(--text-3); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+  .recap-compact-totals dd { margin: 0; font-weight: var(--weight-heavy); font-variant-numeric: tabular-nums; }
+  .recap-compact-totals dd small { display: block; color: var(--text-3); font-size: var(--text-xs); font-weight: var(--weight-semibold); }
+  .recap-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+  .recap-chips li { padding: 1px var(--space-2); border-radius: var(--radius-badge); background: var(--att-terlambat-soft); color: var(--att-terlambat-ink); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+  @media (max-width: 759px) {
+    .recap-toolbar { padding: var(--space-3); }
+    .recap-toolbar .monitor-control { flex: 1 1 100%; }
+    .recap-month { flex: 1 1 auto; justify-content: space-between; }
+    .recap-actions { width: 100%; margin-left: 0; }
+    .recap-actions .button { flex: 1; justify-content: center; }
+  }
+}

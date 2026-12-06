@@ -40,6 +40,8 @@ const POPUP_SIDE_SPACE = 72;
 const POPUP_FRAME_HEIGHT = 50;
 /** Peta lebih sempit dari ini (HP) -> padding geser otomatis popup dikecilkan agar kartu muat (lihat juga @container di monitor.css). */
 const NARROW_MAP = 420;
+/** Pin terpilih naik di atas pin lain lewat zIndexOffset Leaflet (z-index inline tak bisa dikalahkan CSS tanpa !important). */
+const SELECTED_Z_OFFSET = 3000;
 /** Jari-jari sebaran mengikuti peta: setengah sisi terpendek − 24 px, antara 90 px dan SPIDER_MAX_RADIUS. */
 const SPIDER_EDGE = 24;
 const SPIDER_MIN_REACH = 90;
@@ -86,6 +88,7 @@ export class MonitorMapController {
   private readonly pins = new Map<string, Leaflet.Marker>();
   private spider: Spider | null = null;
   private selectedId: string | null = null;
+  private readonly baseOffsets = new WeakMap<Leaflet.Marker, number>();
   private fitted = false;
   private animation = 0;
   private readonly timers = new Set<ReturnType<typeof setTimeout>>();
@@ -207,7 +210,10 @@ export class MonitorMapController {
   private pinMarker(point: MapPoint, latlng: Leaflet.LatLng, spider: boolean): Leaflet.Marker {
     const classes = ["att-pin-icon", spider ? "spider-pin" : "", point.attendanceId === this.selectedId ? "is-selected" : ""].filter(Boolean).join(" ");
     const icon = this.L.divIcon({ className: classes, html: pinHtml(point, this.school.radiusM), iconSize: [PIN_SIZE, PIN_SIZE] });
-    const marker = this.L.marker(latlng, { icon, keyboard: true, riseOnHover: true, zIndexOffset: spider ? 1000 : 0 });
+    const base = spider ? 1000 : 0;
+    const selected = point.attendanceId === this.selectedId;
+    const marker = this.L.marker(latlng, { icon, keyboard: true, riseOnHover: true, zIndexOffset: base + (selected ? SELECTED_Z_OFFSET : 0) });
+    this.baseOffsets.set(marker, base);
     marker.bindTooltip(escapeHtml(point.name), { direction: "top", offset: [0, -PIN_SIZE / 2], className: "att-tooltip" });
     marker.on("add", () => marker.getElement()?.setAttribute("aria-label", pinLabel(point, this.school.radiusM)));
     marker.on("click", () => this.openPin(point.attendanceId, marker.getLatLng()));
@@ -333,10 +339,17 @@ export class MonitorMapController {
   }
 
   private select(id: string | null): void {
-    if (this.selectedId) this.markerFor(this.selectedId)?.getElement()?.classList.remove("is-selected");
+    if (this.selectedId) this.mark(this.selectedId, false);
     this.selectedId = id;
-    if (id) this.markerFor(id)?.getElement()?.classList.add("is-selected");
+    if (id) this.mark(id, true);
     this.callbacks.onSelect(id);
+  }
+
+  /** Tandai/lepas pin terpilih: kelas CSS + naikkan urutan tumpuk. */
+  private mark(id: string, selected: boolean): void {
+    const marker = this.markerFor(id);
+    marker?.getElement()?.classList.toggle("is-selected", selected);
+    if (marker) marker.setZIndexOffset((this.baseOffsets.get(marker) ?? 0) + (selected ? SELECTED_Z_OFFSET : 0));
   }
 
   private markerFor(id: string): Leaflet.Marker | undefined {
