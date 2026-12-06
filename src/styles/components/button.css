@@ -21,6 +21,7 @@
   .icon-button:hover:not(:disabled) { background: var(--surface-2); }
   .icon-button:active:not(:disabled) { transform: scale(0.96); }
   .icon-button.is-sm { width: 36px; height: 36px; }
+  @media (pointer: coarse) { .small-button { min-height: var(--tap-min); } .icon-button.is-sm { width: var(--tap-min); height: var(--tap-min); } }
   .icon-button .badge-dot { position: absolute; top: var(--space-2); right: var(--space-2); }
   .text-link, .text-button { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) 0; color: var(--link-color); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; border-radius: 50%; animation: spin 0.8s linear infinite; flex: none; }
