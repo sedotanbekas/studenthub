@@ -77,9 +77,10 @@ test("Tandai semua dibaca -> badge hilang tanpa menunggu 30 detik", async ({ pag
   await page.goto("/hub/notifications");
   await expect(bell(page)).toHaveAttribute("aria-label", "Notifikasi, 3 belum dibaca");
   const before = mock.calls;
+  // Aksi ringan: langsung jalan tanpa dialog, hasilnya toast sebab-akibat.
   await page.getByRole("button", { name: "Tandai semua dibaca" }).first().click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Simpan & lanjutkan" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "Semua notifikasi ditandai dibaca." })).toBeVisible();
   await expect(bell(page)).toHaveAttribute("aria-label", "Notifikasi");
   expect(mock.calls).toBe(before + 1);
 });
