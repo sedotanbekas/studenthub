@@ -162,6 +162,8 @@ test("siswa (demo): Bukan saya mengeluarkan akun dan menjelaskan di halaman masu
   await expect(page.getByText("Akun sebelumnya sudah keluar dari perangkat ini.")).toHaveCount(0);
 });
 test("login: tombol demo per persona (admin, 3 siswa, sponsor, super admin) langsung masuk ke peran itu", async ({ page }) => {
+  // Kartu "Sudah absen pukul 06:42" bergantung jam: kunci waktu ke Senin 08:00 WIB agar tes sama di jam berapa pun.
+  await page.clock.setFixedTime(new Date("2026-12-07T01:00:00Z"));
   const cases: [string, RegExp | string][] = [["Admin sekolah", /Selamat datang, Adinda/], ["Siswa · Alya", "Alya Putri Ramadhani"], ["Siswa · Bima", "Bima Aditya Pratama"], ["Siswa · Citra", "Citra Ayu Lestari"], ["Sponsor", /Selamat datang, Rizky/], ["Super admin", /Selamat datang, Dimas/]];
   for (const [label, heading] of cases) {
     await page.goto("/");
