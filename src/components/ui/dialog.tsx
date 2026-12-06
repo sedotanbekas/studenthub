@@ -52,13 +52,13 @@ export function Dialog({ title, eyebrow, onClose, busy = false, size = "md", var
     e.preventDefault();
     if (!busy) onClose();
   };
-  // Esc ganda Chrome menutup dialog tanpa `cancel`: saat sibuk buka lagi, selain itu tutup lewat pemanggil.
+  // Esc ganda Chrome menutup dialog tanpa `cancel`: selalu buka lagi; bila tidak sibuk, pemanggil memutuskan (unmount membersihkan).
   const onNativeClose = (e: SyntheticEvent<HTMLDialogElement>) => {
     if (!isOwnDialogCancel(e)) return;
     // Close basi (cleanup StrictMode dev menutup lalu mount ulang membuka lagi): dialog sudah terbuka = abaikan.
     if (ref.current?.open) return;
-    if (busy) ref.current?.showModal();
-    else onClose();
+    ref.current?.showModal();
+    if (!busy) onClose();
   };
   return <dialog ref={ref} className={cx("action-dialog", className)} data-size={size} data-variant={variant} aria-labelledby={titleId} role={role === "alertdialog" ? "alertdialog" : undefined} onCancel={onCancel} onClose={onNativeClose}>
     <div className="dialog-heading">

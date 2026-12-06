@@ -75,7 +75,7 @@ export function SchoolRegistrationWizard({ onClose, onDone, onFallback }: Custom
     {index === 1 && <><LocationStep form={form} update={update} />{issues[1] && <p className="field-hint">{issues[1]}</p>}{step(1, 2)}</>}
     {index === 2 && <><BankStep form={form} update={update} />{issues[2] && <p className="field-error">{issues[2]}</p>}{step(2, 3)}</>}
     {index === 3 && <><AdminStep form={form} update={update} />{issues[3] && <p className="field-hint">{issues[3]}</p>}{step(3, 4)}</>}
-    {index === 4 && (created ? <DoneStep created={created} onPrinted={() => setPrinted(true)} onClose={guard.request} /> : <SubmitStep form={form} schoolCreated={Boolean(schoolId)} busy={saving.busy} onSubmit={register} onBack={() => setIndex(3)} />)}
+    {index === 4 && (created ? <DoneStep created={created} printed={printed} onPrinted={() => setPrinted(true)} onClose={guard.request} /> : <SubmitStep form={form} schoolCreated={Boolean(schoolId)} busy={saving.busy} onSubmit={register} onBack={() => setIndex(3)} />)}
     <FormError text={saving.error} />
   </WizardDialog>;
 }
@@ -181,9 +181,11 @@ function SubmitStep({ form, schoolCreated, busy, onSubmit, onBack }: { form: For
   </>;
 }
 
-function DoneStep({ created, onPrinted, onClose }: { created: Created; onPrinted: () => void; onClose: () => void }) {
+function DoneStep({ created, printed, onPrinted, onClose }: { created: Created; printed: boolean; onPrinted: () => void; onClose: () => void }) {
+  // Tautan langkah berikutnya menutup wizard: sembunyikan sampai kata sandi sementara dicetak agar peringatannya tak terlewat.
+  const canLeave = printed || !created.temporaryPassword;
   return <>
-    <WizardOutcome title={`${created.schoolName} terdaftar`} next={[{ label: "Lihat daftar sekolah", href: "/hub/schools" }, { label: "Kelola pengguna", href: "/hub/users" }]}>
+    <WizardOutcome title={`${created.schoolName} terdaftar`} onNavigate={onClose} next={canLeave ? [{ label: "Lihat daftar sekolah", href: "/hub/schools" }, { label: "Kelola pengguna", href: "/hub/users" }] : []}>
       <p>Berikan data masuk berikut ke admin sekolah. Saat masuk pertama, panduan Akademik membantunya menyiapkan semester dan kelas.</p>
     </WizardOutcome>
     <div className="wizard-done-card credentials-table"><strong>{loginHint(created)}</strong>{created.temporaryPassword ? <span>Kata sandi sementara: <code>{created.temporaryPassword}</code> (hanya tampil sekali)</span> : <span>Memakai kata sandi awal yang kamu isi.</span>}</div>

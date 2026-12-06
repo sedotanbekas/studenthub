@@ -17,7 +17,14 @@ export function AccountDialog({ eyebrow, title, busy = false, onClose, footer, c
   const titleId = useId();
   useModalDialog(dialog);
   const close = () => { if (!busy) onClose(); };
-  return <dialog ref={dialog} className="action-dialog account-dialog" aria-labelledby={titleId} aria-busy={busy || undefined} onCancel={e => { if (!isOwnDialogCancel(e)) return; e.preventDefault(); close(); }}>
+  // Esc ganda Chrome menutup dialog tanpa `cancel`: close basi (sudah terbuka/terlepas) diabaikan; selain itu buka lagi, lalu tutup lewat pemanggil bila tidak sibuk.
+  const onNativeClose = () => {
+    const element = dialog.current;
+    if (!element || element.open || !element.isConnected) return;
+    element.showModal();
+    if (!busy) onClose();
+  };
+  return <dialog ref={dialog} className="action-dialog account-dialog" aria-labelledby={titleId} aria-busy={busy || undefined} onCancel={e => { if (!isOwnDialogCancel(e)) return; e.preventDefault(); close(); }} onClose={onNativeClose}>
     <div className="dialog-heading"><div><span className="eyebrow">{eyebrow}</span><h2 id={titleId}>{title}</h2></div><button type="button" className="icon-button" aria-label="Tutup" disabled={busy} onClick={close}><Icon name="close" /></button></div>
     <div className="dialog-body">{children}</div>
     <div className="dialog-footer">{footer}</div>
