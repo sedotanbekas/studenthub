@@ -5,6 +5,7 @@ import "../styles/tokens/primitives.css";
 import "../styles/tokens/school.css";
 import "../styles/tokens/semantic.css";
 import "../styles/tokens/modes.css";
+import "../styles/tokens/domain-brand.css";
 import "../styles/base/reset.css";
 import "../styles/base/typography.css";
 import "../styles/base/forms.css";
@@ -25,15 +26,13 @@ import "../styles/shell/topbar.css";
 import "../styles/shell/tab-bar.css";
 import "../styles/shell/identity.css";
 import "../styles/shell/transitions.css";
-import "../styles/legacy/login.css";
+import "../styles/shell/splash.css";
 // CSS fitur lama TIDAK diimpor di sini: dimuat bersama modul fiturnya yang lazy (hub-section & turunannya) agar tidak
 // menghambat render /hub tamu. Berkas: academics, accounts, ads, campaigns, charts, content, monitor, review, roles,
-// school-charts, sponsor, spp, student, wizards. Yang tetap di sini dipakai kerangka/halaman masuk: login, login-art,
-// splash, install, shell-sheets (lembar push/pasang, banner penyamaran). Aturan: docs/design/06-ui-ux.md §3.4.
-import "../styles/legacy/login-art.css";
+// school-charts, sponsor, spp, student, wizards. Yang tetap di sini dipakai kerangka/lembar: shell-sheets (lembar push/pasang,
+// banner penyamaran). Halaman masuk & pasang: pages/login.css & pages/install.css dimuat modul komponennya (login.tsx,
+// school-login.tsx, install.tsx). Aturan: docs/design/06-ui-ux.md §3.4.
 import "../styles/legacy/shell-sheets.css";
-import "../styles/legacy/splash.css";
-import "../styles/legacy/install.css";
 import "../styles/print.css";
 
 export const metadata: Metadata = {

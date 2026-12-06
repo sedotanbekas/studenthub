@@ -10,11 +10,13 @@ import { resolveTheme } from "@/lib/schools/theme-rules";
 import { APPEARANCE_STORAGE_KEY, buildAppearance, resolveIdentity, serializeAppearance } from "@/lib/schools/identity-rules";
 import { demoAllowed, type AppEnv } from "@/lib/frontend/app-env";
 import { demoUnreadCount } from "@/lib/frontend/demo";
+import { isSchoolLoginPath } from "@/lib/frontend/login-rules";
 import { demoPersonaForUser } from "@/lib/frontend/demo-personas";
 import type { SessionHint } from "@/lib/frontend/session-hint";
 import type { Identity } from "@/lib/frontend/types";
 import { unreadBadge } from "@/lib/frontend/unread-badge";
 import { HubContext } from "./context";
+import { GuestContext, type GuestContextValue } from "./guest-context";
 import { ImpersonationBanner, endImpersonation } from "./impersonation-banner";
 import { Brand } from "./icon";
 import { Login } from "./login";
@@ -58,9 +60,10 @@ function useUnreadBadge(me: Identity | null, demo: boolean): number {
 /**
  * Tampilan sekolah milik identitas aktif (warna, bentuk, kepadatan, huruf, logo) — keluar/ganti akun -> bawaan.
  * Berjalan setelah sesi diputuskan (`ready`): saat "Memuat…" cache yang sudah diterapkan appearanceBoot tidak disentuh.
- * Cache localStorage ditulis untuk akun sungguhan (demo tidak menulis cache).
+ * Cache localStorage ditulis untuk akun sungguhan (demo tidak menulis cache). Tamu menghapusnya, kecuali di halaman masuk
+ * sekolah /s/<npsn> yang justru menulisnya (school-login.tsx) agar setelah masuk tampilan sekolah langsung berlaku.
  */
-function useAppearance(me: Identity | null, demo: boolean, ready: boolean) {
+function useAppearance(me: Identity | null, demo: boolean, ready: boolean, onSchoolPage: boolean) {
   const school = me?.school ?? null;
   useLayoutEffect(() => {
     if (!ready) return;
@@ -69,9 +72,19 @@ function useAppearance(me: Identity | null, demo: boolean, ready: boolean) {
     if (demo) return;
     try {
       if (appearance) localStorage.setItem(APPEARANCE_STORAGE_KEY, serializeAppearance(appearance));
-      else localStorage.removeItem(APPEARANCE_STORAGE_KEY);
+      else if (!onSchoolPage) localStorage.removeItem(APPEARANCE_STORAGE_KEY); // halaman masuk sekolah (/s) menulis cache-nya sendiri
     } catch { /* penyimpanan diblokir: tampilan tetap diterapkan, hanya tanpa cache */ }
-  }, [school, demo, ready]);
+  }, [school, demo, ready, onSchoolPage]);
+}
+
+/** Halaman masuk sekolah (/s/...): tamu melihatnya di dalam kerangka; yang sudah punya sesi dialihkan ke /hub. */
+const isSchoolPage = (pathname: string): boolean => pathname === "/s" || pathname.startsWith("/s/");
+
+function useSchoolLoginBounce(me: Identity | null, pathname: string): boolean {
+  const router = useRouter();
+  const bounce = Boolean(me) && isSchoolLoginPath(pathname);
+  useLayoutEffect(() => { if (bounce) { cancelPageSlide(); router.replace("/hub", { scroll: false }); } }, [bounce, router]);
+  return bounce;
 }
 
 /** Bagian milik peran lain (mis. lewat tombol kembali setelah ganti akun) -> alihkan ke beranda. */
@@ -206,13 +219,16 @@ export function HubShell({ hint, env, children }: { hint: SessionHint; env: AppE
   const drawer = useDrawer(pathname);
   const search = useMenuSearch(Boolean(me));
   const unread = useUnreadBadge(me, demo);
-  useAppearance(me, demo, session.ready);
+  const schoolPage = isSchoolPage(pathname);
+  const bounce = useSchoolLoginBounce(me, pathname);
+  useAppearance(me, demo, session.ready, schoolPage);
   useSectionGuard(me, section);
   useAppWorker(Boolean(me));
   const toast = notice ? <Toast message={notice} /> : null;
+  const guest = useMemo<GuestContextValue>(() => ({ env, notice: session.loginNotice, onLogin: session.login, onDemo: session.startDemo }), [env, session.loginNotice, session.login, session.startDemo]);
   if (sections.failed) return <main className="standalone"><Brand /><p>Halaman gagal dimuat. Periksa koneksi internet lalu coba lagi.</p><Button variant="primary" onClick={() => void loadSections()}>Coba lagi</Button></main>;
   if (!session.ready || resuming || !sections.ready) return <main className="standalone"><Brand /><div className="loader" /><p>Memuat…</p></main>;
   // Suspense: halaman masuk (HTML server) dihidrasi bertahap setelah kerangka, bukan dalam satu long task (TBT).
-  if (!me) return <><Suspense fallback={null}><Login env={env} notice={session.loginNotice} onLogin={session.login} onDemo={session.startDemo} /></Suspense>{toast}</>;
-  return <SignedInShell me={me} env={env} session={session} section={section} unread={unread} drawer={drawer} search={search}>{children}</SignedInShell>;
+  if (!me) return <><Suspense fallback={null}>{schoolPage ? <GuestContext.Provider value={guest}>{children}</GuestContext.Provider> : <Login env={env} notice={session.loginNotice} onLogin={session.login} onDemo={session.startDemo} />}</Suspense>{toast}</>;
+  return <SignedInShell me={me} env={env} session={session} section={section} unread={unread} drawer={drawer} search={search}>{bounce ? null : children}</SignedInShell>;
 }

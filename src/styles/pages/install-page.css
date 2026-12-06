@@ -1,0 +1,27 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Halaman publik /pasang (hanya dimuat rute itu): satu tindakan utama sesuai HP, QR + WhatsApp sebagai jalan kedua. HP bertumpuk, layar lebar dua kolom. */
+  .install-page { display: grid; gap: var(--space-4); align-content: start; width: min(980px, 100%); min-height: 100dvh; margin: 0 auto; padding: max(var(--space-6), env(safe-area-inset-top)) var(--space-4) calc(var(--space-8) + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  .install-hero { align-items: flex-start; gap: var(--space-3); }
+  .install-app-icon { width: 88px; height: 88px; border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
+  .install-hero h1 { font-size: clamp(1.625rem, 6vw, 2.125rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .install-lead { color: var(--text-3); }
+  .install-action { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); width: 100%; min-height: 96px; }
+  .install-action .install-steps { align-self: stretch; }
+  .install-message { font-weight: var(--weight-bold); color: var(--text-2); }
+  .install-share { flex-flow: row wrap; align-items: center; }
+  .install-qr { flex: none; width: 176px; height: 176px; padding: 6px; background: var(--n-0); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); }
+  .install-qr svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+  .install-share-body { display: flex; flex: 1 1 240px; flex-direction: column; gap: var(--space-3); min-width: 0; }
+  .install-share-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .install-url { color: var(--text-3); font-size: var(--text-xs); overflow-wrap: anywhere; }
+  .install-guide details { padding-top: var(--space-3); border-top: var(--border-w) solid var(--border-1); }
+  .install-guide summary { padding: var(--space-2) 0; font-weight: var(--weight-bold); cursor: pointer; }
+  .install-guide .install-steps { margin-top: var(--space-2); }
+  .install-footer { text-align: center; }
+  @media (min-width: 860px) {
+    .install-page { grid-template-columns: 1.15fr 1fr; padding-top: var(--space-16); }
+    .install-guide, .install-footer { grid-column: 1 / -1; }
+    .install-share { flex-direction: column; align-items: flex-start; }
+  }
+}

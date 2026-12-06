@@ -1,5 +1,6 @@
 "use client";
 import { scrollKey } from "@/lib/frontend/scroll-memory-rules";
+import { APPEARANCE_STORAGE_KEY, parseAppearance } from "@/lib/schools/identity-rules";
 import { PRESENCE_KEY, RESUME_KEY, SPLASH_MS, isHexColor, parsePresence, parseResume, returnSplashDue, revealDelay, revealZoom, type ResumeRecord, type SplashTint } from "@/lib/frontend/splash-rules";
 
 /**
@@ -12,6 +13,8 @@ import { PRESENCE_KEY, RESUME_KEY, SPLASH_MS, isHexColor, parsePresence, parseRe
  * Masker baru dibuka setelah halaman tujuan siap (sesi dimuat, halaman terakhir dilanjutkan), paling
  * lambat SPLASH_MS.holdMax. "Terakhir terlihat" dicatat di localStorage (bersama semua tab) setiap
  * detak, saat tab disembunyikan, dan saat halaman ditutup; kembali setelah > 5 menit memutar splash.
+ * Tampilan sekolah (cache studenthub_identity): logo sekolah > logo aplikasi > tanda bawaan, nama sekolah di bawah logo
+ * (skinSplash); tirai memakai warna banner sekolah — di halaman masuk sekolah /s dibaca dari <main class="school-login">.
  */
 export type SplashView = "loading" | "login" | "app";
 type SplashKind = "load" | "return" | "login" | "logout";
@@ -27,6 +30,9 @@ const STATE_KEY = "__studenthubSplash";
 const SPLASH_IMAGES = ["/brand/splash-body.webp", "/brand/splash-tassel.webp", "/brand/splash-shape.webp"];
 /** Tombol Masuk di halaman masuk: tujuan tirai saat keluar (asal tirai saat masuk). */
 const LOGIN_BUTTON = ".login-box .button.primary";
+const SCHOOL_LOGIN = "main.school-login";
+/** Logo sekolah tampil dalam lingkaran: jari-jari dalamnya setengah sisi logo (sedikit di bawahnya agar tepi tak terpotong). */
+const SCHOOL_INSCRIBED = 0.48;
 
 interface SplashState {
   kind: SplashKind | null;
@@ -58,6 +64,7 @@ function state(): SplashState {
 function initialState(): SplashState {
   const booted = root().dataset.splash === "intro";
   if (booted && !root().style.getPropertyValue(TINT_VARS.a)) applyTint(currentTint());
+  if (booted) skinSplash();
   return {
     kind: booted ? "load" : null, startedAt: booted ? Number(root().dataset.splashAt) : 0, scheduled: false,
     paused: booted && document.visibilityState === "hidden", timers: [], view: "loading", pathname: location.pathname,
@@ -79,9 +86,9 @@ function clearTimers(): void {
   s.timers = [];
 }
 
-/** Warna tema yang sedang tampil (banner sekolah) — hanya bila semuanya hex sah. */
+/** Warna tema yang sedang tampil (banner sekolah) — hanya bila semuanya hex sah. Tamu di /s: warna ada di <main> halaman masuk sekolah, bukan di :root. */
 function currentTint(): SplashTint | null {
-  const css = getComputedStyle(root());
+  const css = getComputedStyle(document.querySelector(SCHOOL_LOGIN) ?? root());
   const read = (name: string) => css.getPropertyValue(name).trim().toLowerCase();
   const tint = { a: read("--banner"), b: read("--banner-2"), ink: read("--on-banner"), glow: read("--animation") };
   return isHexColor(tint.a) && isHexColor(tint.b) && isHexColor(tint.ink) && isHexColor(tint.glow) ? tint : null;
@@ -91,6 +98,18 @@ function currentTint(): SplashTint | null {
 function applyTint(tint: SplashTint | null): void {
   if (!tint) return;
   for (const [key, name] of Object.entries(TINT_VARS)) root().style.setProperty(name, tint[key as keyof SplashTint]);
+}
+
+/** Logo & nama sekolah dari cache tampilan dipasang di splash (atribut + variabel pada elemennya); tanpa cache = splash bawaan. */
+function skinSplash(): void {
+  const el = screen();
+  const name = el?.querySelector(".splash-school-name");
+  if (!el || !name) return;
+  const school = parseAppearance(readStorage(APPEARANCE_STORAGE_KEY));
+  name.textContent = school?.name ?? "";
+  if (school) el.dataset.school = "1"; else delete el.dataset.school;
+  if (school?.logo) { el.dataset.schoolLogo = "1"; el.style.setProperty("--school-logo", `url("${school.logo}&size=256")`); }
+  else { delete el.dataset.schoolLogo; el.style.removeProperty("--school-logo"); }
 }
 
 /** Di atas dialog modal yang sedang terbuka (top layer), bila Popover API tersedia. */
@@ -119,7 +138,7 @@ function minimumMs(kind: SplashKind): number {
 function setZoom(): void {
   const size = screen()?.querySelector<HTMLElement>(".splash-art")?.offsetWidth ?? 0;
   // Logo unggahan (Pengaturan aplikasi): jari-jari dalam siluetnya dibawa splash-screen.tsx di data-inscribed.
-  const inscribed = Number(screen()?.dataset.inscribed);
+  const inscribed = root().dataset.schoolLogo !== undefined || screen()?.dataset.schoolLogo ? SCHOOL_INSCRIBED : Number(screen()?.dataset.inscribed);
   root().style.setProperty("--splash-zoom", String(revealZoom(window.innerWidth, window.innerHeight, size, Number.isFinite(inscribed) && inscribed > 0 ? inscribed : undefined)));
 }
 
@@ -135,6 +154,7 @@ function start(kind: SplashKind, onTop: boolean): void {
   const s = state();
   clearTimers();
   Object.assign(s, { kind, scheduled: false, paused: false, startedAt: performance.now() });
+  skinSplash();
   root().dataset.splashKind = kind;
   playPhase(openingPhase(kind));
   if (kind === "logout") setZoom();
