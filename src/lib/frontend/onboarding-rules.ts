@@ -88,7 +88,7 @@ export function schoolSetupSteps(facts: SchoolSetupFacts): ChecklistStep[] {
       href: "/hub/school-settings", cta: "Atur pengingat",
     },
     {
-      key: "students", title: "Data siswa", why: "Siswa baru bisa masuk dan absen setelah akunnya aktif.",
+      key: "students", title: "Siswa", why: "Siswa baru bisa masuk dan absen setelah akunnya aktif.",
       status: c.activeStudentCount > 0 ? "done" : "todo", summary: c.activeStudentCount > 0 ? `${c.activeStudentCount} siswa aktif` : "Belum ada siswa aktif",
       href: "/hub/students", cta: "Tambah atau impor siswa",
     },

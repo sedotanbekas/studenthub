@@ -49,7 +49,7 @@ function ArrearsRow({ row, childLevel }: { readonly row: SppAnalytics["breakdown
   return <li className="home-row">
     <div className="home-row-text"><strong>{row.label}</strong><small>{number(row.overdueStudents)} siswa menunggak</small></div>
     <b className="home-amount">{rupiah(row.overdue.amount)}</b>
-    <LinkButton href={isSchool ? "/hub/billing" : "/hub/spp-analytics"} size="sm" className="home-row-action"
+    <LinkButton href={isSchool ? "/hub/billing" : "/hub/spp-analytics"} size="sm" aria-label={`Pantau ${row.label}`} className="home-row-action"
       onClick={isSchool ? () => setSchool({ id: row.key, name: row.label }) : undefined}>Pantau</LinkButton>
   </li>;
 }
@@ -80,7 +80,7 @@ function SchoolSearchCard() {
     {state.status === "ready" && (state.data.length === 0 ? <p className="muted">Tidak ada sekolah yang cocok.</p>
       : <ul className="home-list" aria-label="Hasil pencarian sekolah">{state.data.map(option => <li key={option.id} className="home-row">
         <div className="home-row-text"><strong>{option.name}</strong>{option.detail && <small>{option.detail}</small>}</div>
-        <LinkButton href="/hub/students" size="sm" className="home-row-action" onClick={() => setSchool({ id: option.id, name: option.name })}>Pantau</LinkButton>
+        <LinkButton href="/hub/students" size="sm" aria-label={`Pantau ${option.name}`} className="home-row-action" onClick={() => setSchool({ id: option.id, name: option.name })}>Pantau</LinkButton>
       </li>)}</ul>)}
   </Card>;
 }

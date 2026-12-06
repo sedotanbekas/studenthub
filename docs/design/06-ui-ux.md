@@ -1521,8 +1521,9 @@ baris.
 
 ### 8.5 Detail baris (`record-dialog.tsx`, C4)
 `Dialog variant="sheet" className="detail-dialog"` (lembar bawah di HP), eyebrow "INFORMASI LENGKAP", isi `Details` /
-dokumen rapor, kaki: aksi baris (urutan: aksi utama primer bila ada satu; bahaya `danger-outline` paling kiri),
-"Cetak / PDF", "Selesai". Detail bersarang & dialog khusus (`RecordDialogRenderer`) tetap didukung.
+dokumen rapor, kaki (urutan terimplementasi): "Ubah" (aksi utama, primer) → aksi lain → aksi berbahaya
+(`danger-outline`) dipisah garis pemisah → "Cetak / PDF" → "Selesai". Alasan: aksi yang paling sering dipakai di awal, yang
+merusak dijauhkan dari ibu jari dan dari "Selesai" agar tidak tertekan tak sengaja. Detail bersarang & dialog khusus (`RecordDialogRenderer`) tetap didukung.
 
 ### 8.6 Konfirmasi & aksi langsung
 - `runsImmediately(op)` → tanpa dialog: kirim langsung, tombol `busy`, sukses → toast `IMMEDIATE_SUCCESS[op.id]`,
