@@ -9,8 +9,9 @@ import { INSTALL_FEEDBACK, InstallSteps, useInstallMode } from "./install";
 
 /**
  * Halaman publik /pasang (tanpa login): tombol/langkah pasang sesuai HP pengunjung, kode QR & tautan bagikan untuk
- * sekolah (WhatsApp), serta langkah Android & iPhone untuk membantu orang lain. Isi bergantung perangkat dirender
- * setelah hidrasi (HTML server = kerangka).
+ * sekolah (WhatsApp), serta langkah Android & iPhone untuk membantu orang lain. Satu tindakan utama (primer) = yang sesuai
+ * HP pengunjung (Pasang sekarang / Buka aplikasi / langkah); QR & WhatsApp tombol sekunder. Isi bergantung perangkat
+ * dirender setelah hidrasi (HTML server = kerangka).
  */
 interface InstallPageProps { appName: string; iconUrl: string; qrSvg: string; pageUrl: string }
 
@@ -71,7 +72,7 @@ function ShareCard({ appName, qrSvg, pageUrl }: Omit<InstallPageProps, "iconUrl"
       <h2>Bagikan ke orang tua &amp; siswa</h2>
       <p className="install-intro">Pindai kode QR ini dengan kamera HP, atau kirim tautannya.</p>
       <div className="install-share-actions">
-        <a className="button primary small-button" href={whatsappShareUrl(text)} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a>
+        <a className="button secondary small-button" href={whatsappShareUrl(text)} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a>
         {canShare && <button type="button" className="button secondary small-button" onClick={() => void share()}>Bagikan…</button>}
         <button type="button" className="button secondary small-button" onClick={() => void copy()}><Icon name="copy" size={15} />{copied ? "Tautan disalin" : "Salin tautan"}</button>
       </div>

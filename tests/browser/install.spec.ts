@@ -134,3 +134,15 @@ test("/pasang: Android dengan tawaran -> Pasang sekarang; di dalam Instagram -> 
   await expect(inApp.locator(".install-action")).toContainText("Buka di Chrome");
   await inApp.context().close();
 });
+
+test("/pasang: satu tombol primer (Pasang sekarang); QR, WhatsApp & Salin tautan sekunder", async ({ browser }) => {
+  const page = await phone(browser, ANDROID);
+  await offerInstall(page);
+  await page.goto("/pasang");
+  await expect(page.getByRole("button", { name: "Pasang sekarang" })).toBeVisible();
+  await expect(page.locator(".install-page .button.primary")).toHaveCount(1);
+  await expect(page.getByRole("link", { name: "Kirim lewat WhatsApp" })).toHaveClass(/secondary/);
+  await expect(page.locator(".install-qr svg")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.context().close();
+});

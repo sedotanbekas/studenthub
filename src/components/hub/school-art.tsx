@@ -2,7 +2,7 @@
  * Ilustrasi gedung sekolah beranimasi untuk halaman masuk (permintaan pemilik 2026-10-07): menara jam,
  * serambi berpilar, dua sayap gedung, halaman berumput. SVG sebaris (tanpa unduhan gambar, ramah
  * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS dan gerakannya diatur
- * src/styles/login-art.css (mati sendiri bila prefers-reduced-motion).
+ * src/styles/pages/login.css (mati sendiri bila prefers-reduced-motion). Gerak dibatasi: awan, bendera, jendela menyala.
  *
  * Gedung selalu utuh ("meet", rata bawah); rumput & jalan dilukis jauh melewati viewBox ke kiri-kanan
  * sehingga halaman tetap memenuhi lebar panel apa pun (kelebihannya dipotong panel cerita).
@@ -10,12 +10,12 @@
 const WING_COLUMNS = [0, 1, 2, 3, 4, 5, 6, 7];
 /** Jendela yang sesekali menyala (indeks baris-kolom) -- tampak hidup tanpa terlalu ramai. */
 const LIT = new Set(["l-0-2", "l-1-5", "r-0-4", "r-1-1", "r-0-7"]);
-/** Rumpun rumput kecil yang bergoyang: [x, y, skala, jeda detik] -- di luar jalan masuk. */
-const GRASS: [number, number, number, number][] = [
-  [-300, 330, 1, 0], [-240, 362, 1.2, 0.8], [-170, 318, 0.9, 1.6], [-110, 348, 1.1, 0.4], [-50, 326, 1, 2.2],
-  [8, 352, 1.2, 1.1], [52, 318, 0.9, 0.2], [96, 362, 1.1, 1.8], [128, 328, 1, 0.9], [196, 314, 0.8, 2.6], [70, 372, 1.3, 1.4],
-  [404, 314, 0.8, 1.3], [470, 330, 1, 0.5], [500, 366, 1.2, 2], [548, 320, 0.9, 0.7], [592, 350, 1.1, 1.5],
-  [648, 324, 1, 0.1], [700, 360, 1.2, 1.9], [756, 330, 0.9, 1], [820, 352, 1.1, 2.4], [880, 322, 1, 0.6], [530, 374, 1.3, 1.2],
+/** Rumpun rumput kecil: [x, y, skala] -- di luar jalan masuk (diam; rumput yang bergoyang membebani HP murah). */
+const GRASS: [number, number, number][] = [
+  [-300, 330, 1], [-240, 362, 1.2], [-170, 318, 0.9], [-110, 348, 1.1], [-50, 326, 1],
+  [8, 352, 1.2], [52, 318, 0.9], [96, 362, 1.1], [128, 328, 1], [196, 314, 0.8], [70, 372, 1.3],
+  [404, 314, 0.8], [470, 330, 1], [500, 366, 1.2], [548, 320, 0.9], [592, 350, 1.1],
+  [648, 324, 1], [700, 360, 1.2], [756, 330, 0.9], [820, 352, 1.1], [880, 322, 1], [530, 374, 1.3],
 ];
 
 export function SchoolArt({ className }: { className?: string }) {
@@ -48,7 +48,6 @@ function Sky() {
     <g className="sh-cloud sh-cloud-a"><ellipse cx="96" cy="70" rx="44" ry="15" /><ellipse cx="122" cy="58" rx="26" ry="18" /><ellipse cx="78" cy="62" rx="20" ry="13" /></g>
     <g className="sh-cloud sh-cloud-b"><ellipse cx="250" cy="44" rx="34" ry="11" /><ellipse cx="268" cy="35" rx="19" ry="13" /></g>
     <g className="sh-cloud sh-cloud-c"><ellipse cx="530" cy="138" rx="30" ry="10" /><ellipse cx="546" cy="130" rx="16" ry="11" /></g>
-    <g className="sh-birds"><path d="M0 0q6-7 12 0q6-7 12 0" /><path d="M30 10q5-6 10 0q5-6 10 0" /></g>
   </g>;
 }
 
@@ -114,8 +113,8 @@ function Ground() {
     <ellipse className="sh-bush" cx="452" cy="300" rx="34" ry="14" />
     <ellipse className="sh-bush" cx="36" cy="302" rx="24" ry="10" />
     <ellipse className="sh-bush" cx="566" cy="302" rx="26" ry="10" />
-    {GRASS.map(([x, y, s, delay]) => <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s * 1.3})`}>
-      <path className="sh-grass" d="M-7 0Q-9-7-14-11Q-7-7-4 0ZM-4 0Q-5-11-4-19Q0-10 0 0ZM-1 0Q1-13 4-22Q4-11 3 0ZM2 0Q6-9 12-14Q7-7 6 0ZM5 0Q10-4 15-5Q9-2 8 0Z" style={{ animationDelay: `${delay}s` }} />
+    {GRASS.map(([x, y, s]) => <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${s * 1.3})`}>
+      <path className="sh-grass" d="M-7 0Q-9-7-14-11Q-7-7-4 0ZM-4 0Q-5-11-4-19Q0-10 0 0ZM-1 0Q1-13 4-22Q4-11 3 0ZM2 0Q6-9 12-14Q7-7 6 0ZM5 0Q10-4 15-5Q9-2 8 0Z" />
     </g>)}
   </g>;
 }

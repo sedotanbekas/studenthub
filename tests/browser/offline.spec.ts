@@ -14,6 +14,7 @@ test("aplikasi terpasang tanpa internet: halaman offline + Coba lagi; tersambung
   await page.goto("/hub");
   await expect(page.getByRole("heading", { name: "Kamu sedang offline" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Coba lagi" })).toBeVisible();
+  await expect(page.getByText("Begitu tersambung, halaman terbuka lagi otomatis")).toBeVisible();
   await context.setOffline(false);
   await expect(page.getByRole("heading", { name: "Kamu sedang offline" })).toBeHidden({ timeout: 15_000 });
   await expect(page).toHaveURL(/\/hub$/);

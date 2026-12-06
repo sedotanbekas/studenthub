@@ -1,0 +1,76 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Halaman masuk umum (/hub) & halaman masuk sekolah (/s/<npsn>): panel cerita/identitas bergradien banner + kartu formulir. */
+  .login-page { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--surface-1); font-family: var(--font-body); }
+  .login-story, .login-identity { position: relative; isolation: isolate; overflow: hidden; margin: 0; background: linear-gradient(150deg, var(--banner), var(--banner-2)); color: var(--on-banner); --focus-color: var(--on-banner); }
+  .login-story { display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-10) var(--space-12) 0; }
+  .login-story .brand { color: var(--on-banner); }
+  .login-story .brand-hub { color: color-mix(in srgb, var(--on-banner) 70%, var(--brand-hub-bright)); }
+  .login-story .brand-logo { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--n-0) 90%, transparent)) drop-shadow(0 4px 10px color-mix(in srgb, var(--n-950) 25%, transparent)); }
+  .login-story h1, .login-identity h1 { color: var(--on-banner); }
+  .login-story h1 { max-width: 14ch; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; }
+  .login-story p { margin-top: var(--space-4); font-size: var(--text-lg); color: var(--on-banner-muted); }
+  /* Latar cerita memudar ke putih dari garis miring separuh tinggi ke bawah; di atas latar, di bawah isi. */
+  .login-story::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(171deg, transparent 46%, color-mix(in srgb, var(--surface-1) 30%, transparent) 56%, color-mix(in srgb, var(--surface-1) 72%, transparent) 66%, var(--surface-1) 84%); }
+  .login-art { flex: none; width: calc(100% + 96px); height: min(50vh, 430px); margin: var(--space-3) -48px -40px; }
+  .login-form-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); padding: var(--space-8) var(--space-5); }
+  .login-box { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-lg); background: var(--surface-1); }
+  .login-box h2 { font-size: var(--text-2xl); line-height: var(--leading-2xl); }
+  .login-box > p { color: var(--text-3); }
+  .login-box form { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-2); }
+  .login-hint { min-height: var(--leading-xs); font-size: var(--text-xs); line-height: var(--leading-xs); }
+  .login-help { font-size: var(--text-sm); color: var(--text-3); text-align: center; }
+  .login-copyright { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--text-3); text-align: center; }
+  .login-box > .login-notice { margin: var(--space-1) 0 var(--space-3); color: var(--primary-ink); }
+  .login-notice strong { display: block; }
+  .login-notice small { display: block; margin-top: 2px; font-weight: var(--weight-semibold); }
+
+  /* Ilustrasi gedung sekolah (school-art.tsx); warna ikut tema. Hanya transform/opacity/fill yang bergerak. */
+  .sh-art { --sh-wall: color-mix(in srgb, var(--primary) 13%, var(--n-0)); --sh-wall-2: color-mix(in srgb, var(--primary) 20%, var(--n-0)); --sh-tower: color-mix(in srgb, var(--primary) 30%, var(--n-0)); --sh-edge: color-mix(in srgb, var(--primary) 22%, var(--n-0)); --sh-window: color-mix(in srgb, var(--banner) 82%, var(--n-950)); display: block; overflow: visible; animation: sh-rise 0.9s var(--ease-out) both; }
+  .sh-stop-roof-a { stop-color: var(--brand-hub); } .sh-stop-roof-b { stop-color: var(--primary); }
+  .sh-stop-lawn-a { stop-color: color-mix(in srgb, var(--secondary) 28%, var(--art-lawn-top)); } .sh-stop-lawn-b { stop-color: color-mix(in srgb, var(--secondary) 45%, var(--art-lawn-bottom)); }
+  .sh-roof { fill: url(#sh-roof); }
+  .sh-trim, .sh-clock, .sh-pole { fill: var(--n-0); }
+  .sh-trim { stroke: var(--sh-edge); }
+  .sh-wall, .sh-wall-2, .sh-tower { stroke: var(--sh-edge); }
+  .sh-shadow { fill: var(--banner); opacity: 0.16; filter: blur(7px); }
+  .sh-grass { fill: color-mix(in srgb, var(--secondary) 70%, var(--art-grass)); }
+  .sh-wall { fill: var(--sh-wall); } .sh-wall-2 { fill: var(--sh-wall-2); } .sh-tower { fill: var(--sh-tower); }
+  .sh-tower-shade { fill: color-mix(in srgb, var(--primary) 40%, var(--n-0)); }
+  .sh-pediment { fill: color-mix(in srgb, var(--primary) 10%, var(--n-0)); }
+  .sh-window { fill: var(--sh-window); stroke: var(--n-0); stroke-width: 2; }
+  .sh-door { fill: var(--sh-window); }
+  .sh-door-glow, .sh-flag { fill: var(--animation); } .sh-door-glow { opacity: 0.18; }
+  .sh-step { fill: var(--art-step); } .sh-step-2 { fill: var(--art-step-2); }
+  .sh-path { fill: color-mix(in srgb, var(--primary) 6%, var(--n-50)); }
+  .sh-bush { fill: color-mix(in srgb, var(--secondary) 80%, var(--art-bush)); }
+  .sh-clock-ring { fill: none; stroke: var(--primary); stroke-width: 2; }
+  .sh-hand { stroke: var(--text-1); stroke-width: 2.4; stroke-linecap: round; }
+  .sh-pole { stroke: var(--n-0); stroke-width: 2; }
+  .sh-sun { fill: color-mix(in srgb, var(--animation) 55%, var(--n-0)); opacity: 0.3; }
+  .sh-cloud { fill: var(--n-0); opacity: 0.85; }
+  .sh-cloud-a { animation: sh-drift 28s ease-in-out infinite alternate; }
+  .sh-cloud-b { animation: sh-drift 22s ease-in-out -6s infinite alternate-reverse; }
+  .sh-cloud-c { animation: sh-drift 30s ease-in-out -12s infinite alternate; }
+  .sh-flag { transform-box: fill-box; transform-origin: 0 50%; animation: sh-wave 1.4s ease-in-out infinite alternate; }
+  .sh-lit { animation: sh-light 5.2s ease-in-out infinite; }
+  @keyframes sh-rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes sh-drift { from { transform: translateX(-24px); } to { transform: translateX(36px); } }
+  @keyframes sh-wave { to { transform: skewY(-8deg) scaleX(0.86); } }
+  @keyframes sh-light { 0%, 40%, 100% { fill: var(--sh-window); } 55%, 85% { fill: var(--art-lit); } }
+  @media (prefers-reduced-motion: reduce) { .sh-art, .sh-art * { animation: none; } }
+
+  @media (min-width: 761px) { .login-story { position: sticky; top: 0; align-self: start; height: 100dvh; } }
+  @media (max-width: 760px) {
+    .login-page { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    .login-story { gap: var(--space-3); padding: calc(var(--space-5) + env(safe-area-inset-top)) var(--space-5) 0; border-radius: 0 0 var(--radius-md) var(--radius-md); }
+    .login-story .brand { font-size: var(--text-xl); }
+    .login-story .brand-logo { width: 36px; height: 36px; }
+    .login-story h1 { max-width: 20ch; font-size: var(--text-xl); line-height: var(--leading-xl); }
+    .login-story p { display: none; }
+    .login-art { width: calc(100% + 40px); height: min(270px, 70vw); margin: 0 -20px; }
+    .login-form-side { position: relative; z-index: 1; padding-top: var(--space-5); }
+    .login-story ~ .login-form-side { margin-top: -30px; padding-top: 0; }
+    .login-copyright { padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom)); }
+  }
+}

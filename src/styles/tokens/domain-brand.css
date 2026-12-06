@@ -1,0 +1,10 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer tokens {
+  :root {
+    /* Splash: kilau & "Hub" ungu (warna merek tetap, tidak ikut tema sekolah). */
+    --brand-spark-gold: #ffc21a; --brand-spark-cyan: #22d3ee; --brand-spark-violet: #c4b5fd; --brand-hub-bright: #8b3dff;
+    /* Ilustrasi gedung di halaman masuk (school-art.tsx). */
+    --art-lit: #fde68a; --art-step: #f1f5fb; --art-step-2: #e2e8f4; --art-lawn-top: #ecfccb; --art-lawn-bottom: #bbf7d0;
+    --art-grass: #22c55e; --art-bush: #34d399;
+  }
+}

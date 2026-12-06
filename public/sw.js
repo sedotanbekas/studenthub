@@ -24,7 +24,7 @@ const OFFLINE_HTML = [
   "@media (prefers-color-scheme:dark){body{background:#0b1220;color:#f1f4f9}svg,p{color:#a3acbd}button{background:#f1f4f9;color:#0b1220}}",
   "</style></head><body><main>",
   "<svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.4M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01\"/></svg>",
-  "<h1>Kamu sedang offline</h1><p>Periksa koneksi internet. Halaman terbuka lagi otomatis begitu tersambung.</p>",
+  "<h1>Kamu sedang offline</h1><p>Periksa koneksi internet.</p><p>Begitu tersambung, halaman terbuka lagi otomatis dan kamu tetap masuk.</p>",
   "<button type=\"button\" onclick=\"location.reload()\">Coba lagi</button>",
   "</main><script>addEventListener('online',function(){location.reload()})</script></body></html>",
 ].join("");
