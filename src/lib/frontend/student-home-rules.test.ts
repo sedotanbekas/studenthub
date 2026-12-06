@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dayProgress, homeCta, type HomeCtaInput } from "./student-home-rules";
+import { dayProgress, homeCta, nextStepText, successCopy, type HomeCtaInput } from "./student-home-rules";
 
 const base: HomeCtaInput = {
   schoolDay: { isSchoolDay: true, reason: "SCHOOL_DAY", holidayName: null },
@@ -61,4 +61,16 @@ test("dayProgress: masuk bila HADIR/TERLAMBAT, pulang bila jam pulang terisi", (
   assert.deepEqual(dayProgress({ ...base, record: { ...present, status: "TERLAMBAT", checkOutTimeLocal: "14:00" } }), { checkedIn: true, checkedOut: true });
   assert.deepEqual(dayProgress({ ...base, record: { ...present, status: "IZIN" } }), { checkedIn: false, checkedOut: false });
   assert.deepEqual(dayProgress({ ...base, record: { ...present, status: "ALPHA", checkInTimeLocal: null } }), { checkedIn: false, checkedOut: false });
+});
+
+test("langkah berikutnya (Peak-End): absen masuk dengan jam pulang, tanpa jam pulang, dan absen pulang", () => {
+  assert.equal(nextStepText("in", "15:00"), "Absen pulang dibuka pukul 15:00.");
+  assert.equal(nextStepText("in", null), "Absen pulang dibuka setelah jam belajar.");
+  assert.equal(nextStepText("out", "15:00"), "Sampai jumpa besok.");
+});
+
+test("judul & lencana layar absen tercatat: tepat waktu, terlambat (menit), pulang", () => {
+  assert.deepEqual(successCopy("in", false, 0), { title: "Kamu hadir tepat waktu", badge: "Tepat waktu" });
+  assert.deepEqual(successCopy("in", true, 12), { title: "Tercatat terlambat 12 menit", badge: "Terlambat" });
+  assert.deepEqual(successCopy("out", false, 0), { title: "Kamu sudah absen pulang", badge: "Pulang tercatat" });
 });
