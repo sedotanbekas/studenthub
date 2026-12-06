@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import { api } from "@/lib/frontend/api";
 import { demoRows } from "@/lib/frontend/demo";
 import { prefsSavedMessage, prefsSummary } from "@/lib/frontend/notification-prefs-rules";
@@ -44,13 +46,13 @@ export function NotificationPrefsCard() {
   const [editing, setEditing] = useState(false);
   const { data, error } = useMyPreferences(version);
   if (error) {
-    return <SecurityCard icon="bell" title="Kabar sekolah untuk akun ini" text={LOAD_ERROR}>{error !== LOAD_ERROR && <p className="error-message" role="alert">{error}</p>}<button type="button" className="button secondary small-button" onClick={() => setVersion(v => v + 1)}>Coba lagi</button></SecurityCard>;
+    return <SecurityCard icon="bell" title="Kabar sekolah untuk akun ini" text={LOAD_ERROR}>{error !== LOAD_ERROR ? <ErrorState message={error} onRetry={() => setVersion(v => v + 1)} /> : <Button size="sm" onClick={() => setVersion(v => v + 1)}>Coba lagi</Button>}</SecurityCard>;
   }
-  if (!data) return <div className="skeleton notification-prefs-skeleton" role="status" aria-label="Memuat pilihan notifikasi" />;
+  if (!data) return <Skeleton lines={2} label="Memuat pilihan notifikasi" />;
   const muted = normalizeMutedCategories(data.mutedCategories);
   const note = changedBy(data, me.user.id);
   return <SecurityCard icon="bell" title="Kabar sekolah untuk akun ini" text={<>{prefsSummary(muted)}{note && <small className="muted notification-prefs-note">{note}</small>}</>}
-    action={!editing ? <button type="button" className="button secondary small-button" onClick={() => setEditing(true)}>Atur</button> : undefined}>
+    action={!editing ? <Button size="sm" onClick={() => setEditing(true)}>Atur</Button> : undefined}>
     {editing && <PrefsEditor initial={muted} onCancel={() => setEditing(false)} onSaved={() => { setEditing(false); setVersion(v => v + 1); }} />}
   </SecurityCard>;
 }
@@ -74,7 +76,7 @@ function PrefsEditor({ initial, onCancel, onSaved }: { initial: AdminMutableCate
   }
   return <div className="notification-prefs-editor">
     <NotificationCategoriesField value={draft} onChange={setDraft} disabled={busy} />
-    {error && <p className="error-message" role="alert">{error}</p>}
-    <div className="dialog-footer-inline"><button type="button" className="button secondary small-button" disabled={busy} onClick={onCancel}>Batal</button><button type="button" className="button primary small-button" disabled={busy || !changed} onClick={() => void save()}>{busy ? "Menyimpan…" : "Simpan pilihan"}</button></div>
+    {error && <ErrorState message={error} />}
+    <div className="dialog-footer-inline"><Button size="sm" disabled={busy} onClick={onCancel}>Batal</Button><Button size="sm" variant="primary" disabled={!changed} busy={busy} busyLabel="Menyimpan…" onClick={() => void save()}>Simpan pilihan</Button></div>
   </div>;
 }

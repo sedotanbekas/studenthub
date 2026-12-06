@@ -1,5 +1,6 @@
 "use client";
-import "@/styles/legacy/ads.css";
+import "@/styles/tokens/domain-partner.css";
+import "@/styles/pages/partner.css";
 import { useRef, useState } from "react";
 import { sameOriginMedia } from "@/lib/frontend/ad-media";
 import type { ServedAd } from "@/lib/frontend/ad-types";

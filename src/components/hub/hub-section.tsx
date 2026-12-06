@@ -1,7 +1,6 @@
 "use client";
 import "@/styles/legacy/content-d2.css";
 import "@/styles/legacy/content-d3.css";
-import "@/styles/legacy/content-d4.css";
 import { Fragment, type ReactNode } from "react";
 import { isKnownSection, isRestricted, resolveSection } from "@/lib/frontend/modules";
 import type { Module } from "@/lib/frontend/types";

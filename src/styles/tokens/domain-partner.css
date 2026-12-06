@@ -1,0 +1,7 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer tokens {
+  :root {
+    /* Slot mitra & pratinjau penempatan: lapisan label di atas banner dan bingkai HP tiruan. */
+    --partner-scrim: rgb(15 23 42 / 0.58); --partner-phone: var(--n-900);
+  }
+}
