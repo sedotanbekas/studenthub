@@ -1,7 +1,9 @@
 "use client";
 import "@/styles/legacy/review.css";
-import "@/styles/legacy/student.css";
+import "@/styles/pages/attendance.css";
 import { useCallback, useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import type { LateReasonDto } from "@/lib/attendance/late-reason-rules";
 import type { LateReasonResultDto } from "@/lib/attendance/late-reason-schemas";
 import type { HistoryDto, TodayDto } from "@/lib/attendance/student-schemas";
@@ -19,8 +21,9 @@ import { CheckInFlow, type FlowMode } from "./check-in-flow";
 import { LateReasonPanel } from "./late-reason-form";
 
 /**
- * Halaman "Absensi" siswa: status hari ini + tombol absen masuk / absen pulang (alur layar penuh yang sama) + riwayat
- * bulanan. `?absen=1` membuka absen masuk, `?pulang=1` membuka absen pulang (pintasan beranda siswa).
+ * Halaman "Kehadiran" siswa: status hari ini + tombol absen masuk / absen pulang (alur layar penuh yang sama) + riwayat
+ * bulanan. `?absen=1` membuka absen masuk, `?pulang=1` membuka absen pulang, `?alasan=1` membuka formulir alasan terlambat
+ * (pintasan tombol "Hari ini" di beranda siswa).
  */
 type TodayState = { kind: "loading" } | { kind: "ready"; today: TodayDto } | { kind: "error"; code: string; message: string };
 
@@ -37,7 +40,12 @@ function useToday(version: number): TodayState {
   return state;
 }
 
-/** Buka alur dari pintasan URL (?absen=1 / ?pulang=1) setelah halaman selesai bergeser masuk. */
+/** Pintasan `?alasan=1`: buka formulir alasan terlambat dengan menekan tombol "Isi alasan" di kartu hari ini. */
+function openLateReason(): void {
+  document.querySelector<HTMLButtonElement>(".late-reason-panel .text-button")?.click();
+}
+
+/** Buka alur dari pintasan URL (?absen=1 / ?pulang=1 / ?alasan=1) setelah halaman selesai bergeser masuk. */
 function useShortcut(param: string, allowed: boolean, open: () => void): void {
   useEffect(() => {
     if (!allowed || new URLSearchParams(window.location.search).get(param) !== "1") return;
@@ -64,9 +72,10 @@ export function AttendancePage() {
   const openOut = useCallback(() => setMode("out"), []);
   useShortcut("absen", state.kind === "ready" && state.today.canCheckIn, openIn);
   useShortcut("pulang", state.kind === "ready" && state.today.canCheckOut, openOut);
+  useShortcut("alasan", state.kind === "ready" && state.today.record?.lateReasonEditable === true, openLateReason);
   const onFlowDone = (done: { checkOutTimeLocal: string | null }) => { if (demo && done.checkOutTimeLocal) setDemoCheckOut(done.checkOutTimeLocal); else setVersion(v => v + 1); };
   return <div className="workspace-page attendance-page">
-    <div className="page-heading"><div><h1>Absensi</h1><p>Absen masuk dan absen pulang dengan lokasi dan foto wajah dari HP.</p></div></div>
+    <PageHeader title="Kehadiran" description="Absen masuk dan absen pulang dengan lokasi dan foto wajah dari HP." />
     {state.kind === "loading" ? <div className="panel"><div className="skeleton" /><div className="skeleton" /></div>
       : state.kind === "error" ? state.code === "CHECKIN_MOBILE_ONLY" ? <MobileOnly /> : <div className="error-message" role="alert">{state.message}<button className="text-button" onClick={() => setVersion(v => v + 1)}>Coba lagi</button></div>
       : <TodayCard today={state.today} demoReason={demoReason} onStart={openIn} onCheckOut={openOut} onReasonSaved={onReasonSaved} />}
@@ -84,8 +93,8 @@ function TodayCard({ today, demoReason, onStart, onCheckOut, onReasonSaved }: To
   return <section className={`today-card tone-${headline.tone}`} aria-labelledby="today-title">
     <div><span className="kicker">Hari ini</span><h2 id="today-title">{headline.title}</h2><p>{headline.note}</p>
       {today.pendingLeave && <p className="today-leave">Pengajuan {label(today.pendingLeave.type).toLowerCase()} kamu masih menunggu persetujuan. Absen masuk akan menggantikannya.</p>}</div>
-    {today.canCheckIn && <button className="button primary large" onClick={onStart}><Icon name="location" size={20} />Absen sekarang</button>}
-    {today.canCheckOut && <button className="button primary large" onClick={onCheckOut}><Icon name="logout" size={20} />Absen pulang</button>}
+    {today.canCheckIn && <Button variant="primary" size="lg" icon="location" onClick={onStart}>Absen masuk</Button>}
+    {today.canCheckOut && <Button variant="primary" size="lg" icon="logout" onClick={onCheckOut}>Absen pulang</Button>}
     {late && record && <LateReasonPanel reason={demoReason ?? record.lateReason} editable={record.lateReasonEditable} onSaved={onReasonSaved} />}
   </section>;
 }
