@@ -128,7 +128,7 @@ test("siswa (HP): beranda ringkas, alur absen wajib izin lokasi & kamera sebelum
   await expect(page.getByRole("navigation", { name: "Menu siswa" }).getByRole("link")).toHaveCount(6);
   await expect(page.getByText("Kamu belum absen")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole("navigation", { name: "Menu siswa" }).getByRole("link", { name: "Absen" }).click();
+  await page.getByRole("link", { name: "Absen masuk" }).click();
   const confirm = page.getByRole("dialog", { name: "Konfirmasi akun" });
   await expect(confirm).toBeVisible();
   await expect(confirm).toContainText("Alya Putri Ramadhani");
@@ -142,7 +142,7 @@ test("siswa (HP): beranda ringkas, alur absen wajib izin lokasi & kamera sebelum
   await flow.getByRole("button", { name: "Tutup absensi" }).click();
   await expect(page.getByRole("heading", { name: "Riwayat", exact: false })).toBeVisible();
   // Konfirmasi diingat selama kunjungan halaman: buka lagi langsung ke izin perangkat.
-  await page.getByRole("button", { name: "Absen sekarang" }).click();
+  await page.getByRole("button", { name: "Absen masuk" }).click();
   await expect(page.getByRole("dialog", { name: "Izinkan perangkat" })).toBeVisible();
   await context.close();
 });
@@ -150,7 +150,7 @@ test("siswa (demo): Bukan saya mengeluarkan akun dan menjelaskan di halaman masu
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
   await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Kehadiran" }).click();
-  await page.getByRole("button", { name: "Absen sekarang" }).click();
+  await page.getByRole("button", { name: "Absen masuk" }).click();
   await page.getByRole("dialog", { name: "Konfirmasi akun" }).getByRole("button", { name: "Bukan saya" }).click();
   await expect(page.getByRole("heading", { name: "Senang bertemu lagi." })).toBeVisible();
   await expect(page.getByText("Akun sebelumnya sudah keluar dari perangkat ini.")).toBeVisible();

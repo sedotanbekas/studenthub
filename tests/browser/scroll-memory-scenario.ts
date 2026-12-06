@@ -30,14 +30,14 @@ export async function verifyScrollMemory(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
 
-  // Kunjungan pertama selalu dari atas; gulir Absensi ke bawah.
-  await goTab(page, "Kehadiran", "Absensi");
+  // Kunjungan pertama selalu dari atas; gulir Kehadiran ke bawah.
+  await goTab(page, "Kehadiran", "Kehadiran");
   await expect(page.getByRole("heading", { name: /^Riwayat / })).toBeVisible();
   await expectAt(page, 0);
   const attendanceY = await scrollTo(page, 520);
   expect(attendanceY).toBeGreaterThan(100);
 
-  // Rapor belum pernah dibuka: mulai dari atas walau Absensi tadi tergulir; gulir Rapor ke paling bawah.
+  // Rapor belum pernah dibuka: mulai dari atas walau Kehadiran tadi tergulir; gulir Rapor ke paling bawah.
   await goTab(page, "Rapor", "Rapor");
   await expect(page.getByRole("cell", { name: /Semester/ }).first()).toBeVisible();
   await expectAt(page, 0);
@@ -45,14 +45,14 @@ export async function verifyScrollMemory(page: Page): Promise<void> {
   expect(reportY).toBeGreaterThan(0);
 
   // Kembali ke tab masing-masing: posisi terakhirnya dipulihkan (keluhan utama).
-  await goTab(page, "Kehadiran", "Absensi");
+  await goTab(page, "Kehadiran", "Kehadiran");
   await expectAt(page, attendanceY);
   await goTab(page, "Rapor", "Rapor");
   await expectAt(page, reportY);
 
   // Tombol kembali browser juga memulihkan posisi halaman sebelumnya.
   await page.goBack();
-  await expect(page.getByRole("heading", { level: 1, name: "Absensi" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Kehadiran" })).toBeVisible();
   await waitIdle(page);
   await expectAt(page, attendanceY);
 
@@ -62,7 +62,7 @@ export async function verifyScrollMemory(page: Page): Promise<void> {
   await expect(page).toHaveURL(/\/hub\/my-attendance$/);
   await goTab(page, "Rapor", "Rapor");
   await expectAt(page, reportY);
-  await goTab(page, "Kehadiran", "Absensi");
+  await goTab(page, "Kehadiran", "Kehadiran");
   await expectAt(page, 0);
 
   // Ganti persona demo di halaman yang sama: isinya kini milik akun lain, dimulai dari atas.

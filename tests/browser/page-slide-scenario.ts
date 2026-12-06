@@ -33,7 +33,7 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
-  await page.evaluate(() => document.documentElement.style.setProperty("--page-duration", "1200ms"));
+  await page.evaluate(() => document.documentElement.style.setProperty("--dur-page", "1200ms"));
 
   // Bottom nav, tab tujuan di kanan (Beranda -> Rapor): isi lama & baru bergeser bersebelahan ke kiri.
   await tab(page, "Rapor").click();
@@ -91,13 +91,13 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   await waitIdle(page);
   await expect(page).toHaveURL(/\/hub\/my-reports$/);
 
-  // Ke Beranda lewat tab (di kiri), lalu ubin Absen = halaman di dalam beranda (ala iOS); alur absen
+  // Ke Beranda lewat tab (di kiri), lalu tombol "Absen masuk" di kartu Hari ini = halaman di dalam beranda (ala iOS); alur absen
   // (dialog) baru terbuka setelah halaman selesai bergeser.
   await tab(page, "Beranda").click();
   await waitMode(page, "tab-back");
   await waitIdle(page);
   await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
-  await page.locator(".tile", { hasText: "Absen" }).click();
+  await page.getByRole("link", { name: "Absen masuk" }).click();
   await waitMode(page, "forward");
   expect((await sample(page)).dialog).toBe(false);
   await expect(page.getByRole("dialog", { name: "Konfirmasi akun" })).toBeVisible();
