@@ -201,7 +201,7 @@ test("login dari /s/<npsn>: splash memakai warna banner, logo & nama sekolah (ta
   await page.goto("/s/00000000");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("SMA Cendekia Nusantara");
   expect(phases(await splashLog(page)), "halaman masuk sekolah tanpa splash").toEqual([]);
-  await page.getByLabel("NISN atau email").fill("1234567890");
+  await page.getByLabel("NISN, NPSN, atau email").fill("1234567890");
   await page.locator('input[name="password"]').fill("rahasia123");
   await page.getByRole("button", { name: "Masuk", exact: true }).click();
   await splashDone(page);

@@ -72,6 +72,7 @@ test("penundaan 7 hari di perangkat", () => {
 test("teks: per peran & per jenis perangkat; langkah buka blokir per platform", () => {
   assert.equal(promptText("STUDENT", phone), "Kabar absen, tagihan, dan pengumuman langsung muncul di HP-mu walau aplikasi tertutup.");
   assert.match(promptText("SCHOOL_ADMIN", deviceInfoOf(DESKTOP, env())), /perangkat ini/);
+  assert.match(promptText("SUPER_ADMIN", phone), /^Tinjauan iklan, top-up/);
   assert.equal(feedbackText("on", phone), "Notifikasi aktif. Kabar baru muncul di HP ini.");
   assert.equal(feedbackText("on", deviceInfoOf(DESKTOP, env())), "Notifikasi aktif. Kabar baru muncul di perangkat ini.");
   assert.match(feedbackText("failed", deviceInfoOf(DESKTOP, env())), /^Perangkat ini belum bisa/);

@@ -23,3 +23,15 @@ export function dayProgress(today: HomeCtaInput): DayProgress {
   const { record } = today;
   return { checkedIn: record?.status === "HADIR" || record?.status === "TERLAMBAT", checkedOut: Boolean(record?.checkOutTimeLocal) };
 }
+
+/** Kalimat "Langkah berikutnya" (Peak-End): kapan bisa absen pulang, atau salam pulang. */
+export function nextStepText(mode: "in" | "out", checkOutOpensAt: string | null): string {
+  if (mode === "out") return "Sampai jumpa besok.";
+  return checkOutOpensAt ? `Absen pulang dibuka pukul ${checkOutOpensAt}.` : "Absen pulang dibuka setelah jam belajar.";
+}
+
+/** Judul & lencana layar "absen tercatat". */
+export function successCopy(mode: "in" | "out", late: boolean, lateMinutes: number): { readonly title: string; readonly badge: string } {
+  if (mode === "out") return { title: "Kamu sudah absen pulang", badge: "Pulang tercatat" };
+  return late ? { title: `Tercatat terlambat ${lateMinutes} menit`, badge: "Terlambat" } : { title: "Kamu hadir tepat waktu", badge: "Tepat waktu" };
+}

@@ -58,3 +58,7 @@ test("profil berbentuk asing tidak dipakai (panel pelengkap tidak boleh merobohk
     assert.equal(isSchoolSetupFacts(bad), false, JSON.stringify(bad));
   }
 });
+
+test("judul langkah siswa memakai istilah baku 'Siswa' (glosarium)", () => {
+  assert.equal(schoolSetupSteps(READY).find((s) => s.key === "students")?.title, "Siswa");
+});

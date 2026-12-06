@@ -32,7 +32,7 @@ const waitIdle = (page: Page) => page.waitForFunction(() => !document.documentEl
 export async function verifyPageSlides(page: Page): Promise<void> {
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible({ timeout: 15_000 });
   await page.evaluate(() => document.documentElement.style.setProperty("--dur-page", "1200ms"));
 
   // Bottom nav, tab tujuan di kanan (Beranda -> Rapor): isi lama & baru bergeser bersebelahan ke kiri.

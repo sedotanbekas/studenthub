@@ -47,7 +47,7 @@ export function SchoolLogin({ school }: { school: PublicSchoolDto }) {
       <h2>Masuk ke {school.shortName}</h2>
       <p>Siswa masuk dengan NISN; admin sekolah dengan NPSN atau email.</p>
       <LoginNoticeBox notice={notice} />
-      <LoginForm onLogin={onLogin} origin={school.loginPath} identifierLabel="NISN atau email" />
+      <LoginForm onLogin={onLogin} origin={school.loginPath} identifierLabel="NISN, NPSN, atau email" />
       <LoginInstallLink />
     </div></section>
   </main>;

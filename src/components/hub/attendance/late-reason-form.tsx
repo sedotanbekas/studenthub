@@ -82,11 +82,11 @@ export function LateReasonForm({ initial, onSaved, onCancel }: FormProps) {
   </div>;
 }
 
-interface PanelProps { readonly reason: LateReasonDto | null; readonly editable: boolean; readonly onSaved: (result: LateReasonResultDto) => void }
+interface PanelProps { readonly reason: LateReasonDto | null; readonly editable: boolean; /** Formulir langsung terbuka saat dipasang (pintasan ?alasan=1). */ readonly initialOpen?: boolean; readonly onSaved: (result: LateReasonResultDto) => void }
 
 /** Baris alasan di kartu "Hari ini": belum diisi -> [Isi alasan]; terisi -> teks + [Ubah] selama masih boleh. */
-export function LateReasonPanel({ reason, editable, onSaved }: PanelProps) {
-  const [open, setOpen] = useState(false);
+export function LateReasonPanel({ reason, editable, initialOpen = false, onSaved }: PanelProps) {
+  const [open, setOpen] = useState(initialOpen);
   const [message, setMessage] = useState("");
   if (!reason && !editable) return null;
   if (open) return <div className="late-reason-panel"><LateReasonForm initial={draftOf(reason)} onCancel={() => setOpen(false)} onSaved={result => { setOpen(false); setMessage(result.message); onSaved(result); }} /></div>;

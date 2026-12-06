@@ -77,3 +77,19 @@ export function stepProgress(steps: readonly { readonly title: string }[], index
   const at = Math.min(Math.max(index, 0), steps.length - 1);
   return { text: `Langkah ${at + 1} dari ${steps.length} · ${steps[at]!.title}`, percent: Math.round(((at + 1) / steps.length) * 100) };
 }
+
+export interface QuickOption { readonly value: string; readonly label: string }
+
+const isAllValue = (value: string): boolean => value === "ALL" || value.startsWith("ALL_");
+
+/**
+ * Pilihan chip pintas. Chip "Semua" kosong (= tanpa parameter) hanya dibuat bila skema TIDAK punya bawaan dan tidak ada
+ * nilai ALL sendiri; bila tidak, kosong akan jatuh ke bawaan server (mis. PENDING) dan chip "Semua" menyesatkan.
+ */
+export function quickChipOptions(quick: { readonly options: readonly QuickOption[] }, baselineValue: unknown): QuickOption[] {
+  const hasAll = quick.options.some(o => isAllValue(o.value));
+  if (hasAll || !isBlank(baselineValue)) {
+    return [...quick.options.filter(o => isAllValue(o.value)), ...quick.options.filter(o => !isAllValue(o.value))];
+  }
+  return [{ value: "", label: "Semua" }, ...quick.options];
+}

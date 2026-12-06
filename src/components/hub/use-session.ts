@@ -64,8 +64,17 @@ interface Landing { readonly school: SchoolRef | null; readonly notice: string }
 const NO_LANDING: Landing = { school: null, notice: "" };
 
 /** Masuk dari /s/<npsn>: super admin / admin Pemda memilih sekolah itu (payload publik tanpa id -> cari lewat NPSN); akun sekolah lain diberi tahu. */
+/** Akun sekolah lain mendarat di sekolahnya sendiri: keluar kembali ke halaman masuk sekolahnya, bukan /s/<npsn> yang dibuka. */
+function rememberOwnLoginOrigin(identity: Identity): void {
+  try {
+    const own = parseLoginOrigin(identity.school?.loginPath ?? null);
+    if (own) localStorage.setItem(LOGIN_ORIGIN_KEY, own); else localStorage.removeItem(LOGIN_ORIGIN_KEY);
+  } catch { /* penyimpanan tidak tersedia: keluar ke /hub */ }
+}
+
 async function landingFor(identity: Identity): Promise<Landing> {
   const plan = schoolLandingPlan({ role: identity.user.role, loginPath: identity.school?.loginPath ?? null }, readLoginOrigin());
+  if (plan.kind === "other-school") rememberOwnLoginOrigin(identity);
   if (plan.kind === "other-school") return identity.school ? { school: null, notice: `Akunmu terdaftar di ${identity.school.name}, jadi kamu masuk ke sana.` } : NO_LANDING;
   if (plan.kind !== "preselect") return NO_LANDING;
   try {

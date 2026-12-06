@@ -47,7 +47,7 @@ async function mockApi(page: Page, identity: unknown, extra: (path: string) => u
 }
 
 async function signIn(page: Page, identifier = "1234567890") {
-  await page.getByLabel("NISN atau email").fill(identifier);
+  await page.getByLabel("NISN, NPSN, atau email").fill(identifier);
   await page.locator('input[name="password"]').fill("rahasia123");
   await page.getByRole("button", { name: "Masuk", exact: true }).click();
 }
@@ -59,7 +59,7 @@ test("identitas sekolah: h1 nama, tagline, kota, didukung studenthub.id, noindex
   await expect(page.getByText("Kota Bandung")).toBeVisible();
   await expect(page.locator(".login-identity").getByText("didukung studenthub.id")).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Masuk ke SMA Cendekia" })).toBeVisible();
-  await expect(page.getByLabel("NISN atau email")).toBeVisible();
+  await expect(page.getByLabel("NISN, NPSN, atau email")).toBeVisible();
   await expect(page).toHaveTitle("SMA Cendekia Nusantara — Masuk");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   await expect(page.getByRole("button", { name: /Masuk demo sebagai/ })).toHaveCount(0);
@@ -99,7 +99,7 @@ test("penanda sesi: /s dialihkan ke /hub", async ({ page }) => {
 test("petunjuk jenis akun mengikuti ketikan (spasi diabaikan) dan teks lupa kata sandi menyesuaikan", async ({ page }) => {
   await page.goto(DEMO_PATH);
   const hint = page.locator("#identifier-hint");
-  const identifier = page.getByLabel("NISN atau email");
+  const identifier = page.getByLabel("NISN, NPSN, atau email");
   await expect(page.getByText("Lupa kata sandi? Hubungi admin sekolah.")).toBeVisible();
   await identifier.fill(" 0012 3456 78 ");
   await expect(hint).toHaveText("Masuk sebagai siswa (NISN).");
@@ -155,6 +155,9 @@ test("siswa sekolah lain masuk dari /s: mendarat di sekolahnya sendiri dengan to
   await signIn(page);
   await expect(page.getByRole("status").filter({ hasText: "Akunmu terdaftar di SMA Lain" })).toBeVisible();
   await expect(page).toHaveURL(/\/hub$/);
+  expect(await page.evaluate(() => localStorage.getItem("studenthub_login_origin")), "asal = halaman masuk sekolahnya sendiri").toBe("/s/11111111");
+  await page.getByRole("button", { name: /Keluar dari akun/ }).click();
+  await expect(page).toHaveURL(/\/s\/11111111$/);
 });
 
 test("super admin masuk dari /s: sekolah itu terpilih lewat pencarian NPSN; di luar cakupan -> toast", async ({ page }) => {

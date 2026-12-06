@@ -40,11 +40,6 @@ function useToday(version: number): TodayState {
   return state;
 }
 
-/** Pintasan `?alasan=1`: buka formulir alasan terlambat dengan menekan tombol "Isi alasan" di kartu hari ini. */
-function openLateReason(): void {
-  document.querySelector<HTMLButtonElement>(".late-reason-panel .text-button")?.click();
-}
-
 /** Buka alur dari pintasan URL (?absen=1 / ?pulang=1 / ?alasan=1) setelah halaman selesai bergeser masuk. */
 function useShortcut(param: string, allowed: boolean, open: () => void): void {
   useEffect(() => {
@@ -68,25 +63,28 @@ export function AttendancePage() {
   const loaded = useToday(version);
   const state: TodayState = loaded.kind === "ready" && demo ? { kind: "ready", today: withDemoCheckOut(loaded.today, demoCheckOut) } : loaded;
   const onReasonSaved = (result: LateReasonResultDto) => { if (demo) setDemoReason(result.lateReason); else setVersion(v => v + 1); };
+  // Pintasan ?alasan=1: panel alasan dipasang ulang (key) dengan formulir langsung terbuka.
+  const [reasonShortcut, setReasonShortcut] = useState(0);
+  const openReason = useCallback(() => setReasonShortcut(n => n + 1), []);
   const openIn = useCallback(() => setMode("in"), []);
   const openOut = useCallback(() => setMode("out"), []);
   useShortcut("absen", state.kind === "ready" && state.today.canCheckIn, openIn);
   useShortcut("pulang", state.kind === "ready" && state.today.canCheckOut, openOut);
-  useShortcut("alasan", state.kind === "ready" && state.today.record?.lateReasonEditable === true, openLateReason);
+  useShortcut("alasan", state.kind === "ready" && state.today.record?.lateReasonEditable === true, openReason);
   const onFlowDone = (done: { checkOutTimeLocal: string | null }) => { if (demo && done.checkOutTimeLocal) setDemoCheckOut(done.checkOutTimeLocal); else setVersion(v => v + 1); };
   return <div className="workspace-page attendance-page">
     <PageHeader title="Kehadiran" description="Absen masuk dan absen pulang dengan lokasi dan foto wajah dari HP." />
     {state.kind === "loading" ? <div className="panel"><div className="skeleton" /><div className="skeleton" /></div>
       : state.kind === "error" ? state.code === "CHECKIN_MOBILE_ONLY" ? <MobileOnly /> : <div className="error-message" role="alert">{state.message}<button className="text-button" onClick={() => setVersion(v => v + 1)}>Coba lagi</button></div>
-      : <TodayCard today={state.today} demoReason={demoReason} onStart={openIn} onCheckOut={openOut} onReasonSaved={onReasonSaved} />}
+      : <TodayCard today={state.today} reasonShortcut={reasonShortcut} demoReason={demoReason} onStart={openIn} onCheckOut={openOut} onReasonSaved={onReasonSaved} />}
     <HistoryPanel version={version} />
     {mode && state.kind === "ready" && <CheckInFlow today={state.today} mode={mode} identityConfirmed={confirmedFor === me.user.id} onIdentityConfirmed={() => setConfirmedFor(me.user.id)} onClose={() => setMode(null)} onDone={onFlowDone} />}
   </div>;
 }
 
-interface TodayCardProps { today: TodayDto; demoReason: LateReasonDto | null; onStart: () => void; onCheckOut: () => void; onReasonSaved: (result: LateReasonResultDto) => void }
+interface TodayCardProps { today: TodayDto; reasonShortcut: number; demoReason: LateReasonDto | null; onStart: () => void; onCheckOut: () => void; onReasonSaved: (result: LateReasonResultDto) => void }
 
-function TodayCard({ today, demoReason, onStart, onCheckOut, onReasonSaved }: TodayCardProps) {
+function TodayCard({ today, reasonShortcut, demoReason, onStart, onCheckOut, onReasonSaved }: TodayCardProps) {
   const headline = todayHeadline(today);
   const record = today.record;
   const late = record?.status === "TERLAMBAT";
@@ -95,7 +93,7 @@ function TodayCard({ today, demoReason, onStart, onCheckOut, onReasonSaved }: To
       {today.pendingLeave && <p className="today-leave">Pengajuan {label(today.pendingLeave.type).toLowerCase()} kamu masih menunggu persetujuan. Absen masuk akan menggantikannya.</p>}</div>
     {today.canCheckIn && <Button variant="primary" size="lg" icon="location" onClick={onStart}>Absen masuk</Button>}
     {today.canCheckOut && <Button variant="primary" size="lg" icon="logout" onClick={onCheckOut}>Absen pulang</Button>}
-    {late && record && <LateReasonPanel reason={demoReason ?? record.lateReason} editable={record.lateReasonEditable} onSaved={onReasonSaved} />}
+    {late && record && <LateReasonPanel key={reasonShortcut} initialOpen={reasonShortcut > 0} reason={demoReason ?? record.lateReason} editable={record.lateReasonEditable} onSaved={onReasonSaved} />}
   </section>;
 }
 
