@@ -1,56 +1,18 @@
 "use client";
-import { HubLink as Link } from "./hub-link";
-import { useEffect, useState } from "react";
-import { SchoolSetupPanel } from "./school-setup";
-import type { DashboardSummaryDto } from "@/lib/dashboard/schemas";
-import { api } from "@/lib/frontend/api";
-import { demoSummary, demoRows } from "@/lib/frontend/demo";
-import { number, rupiah } from "@/lib/frontend/format";
-import { modulesFor } from "@/lib/frontend/modules";
-import { pctText } from "@/lib/frontend/school-chart-rules";
-import type { Row } from "@/lib/frontend/types";
+import "@/styles/pages/dashboard.css";
 import { useHub } from "./context";
-import { SchoolCharts } from "./dashboard-charts";
-import { Icon } from "./icon";
+import { AdminHome } from "./homes/admin-home";
+import { PlatformHome } from "./homes/platform-home";
+import { RegionHome } from "./homes/region-home";
 import { SponsorHome } from "./sponsor/sponsor-home";
 
-/** Beranda non-siswa: sponsor punya beranda sendiri; admin sekolah & super admin memakai ringkasan di bawah. */
+/** Penunjuk beranda per peran non-siswa (spesifikasi 06-ui-ux §7): setiap peran punya beranda sendiri di `homes/`. */
 export function Dashboard() {
   const { me } = useHub();
-  return me.user.role === "SPONSOR" ? <SponsorHome /> : <AdminDashboard />;
-}
-
-function AdminDashboard() {
-  const { me, demo } = useHub();
-  const [summary, setSummary] = useState<DashboardSummaryDto | null>(null);
-  const [announcements, setAnnouncements] = useState<Row[]>([]);
-  const [error, setError] = useState("");
-  const [retry, setRetry] = useState(0);
-  const isSchool = me.user.role === "SCHOOL_ADMIN";
-  useEffect(() => {
-    let active = true;
-    if (!isSchool) return;
-    if (demo) { Promise.resolve().then(() => { if (active) { setSummary(demoSummary as DashboardSummaryDto); setAnnouncements(demoRows("/school/announcements") as Row[]); } }); return () => { active = false; }; }
-    api("/school/dashboard/summary").then(r => { if (active) { setSummary(r.data as DashboardSummaryDto); setError(""); } }).catch(e => { if (active) setError(e.message); });
-    api("/school/announcements?limit=3").then(r => { if (active) setAnnouncements(r.data as Row[]); }).catch(() => {});
-    return () => { active = false; };
-  }, [demo, isSchool, retry]);
-  const date = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
-  return <div className="dashboard"><div className="page-heading"><div><h1>Selamat datang, {me.user.name.split(" ")[0]}</h1><p>{date}</p></div>{isSchool && <Link href="/hub/attendance" className="button primary">Pantau kehadiran<Icon name="arrow" size={18} /></Link>}</div>
-    {error && <div className="error-message" role="alert">{error}<button className="text-button" onClick={() => setRetry(v => v + 1)}>Coba lagi</button></div>}
-    {isSchool && !demo && <SchoolSetupPanel />}
-    {isSchool ? <><div className="stat-grid"><Stat title="Siswa aktif" value={summary ? number(summary.students.active) : "—"} icon="users" note={summary ? `${number(summary.students.draft)} siswa masih draf` : "Memuat…"} /><Stat title="Kehadiran hari ini" value={summary ? pctText(summary.attendanceToday.presentPct) : "—"} icon="check" note={summary ? `${number(summary.attendanceToday.present + summary.attendanceToday.late)} siswa sudah hadir` : "Memuat…"} /><Stat title="SPP terkumpul" value={summary ? rupiah(summary.billing.period?.collectedAmount ?? 0) : "—"} icon="wallet" note="Periode bulan berjalan" /><Stat title="Rapor diterbitkan" value={summary ? number(summary.reportCards.published) : "—"} icon="report" note={summary?.reportCards.term?.label ?? "Semester aktif"} /></div><SchoolCharts summary={summary} /><div className="dashboard-columns"><AttentionPanel summary={summary} /><NewsPanel announcements={announcements} /></div></> : <RoleOverview />}
-  </div>;
-}
-function Stat({ title, value, icon, note }: { title: string; value: string; icon: string; note: string }) { return <div className="stat-card"><div><span>{title}</span><span className="stat-icon"><Icon name={icon} size={20} /></span></div><strong>{value}</strong><small>{note}</small></div>; }
-function NewsPanel({ announcements }: { announcements: Row[] }) {
-  return <section className="panel"><div className="panel-heading"><h2>Pengumuman terbaru</h2><Link href="/hub/announcements" className="text-link">Lihat semua <Icon name="arrow" size={15} /></Link></div><ul className="news-list">{announcements.slice(0, 3).map(a => <li key={String(a.id)}><Link href="/hub/announcements"><strong>{String(a.title)}</strong><small>{a.status === "DRAFT" ? "Draf" : "Terbit"}</small></Link></li>)}</ul>{announcements.length === 0 && <p className="empty-line"><Icon name="megaphone" size={22} />Belum ada pengumuman.</p>}</section>;
-}
-function AttentionPanel({ summary }: { summary: DashboardSummaryDto | null }) {
-  const tasks = [{ title: "Pembayaran menunggu verifikasi", note: "Bukti transfer siap untuk ditinjau", count: summary?.billing.pendingVerification ?? 0, href: "/hub/billing", icon: "wallet" }, { title: "Siswa belum diaktifkan", note: "Lengkapi data dan aktifkan akun", count: summary?.students.draft ?? 0, href: "/hub/students", icon: "users" }, { title: "Rapor belum diterbitkan", note: "Periksa nilai sebelum menerbitkan", count: Math.max(0, (summary?.reportCards.activeStudents ?? 0) - (summary?.reportCards.published ?? 0)), href: "/hub/reports", icon: "report" }];
-  return <section className="panel attention-panel"><div className="panel-heading"><h2>Perlu ditindaklanjuti</h2></div><div className="task-list">{tasks.map(t => <Link key={t.title} href={t.href}><span className="stat-icon"><Icon name={t.icon} size={19} /></span><span><strong>{t.title}</strong><small>{t.note}</small></span><b>{number(t.count)}</b><Icon name="chevron" size={14} /></Link>)}</div></section>;
-}
-function RoleOverview() {
-  const { me } = useHub();
-  return <nav className="role-card-grid" aria-label="Menu utama">{modulesFor(me.user.role, me.permissions).slice(0, 6).map(m => <Link key={m.key} className="role-card" href={`/hub/${m.key}`}><span className="stat-icon"><Icon name={m.icon} size={22} /></span><h2>{m.title}</h2><p>{m.description}</p></Link>)}</nav>;
+  switch (me.user.role) {
+    case "SPONSOR": return <SponsorHome />;
+    case "SUPER_ADMIN": return <PlatformHome />;
+    case "REGION_ADMIN": return <RegionHome />;
+    default: return <AdminHome />;
+  }
 }

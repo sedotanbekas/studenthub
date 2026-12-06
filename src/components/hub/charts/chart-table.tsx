@@ -1,5 +1,5 @@
 "use client";
-import "@/styles/legacy/charts.css";
+import "@/styles/patterns/chart.css";
 import type { ChartSeries } from "./trend-chart";
 
 /** Tabel data di balik grafik (terlipat): nilai tetap terjangkau tanpa hover, untuk pembaca layar & cetak. */

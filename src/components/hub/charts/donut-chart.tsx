@@ -1,5 +1,5 @@
 "use client";
-import "@/styles/legacy/charts.css";
+import "@/styles/patterns/chart.css";
 import { useState, type FocusEvent, type PointerEvent } from "react";
 import { donutArcs } from "@/lib/frontend/chart-rules";
 import { number } from "@/lib/frontend/format";

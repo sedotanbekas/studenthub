@@ -1,0 +1,67 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Grafik beranda admin sekolah (src/components/hub/school-charts/*): kartu bulan + tren, lalu per kelas; donat hari ini ada di .home-top. */
+  .school-charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--stack-gap); }
+  .sc-col-main { display: flex; flex-direction: column; gap: var(--stack-gap); min-width: 0; container-type: inline-size; }
+  .sc-panel .panel-heading { align-items: flex-start; flex-wrap: wrap; }
+  .sc-panel .panel-heading > div:first-child { flex: 1 1 220px; min-width: 0; }
+
+  /* Hari ini: panel mengisi tinggi baris; tautan menempel di bawah. */
+  .sc-today .donut { flex: 1 0 auto; justify-content: center; align-content: center; }
+  .sc-today .donut-legend { max-width: 440px; }
+  .sc-link { align-self: flex-start; margin-top: auto; }
+
+  /* Bulan ini: StatTile di dalam kartu pembungkus (satu kartu) + rincian status. */
+  .sc-month > .stat-card.stat-tile { align-items: stretch; justify-content: flex-start; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .sc-month-mix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; margin: var(--space-1) 0 0; padding-top: var(--space-3); border-top: var(--border-w) solid var(--border-1); }
+  /* Kolom lebar: kartu bulan ini menjadi strip (angka | rincian) agar tidak memanjang. */
+  @container (min-width: 560px) {
+    .sc-month { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; column-gap: var(--space-6); }
+    .sc-month-mix { margin: 0; padding: var(--space-1) 0 var(--space-1) var(--space-5); border-top: 0; border-left: var(--border-w) solid var(--border-1); grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  }
+  .sc-month-mix > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-width: 0; }
+  .sc-month-mix dt { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-2); }
+  .sc-month-mix dd { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-heavy); color: var(--text-1); font-variant-numeric: tabular-nums; }
+
+  /* Tren */
+  .sc-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .sc-chart { min-width: 0; }
+  .sc-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+  .sc-highlights > div { min-width: 0; padding: 10px var(--space-3); border-radius: var(--radius-sm); background: var(--surface-2); }
+  .sc-highlights dt { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--text-3); }
+  .sc-highlights dd { margin: 2px 0 0; font-size: var(--text-lg); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-tight); color: var(--text-1); font-variant-numeric: tabular-nums; }
+  .sc-highlights dd small { display: block; font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: 0; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-hint { margin: 0; font-size: var(--text-xs); line-height: var(--leading-sm); color: var(--text-3); }
+  .sc-hint b { color: var(--text-2); }
+
+  /* Per kelas */
+  .sc-group { display: flex; flex-direction: column; gap: 2px; padding: 0 var(--space-1); }
+  .sc-group-title { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 2px; padding: 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-heavy); color: var(--text-3); }
+  .sc-group-attention { padding: 10px var(--space-1) var(--space-1); border-radius: var(--radius-sm); background: var(--status-warning-soft); }
+  .sc-group-attention .sc-group-title { color: var(--status-warning-ink); }
+  .sc-all-good { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--status-success-ink); font-weight: var(--weight-bold); }
+  /* Garis batas perhatian (90%) di setiap lintasan; max = 100 sehingga 90% lebar = 90%. */
+  .sc-classes .bar-track { position: relative; }
+  .sc-classes .bar-track::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(90% - 1px); width: 2px; background: var(--text-1); opacity: 0.4; }
+  .sc-classes-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+  .sc-threshold-key { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--text-3); }
+  .sc-threshold-key i { width: 2px; height: 14px; background: var(--text-1); opacity: 0.4; }
+  .sc-more { min-height: var(--tap-min); }
+
+  /* Keadaan memuat / galat */
+  .sc-month .skeleton.sc-skeleton-value { width: 45%; height: 30px; margin: var(--space-1) 0; }
+  .sc-error { align-items: center; }
+
+  @media (min-width: 1181px) {
+    /* Per kelas selebar penuh: kolom nama kelas dibatasi agar batang tidak terlalu jauh dari labelnya. */
+    .sc-classes .bar-row { grid-template-columns: minmax(96px, 180px) minmax(0, 1fr) 64px; }
+  }
+  @media (max-width: 640px) {
+    .sc-highlights { gap: 6px; }
+    .sc-highlights > div { padding: var(--space-2) 10px; }
+    .sc-highlights dd { font-size: var(--text-md); }
+    .sc-controls { width: 100%; }
+    .sc-controls .segmented { flex: 1 1 100%; }
+    .sc-controls .segmented button { flex: 1; }
+  }
+}

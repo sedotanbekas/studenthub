@@ -205,3 +205,16 @@ test.describe("layar sentuh", () => {
     await expect(panel.locator(".donut-center span")).toHaveText("hadir + terlambat");
   });
 });
+
+test("beranda demo: 'Perlu ditindaklanjuti' & kartu hari ini di atas empat angka, grafik di bawahnya; stat memakai primitif Stat", async ({ page }) => {
+  await openDashboard(page);
+  const attention = page.locator("section.panel", { has: page.getByRole("heading", { name: "Perlu ditindaklanjuti" }) });
+  await expect(attention.locator("li.home-row").first()).toBeVisible();
+  const stats = page.locator(".stat-grid").first();
+  await expect(stats.locator(".stat-card")).toHaveCount(4);
+  const [todayBox, statsBox, chartsBox] = await Promise.all([page.locator(".sc-today"), stats, page.locator(".school-charts")].map(l => l.boundingBox()));
+  expect(todayBox!.y + todayBox!.height).toBeLessThanOrEqual(statsBox!.y + 1);
+  expect(statsBox!.y).toBeLessThan(chartsBox!.y);
+  // Kartu bulan ini membuang bingkai Stat (aturan halaman mengalahkan komponen).
+  expect(await page.locator(".sc-month > .stat-card.stat-tile").evaluate(el => getComputedStyle(el).borderTopWidth)).toBe("0px");
+});
