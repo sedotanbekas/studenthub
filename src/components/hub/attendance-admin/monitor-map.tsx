@@ -1,5 +1,5 @@
 "use client";
-import "leaflet/dist/leaflet.css";
+import "@/styles/patterns/leaflet.css";
 import { Button } from "@/components/ui/button";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { MonitorMapController, type SchoolArea } from "./monitor-map-controller";

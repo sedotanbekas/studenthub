@@ -1,5 +1,6 @@
 "use client";
-import "leaflet/dist/leaflet.css";
+import "@/styles/patterns/map.css";
+import "@/styles/patterns/leaflet.css";
 import { useEffect, useRef } from "react";
 import type { Circle, CircleMarker, Map as LeafletMap } from "leaflet";
 

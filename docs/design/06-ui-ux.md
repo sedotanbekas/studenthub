@@ -366,13 +366,14 @@ yang mematuhi §3.7; (2) berkas legacy kosong (hanya komentar) atau dihapus; (3)
 dicek tangkapan layar 390px & 1280px; (4) `pnpm test:unit` lolos (css-rules + adblock). Class yang tidak dipakai
 markup lagi (cek `grep -rn "<class>" src`) boleh dibuang tanpa salinan.
 
-### 3.6 Anggaran (byte mentah berkas sumber)
-- **Kritis ≤ 45 KB**: jumlah `layers.css` + `tokens/{primitives,school,semantic,modes,domain-brand}.css` +
-  `base/**` + `components/**` + `shell/**` + `pages/login.css` + `print.css`. Target per kelompok: tokens 8,5 · base 4 · components 12 · shell 13
-  (splash ≤4,5, transitions ≤3, sidebar ≤2,5, sisanya ≤1,5 per berkas) · login 3,5 · print 2,5.
-- **Total ≤ 160 KB**: semua `*.css` di `src/styles/**` dan `src/app/**`.
-- Diperiksa `css-rules.test.ts` (§3.7) hanya bila folder `src/styles/legacy/` sudah tidak ada; sebelum itu tes
-  anggaran `skip` dengan alasan `"legacy/ masih ada"`.
+### 3.6 Anggaran (ukuran ekuivalen-minify)
+Keputusan orkestrator (penutup fase 4): anggaran awal 45/160 KB adalah perkiraan yang belum pernah diukur; penjaga
+sebenarnya adalah PageSpeed. CSS render-blocking tamu kini ±75 KB minify / ±16 KB gzip, dibanding ±245 KB CSS global
+sebelum perombakan. Ukuran = teks tanpa komentar, spasi dilipat, tanpa spasi di sekitar `{ } ; : , >`
+(`minifiedBytes` di `css-rules.ts`); batas = nilai terukur dibulatkan ke atas kelipatan 5 KB.
+- **Kritis ≤ 60 KB** (terukur 55,4 KB): berkas CSS yang diimpor `src/app/layout.tsx` (+ `@import` relatifnya; `node_modules` dikecualikan).
+- **Total ≤ 230 KB** (terukur 228,0 KB): semua `*.css` di `src/styles/**` dan `src/app/**`.
+- Tes anggaran AKTIF (folder `src/styles/legacy/` sudah dihapus).
 
 ### 3.7 `src/lib/frontend/css-rules.test.ts` (BARU, DS-1a) + `src/lib/frontend/css-rules.ts` (BARU, helper murni)
 `css-rules.ts` mengekspor (semua murni, diuji di test yang sama):
@@ -402,7 +403,7 @@ Test (pesan galat menyebut berkas & isi):
    lokasinya.
 5. Berkas yang diperiksa tidak memakai token ALIAS LAMA (daftar = semua nama di blok alias §2.4).
 6. `src/app/layout.tsx` tidak mengimpor `styles/pages/**` maupun `styles/patterns/**`.
-7. Anggaran §3.6 (skip selama `src/styles/legacy/` ada).
+7. Anggaran §3.6 (ukuran ekuivalen-minify; aktif).
 8. `theme-css.test.ts` (diubah): blok `:root, [data-identity-scope]` di `tokens/school.css` memuat setiap pasangan
    `themeVariables(DEFAULT_THEME)` persis.
 

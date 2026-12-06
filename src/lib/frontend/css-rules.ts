@@ -128,7 +128,7 @@ export function expectedLayer(file: string): string | null {
   const match = /src\/styles\/([a-z]+)\//.exec(file);
   if (!match) return null;
   const folder = match[1]!;
-  if (folder === "legacy" || folder === "base") return "base";
+  if (folder === "base") return "base";
   return ["tokens", "components", "patterns", "shell", "pages"].includes(folder) ? folder : null;
 }
 
@@ -140,7 +140,10 @@ export function layerViolations(file: string, css: string): string[] {
   const layer = expectedLayer(file);
   if (!layer) return [`${file}: folder tidak dikenal untuk layer`];
   if ((css.split(/\r?\n/, 1)[0] ?? "").trim() !== LAYER_ORDER_LINE) return [`${file}: baris pertama harus "${LAYER_ORDER_LINE}"`];
-  const rest = stripCssComments(css).trim().slice(LAYER_ORDER_LINE.length).trim();
+  const problem = importProblem(file, css);
+  if (problem) return [problem];
+  const rest = stripCssComments(css).trim().slice(LAYER_ORDER_LINE.length).replace(STRIPPED_LAYERED_IMPORT, "").trim();
+  if (rest === "" && layerImportLines(css).length > 0) return [];
   const opener = `@layer ${layer} {`;
   if (!rest.startsWith(opener)) return [`${file}: aturan harus dibungkus "${opener}"`];
   return closingIndex(rest, opener.length) === rest.length - 1 ? [] : [`${file}: ada isi di luar blok "${opener}"`];
@@ -159,7 +162,27 @@ function closingIndex(text: string, from: number): number {
   return -1;
 }
 
-/** Jumlah byte mentah semua isi berkas (anggaran §3.6). */
-export function budgetBytes(contents: readonly string[]): number {
-  return contents.reduce((sum, text) => sum + Buffer.byteLength(text, "utf8"), 0);
+const KNOWN_LAYERS = ["reset", "tokens", "base", "components", "patterns", "shell", "pages", "overrides"];
+const LAYERED_IMPORT = /@import\s+(?:url\(\s*)?["']([^"']+)["']\s*\)?\s+layer\(\s*([\w-]+)\s*\)\s*;/g;
+/** Bentuk yang tersisa setelah stripCssComments (isi string dikosongkan). */
+const STRIPPED_LAYERED_IMPORT = /@import\s+(?:url\(\s*)?(?:""|'')\s*\)?\s+layer\(\s*[\w-]+\s*\)\s*;/g;
+
+const withoutBlockComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, "");
+
+/** Tujuan semua `@import "x" layer(<layer dikenal>);` (urutan kemunculan). */
+export function layerImportLines(css: string): string[] {
+  return [...withoutBlockComments(css).matchAll(LAYERED_IMPORT)].filter(m => KNOWN_LAYERS.includes(m[2]!)).map(m => m[1]!);
+}
+
+/** `@import` selain bentuk berlayer-dikenal dilarang: impor tanpa layer menembus urutan layer. */
+function importProblem(file: string, css: string): string | null {
+  const imports = withoutBlockComments(css).match(/@import\b[^;]*;/g) ?? [];
+  const known = layerImportLines(css).length;
+  return imports.length === known ? null : `${file}: @import harus berbentuk "@import ... layer(<layer dikenal>);"`;
+}
+
+/** Ukuran ekuivalen-minify (byte): tanpa komentar, spasi/baris baru dilipat, tanpa spasi di sekitar { } ; : , > */
+export function minifiedBytes(css: string): number {
+  const text = stripCssComments(css).replace(/\s+/g, " ").replace(/\s*([{};:,>])\s*/g, "$1").replace(/;}/g, "}").trim();
+  return Buffer.byteLength(text, "utf8");
 }

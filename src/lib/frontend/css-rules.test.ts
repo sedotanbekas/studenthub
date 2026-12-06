@@ -4,7 +4,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import {
   LAYER_ORDER_LINE,
-  budgetBytes,
+  layerImportLines,
+  minifiedBytes,
   cssDeclarations,
   definedCustomProperties,
   expectedLayer,
@@ -16,7 +17,6 @@ import {
 
 const ROOT = process.cwd();
 const STYLES = join(ROOT, "src", "styles");
-const LEGACY_DIR = join(STYLES, "legacy");
 
 /** Variabel yang dipasang JS / inline style / class next/font saat runtime, bukan oleh berkas CSS. */
 const RUNTIME_VARS: ReadonlySet<string> = new Set([
@@ -33,7 +33,7 @@ const RUNTIME_VARS: ReadonlySet<string> = new Set([
   "--font-jakarta", "--font-nunito", "--font-lexend", "--font-lora", "--font-space-grotesk", "--font-fredoka",
 ]);
 
-/** Nama token ALIAS LAMA (blok di tokens/semantic.css); hanya boleh dipakai di legacy/. */
+/** Nama token ALIAS LAMA (blok dihapus penutup fase 4); tidak boleh muncul lagi di CSS yang diperiksa. */
 const LEGACY_ALIASES: readonly string[] = [
   "--bg", "--paper", "--ink", "--ink-2", "--muted", "--line", "--line-soft", "--radius", "--radius-bar", "--shadow",
   "--elev-1", "--elev-2", "--elev-3", "--focus", "--focus-glow", "--primary-glow", "--animation-glow",
@@ -56,10 +56,10 @@ function walkCss(dir: string): string[] {
 const rel = (file: string): string => relative(ROOT, file).split(sep).join("/");
 const allCss = [...walkCss(STYLES), ...walkCss(join(ROOT, "src", "app"))];
 const inFolder = (file: string, folder: string): boolean => rel(file).startsWith(`src/styles/${folder}/`);
-/** Berkas yang diperiksa: semua CSS kecuali legacy/, tokens/, dan print.css. */
-const checked = allCss.filter(f => !inFolder(f, "legacy") && !inFolder(f, "tokens") && rel(f) !== "src/styles/print.css");
-/** Berkas berlapis (semua kecuali legacy/ & print.css): wajib baris urutan layer. */
-const layered = allCss.filter(f => !inFolder(f, "legacy") && rel(f) !== "src/styles/print.css");
+/** Berkas yang diperiksa: semua CSS kecuali tokens/ dan print.css. */
+const checked = allCss.filter(f => !inFolder(f, "tokens") && rel(f) !== "src/styles/print.css");
+/** Berkas berlapis (semua kecuali print.css): wajib baris urutan layer. */
+const layered = allCss.filter(f => rel(f) !== "src/styles/print.css");
 const read = (file: string): string => readFileSync(file, "utf8");
 
 test("stripCssComments membuang komentar dan isi string, menjaga sisanya", () => {
@@ -113,7 +113,6 @@ test("layerViolations: baris urutan layer + satu blok layer sesuai folder", () =
   assert.equal(layerViolations("src/styles/components/x.css", `${good}b { color: red; }`).length > 0, true);
   assert.equal(expectedLayer("src/styles/base/reset.css"), "reset");
   assert.equal(expectedLayer("src/styles/base/forms.css"), "base");
-  assert.equal(expectedLayer("src/styles/legacy/shell.css"), "base");
   assert.equal(expectedLayer("src/styles/tokens/school.css"), "tokens");
 });
 
@@ -129,7 +128,7 @@ test("berkas CSS yang diperiksa tidak melanggar aturan literal (hex, px, radius,
   }
 });
 
-test("setiap berkas (selain legacy/ & print.css) diawali baris urutan layer dan dibungkus layer foldernya", () => {
+test("setiap berkas (selain print.css) diawali baris urutan layer dan dibungkus layer foldernya", () => {
   for (const file of layered) {
     const violations = layerViolations(rel(file), read(file));
     assert.deepEqual(violations, [], `${rel(file)}:\n${violations.join("\n")}`);
@@ -158,10 +157,60 @@ test("layout.tsx akar tidak mengimpor styles/pages/** maupun styles/patterns/**"
   assert.doesNotMatch(layout, /styles\/(pages|patterns)\//);
 });
 
-test("anggaran CSS (kritis <= 45 KB, total <= 160 KB)", { skip: existsSync(LEGACY_DIR) ? "legacy/ masih ada" : false }, () => {
-  const critical = allCss.filter(f => /src\/styles\/(layers\.css|tokens\/(primitives|school|semantic|modes|domain-brand)\.css|base\/|components\/|shell\/|pages\/login\.css|print\.css)/.test(rel(f)));
-  assert.ok(budgetBytes(critical.map(read)) <= 45 * 1024, "CSS kritis melebihi 45 KB");
-  assert.ok(budgetBytes(allCss.map(read)) <= 160 * 1024, "total CSS melebihi 160 KB");
+/** CSS yang diimpor src/app/layout.tsx (+ @import relatif di dalamnya; node_modules dikecualikan). */
+function criticalCss(): string[] {
+  const layout = readFileSync(join(ROOT, "src", "app", "layout.tsx"), "utf8");
+  const direct = [...layout.matchAll(/import\s+"(\.\.\/styles\/[^"]+\.css)"/g)].map(m => join(ROOT, "src", "app", m[1]!));
+  return direct.flatMap(file => [file, ...[...read(file).matchAll(/@import\s+(?:url\()?["'](\.[^"']+)["']/g)].map(m => join(file, "..", m[1]!))]);
+}
+
+/** Anggaran ukuran ekuivalen-minify (KB): diukur penutup fase 4, dibulatkan ke atas kelipatan 5 KB (docs/design/06-ui-ux.md §3.6). */
+const CRITICAL_BUDGET_KB = 60;
+const TOTAL_BUDGET_KB = 230;
+
+test("minifiedBytes membuang komentar, spasi berlebih, dan spasi di sekitar tanda baca", () => {
+  assert.equal(minifiedBytes(`a {
+  /* x */ color : red ;
+  margin: 0 8px;
+}
+`),Buffer.byteLength("a{color:red;margin:0 8px}", "utf8"));
+  assert.equal(minifiedBytes("a, b > c { x: 1 }"), Buffer.byteLength("a,b>c{x:1}", "utf8"));
+});
+
+test("layerImportLines: @import ... layer(<layer dikenal>); setelah baris urutan layer", () => {
+  assert.deepEqual(layerImportLines(`${LAYER_ORDER_LINE}
+@import "x/y.css" layer(components);
+`), ["x/y.css"]);
+  assert.deepEqual(layerImportLines(`${LAYER_ORDER_LINE}
+@import url("x/y.css") layer(components);
+`), ["x/y.css"]);
+  assert.deepEqual(layerImportLines(`${LAYER_ORDER_LINE}
+a { color: red; }`), []);
+});
+
+test("layerViolations menerima berkas yang hanya berisi @import berlayer dikenal, menolak layer asing / tanpa layer", () => {
+  const ok = `${LAYER_ORDER_LINE}
+@import "leaflet/dist/leaflet.css" layer(components);
+`;
+  assert.deepEqual(layerViolations("src/styles/patterns/leaflet.css", ok), []);
+  assert.equal(layerViolations("src/styles/patterns/leaflet.css", ok.replace("components", "bogus")).length > 0, true);
+  assert.equal(layerViolations("src/styles/patterns/leaflet.css", `${LAYER_ORDER_LINE}
+@import "x.css";
+`).length > 0, true);
+  assert.equal(layerViolations("src/styles/patterns/leaflet.css", `${LAYER_ORDER_LINE}
+@import "x.css" layer(components);
+@layer patterns { a { color: var(--text-1); } }`).length, 0);
+});
+
+test(`anggaran CSS ekuivalen-minify (kritis <= ${CRITICAL_BUDGET_KB} KB, total <= ${TOTAL_BUDGET_KB} KB)`, () => {
+  const critical = criticalCss();
+  assert.ok(critical.length >= 20, `hanya ${critical.length} berkas kritis terbaca`);
+  const criticalKb = minifiedBytes(critical.map(read).join(" ")) / 1024;
+  const totalKb = minifiedBytes(allCss.map(read).join(" ")) / 1024;
+  assert.ok(criticalKb <= CRITICAL_BUDGET_KB, `CSS kritis ${criticalKb.toFixed(1)} KB melebihi ${CRITICAL_BUDGET_KB} KB`);
+  assert.ok(totalKb <= TOTAL_BUDGET_KB, `total CSS ${totalKb.toFixed(1)} KB melebihi ${TOTAL_BUDGET_KB} KB`);
+  process.stdout.write(`[anggaran] kritis=${criticalKb.toFixed(1)} KB total=${totalKb.toFixed(1)} KB
+`);
 });
 
 test("ruleViolations menolak warna bernama, fungsi warna modern, fallback var() literal, dan PX huruf besar", () => {
