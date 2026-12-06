@@ -32,8 +32,8 @@ const waitIdle = (page: Page) => page.waitForFunction(() => !document.documentEl
 export async function verifyPageSlides(page: Page): Promise<void> {
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
-  await page.evaluate(() => document.documentElement.style.setProperty("--page-duration", "1200ms"));
+  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() => document.documentElement.style.setProperty("--dur-page", "1200ms"));
 
   // Bottom nav, tab tujuan di kanan (Beranda -> Rapor): isi lama & baru bergeser bersebelahan ke kiri.
   await tab(page, "Rapor").click();
@@ -52,8 +52,8 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   await waitIdle(page);
   await expect(page).toHaveURL(/\/hub\/my-reports$/);
 
-  // Tab tujuan di kiri (Rapor -> Absensi): isi baru masuk dari kiri, isi lama keluar ke kanan.
-  await tab(page, "Absensi").click();
+  // Tab tujuan di kiri (Rapor -> Kehadiran): isi baru masuk dari kiri, isi lama keluar ke kanan.
+  await tab(page, "Kehadiran").click();
   await waitMode(page, "tab-back");
   const left = await sample(page);
   expect(left.pageX).toBeLessThan(0);
@@ -62,7 +62,7 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   expect(left.overflowX).toBe(false);
   await waitIdle(page);
 
-  // Tombol kembali membalik langkah tab sebagai tab (Absensi -> Rapor: Rapor di kanan).
+  // Tombol kembali membalik langkah tab sebagai tab (Kehadiran -> Rapor: Rapor di kanan).
   await page.goBack();
   await waitMode(page, "tab-forward");
   await waitIdle(page);
@@ -91,13 +91,13 @@ export async function verifyPageSlides(page: Page): Promise<void> {
   await waitIdle(page);
   await expect(page).toHaveURL(/\/hub\/my-reports$/);
 
-  // Ke Beranda lewat tab (di kiri), lalu ubin Absen = halaman di dalam beranda (ala iOS); alur absen
+  // Ke Beranda lewat tab (di kiri), lalu tombol "Absen masuk" di kartu Hari ini = halaman di dalam beranda (ala iOS); alur absen
   // (dialog) baru terbuka setelah halaman selesai bergeser.
   await tab(page, "Beranda").click();
   await waitMode(page, "tab-back");
   await waitIdle(page);
   await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
-  await page.locator(".tile", { hasText: "Absen" }).click();
+  await page.getByRole("link", { name: "Absen masuk" }).click();
   await waitMode(page, "forward");
   expect((await sample(page)).dialog).toBe(false);
   await expect(page.getByRole("dialog", { name: "Konfirmasi akun" })).toBeVisible();

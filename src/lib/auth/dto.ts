@@ -1,4 +1,7 @@
 import type { ClientPlatform, SchoolTimezone, SponsorStatus, StudentStatus, UserRole } from "@prisma/client";
+import { toMeIdentity } from "@/lib/schools/identity-dto";
+import type { StoredIdentity } from "@/lib/schools/identity-rules";
+import { schoolLoginPath } from "@/lib/schools/identity-rules";
 import { toSchoolThemeDto, type SchoolThemeRow } from "@/lib/schools/theme-dto";
 import type { AuthTokens, MeDto, SessionItem } from "./auth-schemas";
 
@@ -63,7 +66,14 @@ export interface MeRow {
   readonly lastLoginAt: Date | null;
   readonly totpEnabledAt: Date | null;
   readonly school:
-    | ({ readonly id: string; readonly name: string; readonly npsn: string | null; readonly timezone: SchoolTimezone } & SchoolThemeRow)
+    | ({
+        readonly id: string;
+        readonly name: string;
+        readonly npsn: string | null;
+        readonly timezone: SchoolTimezone;
+        /** Baris SchoolIdentity (opsional agar pemanggil lama tetap valid; tanpa baris = identitas bawaan). */
+        readonly identity?: (Partial<StoredIdentity> & { readonly logoUpdatedAt?: Date | null }) | null;
+      } & SchoolThemeRow)
     | null;
   readonly student: {
     readonly id: string;
@@ -94,7 +104,14 @@ export function toMe(row: MeRow, permissions: readonly string[], totpEnrollmentR
       lastLoginAt: row.lastLoginAt?.toISOString() ?? null,
     },
     school: row.school
-      ? { id: row.school.id, name: row.school.name, timezone: row.school.timezone, theme: toSchoolThemeDto(row.school) }
+      ? {
+          id: row.school.id,
+          name: row.school.name,
+          timezone: row.school.timezone,
+          theme: toSchoolThemeDto(row.school),
+          identity: toMeIdentity(row.school.id, row.school.name, row.school.identity),
+          loginPath: schoolLoginPath(row.school.npsn),
+        }
       : null,
     student: row.student
       ? {

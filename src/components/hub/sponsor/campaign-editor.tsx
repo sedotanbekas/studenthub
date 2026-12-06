@@ -1,13 +1,16 @@
 "use client";
+import "@/styles/pages/campaigns.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
+import { ErrorState } from "@/components/ui/state";
 import type { AdDto } from "@/lib/frontend/ad-types";
 import { SUBMIT_BLOCKED, draftFromAd, emptyDraft, rebaseDraft, type CampaignDraft, type CampaignField } from "@/lib/frontend/campaign-rules";
 import { wibToday } from "@/lib/frontend/demo-ads";
 import { PlacementPreview } from "../ads/placement-preview";
 import { useHub } from "../context";
-import { Icon } from "../icon";
 import { BANNER_PLACEHOLDER, BannerPicker } from "./campaign-banner";
-import { useModal, type CampaignData } from "./campaign-data";
+import type { CampaignData } from "./campaign-data";
 import { CostNote, EditorSection, LinkField, ScheduleField, TitleField } from "./campaign-fields";
 import { useCampaignSave, type SaveMode } from "./campaign-save";
 import { TargetPicker } from "./campaign-targets";
@@ -69,7 +72,6 @@ export function CampaignEditor(props: EditorProps) {
     ad, cpc: data.balance?.defaultCpcAmount ?? ad?.cpcAmount ?? 0, onUpsert: props.onUpsert, onClose,
     onRebase: (before, latest) => setDraft(d => rebaseDraft(d, before, latest)),
   });
-  const { ref, onCancel } = useModal(onClose, busy !== null);
   const change = (patch: Partial<CampaignDraft>) => {
     setDraft(d => ({ ...d, ...patch }));
     clear((Object.keys(patch) as (keyof CampaignDraft)[]).map(k => FIELD_OF[k]));
@@ -81,11 +83,12 @@ export function CampaignEditor(props: EditorProps) {
     const mode = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("data-mode") === "submit" ? "submit" : "draft";
     if (!uploading) void save(draft, mode);
   };
-  return <dialog ref={ref} className="action-dialog campaign-editor" aria-labelledby="campaign-editor-title" onCancel={onCancel}>
+  return <Dialog title={saved ? saved.title : "Buat kampanye"} eyebrow={saved ? "Ubah kampanye" : "Kampanye baru"} closeLabel="Tutup editor" busy={busy !== null}
+    variant="sheet" size="lg" className="campaign-editor" onClose={onClose}>
     <form noValidate onSubmit={onSubmit}>
-      <EditorHeading saved={saved} busy={busy !== null} onClose={onClose} />
-      <div className="dialog-body editor-layout">
+      <DialogBody className="editor-layout">
         <div className="editor-form">
+          <button type="button" className="text-button preview-jump" onClick={() => document.getElementById("campaign-live-preview")?.scrollIntoView({ block: "start" })}>Lihat pratinjau</button>
           <EditorNotices saved={saved} data={data} />
           <EditorSection step={1} title="Banner" hint="Gambar utama kartu sponsor.">
             <BannerPicker src={imageSrc} hasBanner={Boolean(draft.imageFileId)} error={errors.banner} onBusy={setUploading} onLocalBanner={banner.local}
@@ -101,20 +104,10 @@ export function CampaignEditor(props: EditorProps) {
           <span className="eyebrow">Pratinjau langsung</span>
           <PlacementPreview key={imageSrc} ad={{ title: draft.title.trim() || "Judul kampanye Anda", imageSrc, sponsorName }} />
         </aside>
-      </div>
+      </DialogBody>
       <EditorFooter saved={saved} data={data} busy={busy} uploading={uploading} general={general} invalid={Object.values(errors).filter(Boolean).length} onClose={onClose} />
     </form>
-  </dialog>;
-}
-
-function EditorHeading({ saved, busy, onClose }: { saved: AdDto | null; busy: boolean; onClose: () => void }) {
-  return <div className="dialog-heading">
-    <div><span className="eyebrow">{saved ? "Ubah kampanye" : "Kampanye baru"}</span><h2 id="campaign-editor-title">{saved ? saved.title : "Buat kampanye"}</h2></div>
-    <div className="editor-heading-actions">
-      <button type="button" className="text-button preview-jump" onClick={() => document.getElementById("campaign-live-preview")?.scrollIntoView({ block: "start" })}>Pratinjau</button>
-      <button type="button" className="icon-button" aria-label="Tutup editor" disabled={busy} onClick={onClose}><Icon name="close" /></button>
-    </div>
-  </div>;
+  </Dialog>;
 }
 
 function EditorNotices({ saved, data }: { saved: AdDto | null; data: CampaignData }) {
@@ -132,18 +125,18 @@ function EditorFooter({ saved, data, busy, uploading, general, invalid, onClose 
   const live = saved !== null && (saved.status === "APPROVED" || saved.status === "PAUSED");
   const blocked = data.sponsorStatus === "PENDING";
   const disabled = busy !== null || uploading;
-  return <div className="dialog-footer editor-footer">
-    {general && <p className="error-message" role="alert">{general}</p>}
+  return <DialogFooter wrap><div className="footer-stack">
+    {general && <ErrorState message={general} />}
     {invalid > 0 && <p className="footer-note is-error" role="alert">Periksa {invalid} isian yang ditandai merah.</p>}
     {uploading && <p className="footer-note" role="status">Tunggu banner selesai diunggah…</p>}
     <div className="footer-buttons">
-      <button type="button" className="button secondary footer-close" disabled={busy !== null} onClick={onClose}>Batal</button>
+      <Button className="footer-close" disabled={busy !== null} onClick={onClose}>Batal</Button>
       {live
-        ? <button type="submit" data-mode="draft" className="button primary" disabled={disabled}>{busy ? "Menyimpan…" : "Simpan perubahan"}</button>
+        ? <Button type="submit" data-mode="draft" variant="primary" disabled={disabled} busy={busy !== null} busyLabel="Menyimpan…">Simpan perubahan</Button>
         : <>
-          <button type="submit" data-mode="draft" className="button secondary" disabled={disabled}>{busy === "draft" ? "Menyimpan…" : "Simpan draf"}</button>
-          <button type="submit" data-mode="submit" className="button primary" disabled={disabled || blocked} title={blocked ? SUBMIT_BLOCKED : undefined}>{busy === "submit" ? "Mengajukan…" : "Simpan & ajukan tinjauan"}</button>
+          <Button type="submit" data-mode="draft" disabled={disabled} busy={busy === "draft"} busyLabel="Menyimpan…">Simpan draf</Button>
+          <Button type="submit" data-mode="submit" variant="primary" disabled={disabled || blocked} busy={busy === "submit"} busyLabel="Mengajukan…" title={blocked ? SUBMIT_BLOCKED : undefined}>Simpan & ajukan tinjauan</Button>
         </>}
     </div>
-  </div>;
+  </div></DialogFooter>;
 }

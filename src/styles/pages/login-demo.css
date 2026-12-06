@@ -1,0 +1,13 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Pilihan persona demo (hanya login umum, hanya di luar produksi). */
+  .demo-picker { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); padding-top: var(--space-4); border-top: var(--border-w) solid var(--border-1); }
+  .demo-picker h3 { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-md); }
+  .demo-picker h3 small { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--text-3); }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .demo-persona { display: flex; align-items: center; gap: var(--space-3); min-height: 60px; padding: var(--space-3); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); text-align: left; }
+  .demo-persona:hover { border-color: var(--primary-line); background: color-mix(in srgb, var(--primary) 5%, var(--n-0)); }
+  .demo-persona strong { display: block; font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .demo-persona small { display: block; font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--text-3); font-weight: var(--weight-semibold); }
+  .demo-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary-ink); }
+}

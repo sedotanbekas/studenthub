@@ -8,7 +8,7 @@ import { niceMax } from "./chart-rules";
 import { number, rupiah } from "./format";
 
 /**
- * Aturan murni halaman sponsor "Kampanye saya" (daftar, detail, editor) dan "Saldo & top-up": filter &
+ * Aturan murni halaman sponsor "Kampanye" (daftar, detail, editor) dan "Saldo": filter &
  * nada status, jadwal tanggal WIB <-> ISO +07:00, validasi draf yang meniru aturan server, badan
  * POST/PATCH sesuai kontrak strict, pemetaan galat server ke field, serta simulasi mode demo.
  */

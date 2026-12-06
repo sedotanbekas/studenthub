@@ -8,7 +8,7 @@ import { useHub } from "../context";
 import { failureOf, type SponsorStatus } from "./campaign-data";
 
 /**
- * Data halaman "Saldo & top-up": ringkasan saldo, riwayat top-up, status akun (gerbang top-up), biaya
+ * Data halaman "Saldo": ringkasan saldo, riwayat top-up, status akun (gerbang top-up), biaya
  * 7 hari (perkiraan lama saldo cukup), judul kampanye (label potongan klik), dan ledger berhalaman.
  */
 export interface BalanceData {

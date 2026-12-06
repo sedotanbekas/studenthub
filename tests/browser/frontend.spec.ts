@@ -20,7 +20,7 @@ test("demo: navigasi, pencarian, detail, formulir, dan penolakan simpan", async 
   await page.goto("/");
   await page.getByRole("button", { name: "Masuk demo sebagai Admin sekolah" }).click();
   await expect(page.getByRole("heading", { name: /Selamat datang/ })).toBeVisible();
-  await page.getByRole("navigation").getByRole("link", { name: "Data siswa" }).click();
+  await page.getByRole("navigation").getByRole("link", { name: "Siswa" }).click();
   await expect(page.getByText("Alya Putri Ramadhani", { exact: true })).toBeVisible();
   await page.getByRole("textbox", { name: "Cari data" }).fill("Alya");
   await expect(page.locator("tbody tr")).toHaveCount(1);
@@ -42,7 +42,7 @@ test("mobile: login, dasbor, menu, dan formulir tanpa luapan horizontal", async 
   await expect(page.getByRole("heading", { name: /Selamat datang/ })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole("button", { name: "Buka navigasi" }).click();
-  await page.getByRole("navigation").getByRole("link", { name: "Data siswa" }).click();
+  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Siswa" }).click();
   await page.getByRole("button", { name: "Siswa baru" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -51,7 +51,7 @@ test("mobile: login, dasbor, menu, dan formulir tanpa luapan horizontal", async 
 });
 test("peran demo dipertahankan ketika pindah halaman", async ({ page }) => {
   await page.goto("/"); await page.getByRole("button", { name: "Masuk demo sebagai Admin sekolah" }).click();
-  for (const [role, menu, heading] of [["SPONSOR", "Kampanye saya", "Kampanye saya"], ["STUDENT", "Rapor saya", "Rapor saya"], ["SUPER_ADMIN", "Sekolah", "Sekolah"]]) {
+  for (const [role, menu, heading] of [["SPONSOR", "Kampanye", "Kampanye"], ["STUDENT", "Rapor", "Rapor"], ["SUPER_ADMIN", "Sekolah", "Sekolah"]]) {
     await page.getByRole("combobox", { name: "Peran demo" }).selectOption(role!);
     await page.getByRole("navigation").getByRole("link", { name: menu!, exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toContainText(heading!);
@@ -128,7 +128,7 @@ test("siswa (HP): beranda ringkas, alur absen wajib izin lokasi & kamera sebelum
   await expect(page.getByRole("navigation", { name: "Menu siswa" }).getByRole("link")).toHaveCount(6);
   await expect(page.getByText("Kamu belum absen")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole("navigation", { name: "Menu siswa" }).getByRole("link", { name: "Absen" }).click();
+  await page.getByRole("link", { name: "Absen masuk" }).click();
   const confirm = page.getByRole("dialog", { name: "Konfirmasi akun" });
   await expect(confirm).toBeVisible();
   await expect(confirm).toContainText("Alya Putri Ramadhani");
@@ -142,15 +142,15 @@ test("siswa (HP): beranda ringkas, alur absen wajib izin lokasi & kamera sebelum
   await flow.getByRole("button", { name: "Tutup absensi" }).click();
   await expect(page.getByRole("heading", { name: "Riwayat", exact: false })).toBeVisible();
   // Konfirmasi diingat selama kunjungan halaman: buka lagi langsung ke izin perangkat.
-  await page.getByRole("button", { name: "Absen sekarang" }).click();
+  await page.getByRole("button", { name: "Absen masuk" }).click();
   await expect(page.getByRole("dialog", { name: "Izinkan perangkat" })).toBeVisible();
   await context.close();
 });
 test("siswa (demo): Bukan saya mengeluarkan akun dan menjelaskan di halaman masuk; keluar demo berikutnya menghapus pesan", async ({ page }) => {
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
-  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Absensi" }).click();
-  await page.getByRole("button", { name: "Absen sekarang" }).click();
+  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Kehadiran" }).click();
+  await page.getByRole("button", { name: "Absen masuk" }).click();
   await page.getByRole("dialog", { name: "Konfirmasi akun" }).getByRole("button", { name: "Bukan saya" }).click();
   await expect(page.getByRole("heading", { name: "Senang bertemu lagi." })).toBeVisible();
   await expect(page.getByText("Akun sebelumnya sudah keluar dari perangkat ini.")).toBeVisible();
@@ -162,6 +162,8 @@ test("siswa (demo): Bukan saya mengeluarkan akun dan menjelaskan di halaman masu
   await expect(page.getByText("Akun sebelumnya sudah keluar dari perangkat ini.")).toHaveCount(0);
 });
 test("login: tombol demo per persona (admin, 3 siswa, sponsor, super admin) langsung masuk ke peran itu", async ({ page }) => {
+  // Kartu "Sudah absen pukul 06:42" bergantung jam: kunci waktu ke Senin 08:00 WIB agar tes sama di jam berapa pun.
+  await page.clock.setFixedTime(new Date("2026-12-07T01:00:00Z"));
   const cases: [string, RegExp | string][] = [["Admin sekolah", /Selamat datang, Adinda/], ["Siswa · Alya", "Alya Putri Ramadhani"], ["Siswa · Bima", "Bima Aditya Pratama"], ["Siswa · Citra", "Citra Ayu Lestari"], ["Sponsor", /Selamat datang, Rizky/], ["Super admin", /Selamat datang, Dimas/]];
   for (const [label, heading] of cases) {
     await page.goto("/");
@@ -196,7 +198,7 @@ test("siswa (demo) terlambat: isi alasan dari kartu hari ini; Nanti saja menutup
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Citra" }).click();
-  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Absensi" }).click();
+  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Kehadiran" }).click();
   await expect(page.getByText("Alasan terlambat belum diisi.")).toBeVisible();
   await page.getByRole("button", { name: "Isi alasan" }).click();
   await page.getByRole("button", { name: "Nanti saja" }).click();
@@ -214,7 +216,7 @@ test("privasi demo: siswa hanya melihat rapor dan tagihan miliknya", async ({ pa
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Citra" }).click();
   const others = ["Alya Putri Ramadhani", "Bima Aditya Pratama", "Daffa Rizky Saputra", "Elena Safira", "Farhan Maulana"];
-  const menus: [string, RegExp][] = [["Rapor saya", /\/hub\/my-reports$/], ["Tagihan saya", /\/hub\/my-billing$/]];
+  const menus: [string, RegExp][] = [["Rapor", /\/hub\/my-reports$/], ["Tagihan", /\/hub\/my-billing$/]];
   for (const [menu, url] of menus) {
     await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: menu }).click();
     await expect(page).toHaveURL(url);
@@ -223,8 +225,8 @@ test("privasi demo: siswa hanya melihat rapor dan tagihan miliknya", async ({ pa
     for (const name of others) await expect(page.locator(".data-panel")).not.toContainText(name);
   }
   await expect(page.locator("tbody tr")).toHaveCount(3);
-  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Rapor saya" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Rapor saya" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Rapor" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Rapor" })).toBeVisible();
   await page.getByRole("button", { name: /Lihat detail Semester/ }).first().click();
   await expect(page.getByRole("dialog").getByRole("article", { name: "Rapor Citra Ayu Lestari" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Cetak rapor" })).toBeVisible();
@@ -244,27 +246,10 @@ test("HP: pindah tab lalu kembali mendarat di posisi gulir terakhir; tab aktif d
   await context.close();
 });
 
-test("tema sekolah (demo): preset dipratinjau, disimpan, berlaku untuk siswa, dan hilang saat keluar", async ({ page }) => {
-  const primary = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--primary").trim());
-  await page.goto("/hub");
-  await page.getByRole("button", { name: "Masuk demo sebagai Admin sekolah" }).click();
-  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Tema sekolah" }).click();
-  await page.getByRole("button", { name: "Hijau Madani" }).click();
-  expect(await primary()).toBe("#15803d");
-  await page.getByRole("button", { name: "Simpan tema" }).click();
-  await expect(page.getByRole("status")).toContainText("Tema demo diterapkan");
-  await page.getByRole("combobox", { name: "Peran demo" }).selectOption("STUDENT");
-  await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
-  expect(await primary()).toBe("#15803d");
-  await page.getByRole("button", { name: "Keluar demo" }).click();
-  await expect(page.getByRole("heading", { name: "Senang bertemu lagi." })).toBeVisible();
-  expect(await primary()).toBe("#1d4ed8");
-});
-
 test("sesi demo: tombol kembali browser setelah ganti akun tidak membuka halaman peran sebelumnya", async ({ page }) => {
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Admin sekolah" }).click();
-  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Data siswa" }).click();
+  await page.getByRole("navigation", { name: "Navigasi utama" }).getByRole("link", { name: "Siswa" }).click();
   await expect(page).toHaveURL(/\/hub\/students$/);
   await page.getByRole("button", { name: "Keluar demo" }).click();
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();

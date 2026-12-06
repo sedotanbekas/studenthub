@@ -1,0 +1,52 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  .sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-3); overflow-y: auto; background: var(--surface-1); border-right: var(--border-w) solid var(--border-1); }
+  .sidebar nav { display: flex; flex-direction: column; gap: var(--space-1); flex: 1; }
+  .sidebar-overlay { display: none; }
+  .menu-search-trigger { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-2); color: var(--text-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); text-align: left; }
+  .menu-search-trigger:hover { background: var(--surface-3); color: var(--text-1); }
+  .menu-search-trigger span { flex: 1; }
+  .menu-search-trigger kbd { display: none; padding: 0 var(--space-2); border: var(--border-w) solid var(--border-2); border-radius: var(--radius-xs); background: var(--surface-1); font: inherit; font-size: var(--text-xs); line-height: var(--leading-sm); }
+  @media (pointer: fine) { .menu-search-trigger kbd { display: inline-block; } }
+  .nav-group { display: flex; flex-direction: column; gap: var(--space-1); margin-top: var(--space-3); }
+  .nav-group-items { display: flex; flex-direction: column; gap: var(--space-1); }
+  .nav-group-items[hidden] { display: none; }
+  .nav-label { display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3) var(--space-1); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); color: var(--text-3); }
+  .nav-group-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--tap-min); padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); text-align: left; color: var(--text-3); }
+  .nav-group-toggle:hover { background: var(--surface-2); }
+  .nav-group-toggle .nav-label { flex-direction: column; align-items: flex-start; gap: 0; padding: 0; }
+  .nav-group-toggle small { font-size: var(--text-xs); letter-spacing: 0; font-weight: var(--weight-semibold); color: var(--text-2); text-transform: none; }
+  .nav-group-toggle svg { transition: transform var(--dur-fast) var(--ease-out); }
+  .nav-group-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+  .nav-item { position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-md); line-height: var(--leading-md); font-weight: var(--weight-semibold); color: var(--text-2); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .nav-item:hover { background: var(--surface-2); color: var(--text-1); }
+  .nav-item[aria-current="page"] { background: var(--primary-soft); color: var(--primary-ink); box-shadow: inset 3px 0 0 var(--primary-line); }
+  .sidebar-foot { display: flex; flex-direction: column; gap: var(--space-2); }
+  .contrast-switch { padding: var(--space-1) var(--space-3); }
+  .sidebar-foot .provider-credit { padding: 0 var(--space-3); }
+  .account-button { display: flex; align-items: center; gap: var(--space-3); width: 100%; padding: var(--space-3); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); text-align: left; }
+  .account-button:hover { border-color: var(--border-2); background: var(--surface-2); }
+  .account-button > span:nth-child(2) { flex: 1; min-width: 0; }
+  .account-button strong { display: block; font-size: var(--text-sm); line-height: var(--leading-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .account-button small { color: var(--text-3); font-weight: var(--weight-semibold); }
+  /* Jalan antarlingkungan (env-switch.tsx): staging = kotak peringatan + Kembali ke Produksi; produksi = tautan kecil super admin. */
+  .env-switch { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-1) var(--space-3); }
+  .env-switch[data-env="staging"] { margin: 0 var(--space-3); padding: var(--space-3); border: var(--border-w) solid var(--status-warning-line); border-radius: var(--radius-md); background: var(--status-warning-soft); }
+  .env-switch[data-env="staging"] small { color: var(--status-warning-ink); }
+  .env-switch small { font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-medium); color: var(--text-3); }
+  .env-back { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-3); border-radius: var(--radius-md); background: var(--surface-1); color: var(--text-1); font-size: var(--text-sm); font-weight: var(--weight-heavy); box-shadow: inset 0 0 0 2px var(--status-warning-line); }
+  .env-back:hover:not(:disabled) { background: var(--status-warning-soft); }
+  .env-back:disabled { cursor: progress; }
+  .env-link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--text-2); text-decoration: none; }
+  .env-link:hover { color: var(--text-1); }
+  .login-env { margin: var(--space-1) 0 0; }
+  /* Laci navigasi HP/tablet. */
+  @media (max-width: 960px) {
+    .sidebar { position: fixed; z-index: var(--z-drawer); top: 0; left: 0; width: min(300px, 86vw); padding-top: calc(var(--space-5) + env(safe-area-inset-top)); padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom)); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; border-right: 0; box-shadow: var(--shadow-3); transform: translateX(-100%); visibility: hidden; transition: transform var(--dur-base) var(--ease-page), visibility 0s linear var(--dur-base); }
+    .sidebar.open { transform: none; visibility: visible; transition: transform var(--dur-base) var(--ease-page), visibility 0s; }
+    .sidebar-overlay { display: block; position: fixed; inset: 0; z-index: var(--z-overlay); background: var(--overlay); }
+  }
+  @media (forced-colors: active) {
+    .env-switch[data-env="staging"], .env-back { outline: 2px solid CanvasText; }
+  }
+}

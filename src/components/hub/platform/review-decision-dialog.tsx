@@ -81,10 +81,10 @@ function ReasonField({ config, value, onChange, error }: { config: ReasonConfig;
   const id = useId();
   const length = value.trim().length;
   return <div className="review-reason">
-    <div className="review-chips" role="group" aria-label="Alasan cepat">
+    <div className="reason-chips" role="group" aria-label="Alasan cepat">
       {config.chips.map(chip => {
         const on = hasQuickReason(value, chip);
-        return <button key={chip} type="button" className="review-chip" aria-pressed={on} onClick={() => onChange(toggleQuickReason(value, chip))}>{on && <Icon name="check" size={15} />}{chip}</button>;
+        return <button key={chip} type="button" className="reason-chip" aria-pressed={on} onClick={() => onChange(toggleQuickReason(value, chip))}>{on && <Icon name="check" size={15} />}{chip}</button>;
       })}
     </div>
     <label className="field" htmlFor={id}>{config.label}</label>

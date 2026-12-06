@@ -1,10 +1,13 @@
 "use client";
+import "@/styles/pages/app-settings.css";
 import { useState, type FormEvent } from "react";
 import { DEFAULT_APP_NAME, LOGO_MAX_INPUT_BYTES, LOGO_MIN_SIDE, normalizeAppName } from "@/lib/app-settings/rules";
 import { api } from "@/lib/frontend/api";
 import type { Module } from "@/lib/frontend/types";
 import { BrandView, LogoView, useBranding, type Branding } from "../branding";
 import { useHub } from "../context";
+import { PageHeader } from "@/components/ui/page-header";
+import { Button } from "@/components/ui/button";
 import { Icon } from "../icon";
 import { Workspace } from "../workspace";
 
@@ -21,7 +24,7 @@ export function AppSettingsPage({ module }: { module: Module }) {
   const canBrand = demo || me.permissions.includes("app.settings");
   const canOther = demo || OTHER_ACTIONS.some(action => me.permissions.includes(action));
   return <div className="workspace-page app-settings-page">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>Semua pengaturan aplikasi di satu tempat: identitas aplikasi, iklan & sponsor, serta penutupan absensi.</p></div></div>
+    <PageHeader title={module.title} description="Semua pengaturan aplikasi di satu tempat: identitas aplikasi, iklan & sponsor, serta penutupan absensi." />
     {canBrand && <IdentityPanel />}
     {canOther && <section className="app-settings-group" aria-labelledby="other-settings-title">
       <h2 id="other-settings-title" className="app-settings-subtitle">Iklan, sponsor & absensi</h2>
@@ -78,22 +81,22 @@ function IdentityPanel() {
   }
   return <section className="panel app-identity" aria-labelledby="identity-title">
     <div className="panel-heading"><div><h2 id="identity-title">Identitas aplikasi</h2><p>Nama & logo tampil di sidebar, halaman masuk, layar pembuka, dan judul tab browser semua pengguna.</p></div></div>
-    <div className="identity-preview" aria-label="Pratinjau logo & nama"><BrandView appName={normalized ?? branding.appName} logoUrl={branding.logoUrl} /></div>
-    <div className="identity-grid">
-      <form className="identity-block" onSubmit={submit}>
+    <div className="app-identity-preview" aria-label="Pratinjau logo & nama"><BrandView appName={normalized ?? branding.appName} logoUrl={branding.logoUrl} /></div>
+    <div className="app-identity-grid">
+      <form className="app-identity-block" onSubmit={submit}>
         <label className="field" htmlFor="app-name">Nama aplikasi<span className="field-hint">2-40 karakter. Kata terakhir tampil berwarna aksen.</span></label>
         <input id="app-name" value={name} maxLength={40} autoComplete="off" disabled={actions.busy} onChange={e => setName(e.target.value)} />
         <div className="theme-actions">
-          <button type="button" className="button secondary small-button" disabled={actions.busy || name === DEFAULT_APP_NAME} onClick={() => setName(DEFAULT_APP_NAME)}><Icon name="refresh" size={15} />Nama bawaan</button>
-          <button type="submit" className="button primary small-button" disabled={actions.busy || !dirty}><Icon name="check" size={16} />Simpan nama</button>
+          <Button size="sm" icon="refresh" disabled={actions.busy || name === DEFAULT_APP_NAME} onClick={() => setName(DEFAULT_APP_NAME)}>Nama bawaan</Button>
+          <Button type="submit" variant="primary" size="sm" icon="check" disabled={actions.busy || !dirty}>Simpan nama</Button>
         </div>
       </form>
-      <div className="identity-block">
+      <div className="app-identity-block">
         <span className="field">Logo<span className="field-hint">JPEG/PNG/WebP minimal {LOGO_MIN_SIDE}×{LOGO_MIN_SIDE} px, maks 2 MB. Sebaiknya persegi berlatar transparan. Dipakai juga untuk favicon, ikon aplikasi di HP, ikon notifikasi, dan animasi layar pembuka.</span></span>
-        <div className="identity-logo-row">
-          <span className="identity-logo-box"><LogoView logoUrl={branding.logoUrl} /></span>
-          <label className={`button secondary small-button file-button${actions.busy ? " disabled" : ""}`}><Icon name="upload" size={15} />{branding.logoUrl ? "Ganti logo" : "Unggah logo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={actions.busy} onChange={e => { pick(e.target.files?.[0]); e.target.value = ""; }} /></label>
-          {branding.logoUrl && <button type="button" className="button danger-outline small-button" disabled={actions.busy} onClick={() => void actions.removeLogo()}>Pakai logo bawaan</button>}
+        <div className="app-identity-logo-row">
+          <span className="app-identity-logo-box"><LogoView logoUrl={branding.logoUrl} /></span>
+          <label className={`button secondary small-button app-logo-pick${actions.busy ? " is-disabled" : ""}`}><Icon name="upload" size={15} />{branding.logoUrl ? "Ganti logo" : "Unggah logo"}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={actions.busy} onChange={e => { pick(e.target.files?.[0]); e.target.value = ""; }} /></label>
+          {branding.logoUrl && <Button variant="danger-outline" size="sm" disabled={actions.busy} onClick={() => void actions.removeLogo()}>Pakai logo bawaan</Button>}
         </div>
       </div>
     </div>

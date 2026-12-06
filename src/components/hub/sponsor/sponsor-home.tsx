@@ -1,5 +1,8 @@
 "use client";
+import "@/styles/patterns/insights.css";
+import "@/styles/pages/sponsor.css";
 import { useState } from "react";
+import { PageHeader } from "@/components/ui/page-header";
 import { SponsorOnboarding } from "./sponsor-onboarding";
 import type { AdDto, AdPerformanceDto, AnalyticsSeries, AnalyticsSummary, SponsorBalanceDto, SponsorDto } from "@/lib/frontend/ad-types";
 import { compareLabel, firstName, liveByClicks, longDate, rangeLabel } from "@/lib/frontend/sponsor-insights-rules";
@@ -36,7 +39,7 @@ export function SponsorHome() {
   const companyName = profile.data?.companyName ?? me.sponsor?.companyName ?? "";
   const topAd = liveByClicks(ads.data ?? [], perf.data ?? [])[0] ?? null;
   return <div className="dashboard brand-home">
-    <div className="page-heading"><div><h1>Selamat datang, {firstName(me.user.name)}</h1><p>{longDate(new Date())}{companyName && ` · ${companyName}`}</p></div></div>
+    <PageHeader title={`Selamat datang, ${firstName(me.user.name)}`} description={`${longDate(new Date())}${companyName ? ` · ${companyName}` : ""}`} />
     <AccountNoticeBanner profile={profile.data} />
     <SponsorOnboarding profile={profile.data} balance={balance.data} ads={ads.data} />
     <LoadError message={firstError(profile, balance, ads, summary, series, perf)} onRetry={() => setVersion(v => v + 1)} />

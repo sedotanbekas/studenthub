@@ -1,9 +1,13 @@
 "use client";
+import "@/styles/pages/accounts.css";
+import "@/styles/patterns/filter-bar.css";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import type { AccountRow } from "@/lib/frontend/account-rules";
 import { api } from "@/lib/frontend/api";
 import { demoAccounts } from "@/lib/frontend/demo-accounts";
 import { number } from "@/lib/frontend/format";
+import { Button } from "@/components/ui/button";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import { useHub } from "../../context";
 import { Icon } from "../../icon";
 import { AccountCard } from "./account-card";
@@ -33,16 +37,16 @@ interface ListProps { query: string; emptyText: string; showSchool?: boolean; re
 
 function AccountListBody({ query, emptyText, showSchool, renderExtra, onChanged }: ListProps & { onChanged: () => void }) {
   const list = useAccountPages(query);
-  if (list.error && list.rows.length === 0) return <div className="error-message" role="alert">{list.error}</div>;
-  if (list.loading && list.rows.length === 0) return <div className="table-loading" role="status" aria-label="Memuat akun">{[1, 2, 3].map(i => <div className="skeleton" key={i} />)}</div>;
+  if (list.error && list.rows.length === 0) return <ErrorState message={list.error} onRetry={list.loadMore} />;
+  if (list.loading && list.rows.length === 0) return <Skeleton label="Memuat akun" lines={3} />;
   if (list.rows.length === 0) return <p className="account-empty muted">{emptyText}</p>;
   return <div className="account-list">
     {list.rows.map(account => <AccountCard key={account.id} account={account} showSchool={showSchool} onChanged={onChanged} extraActions={renderExtra?.(account)} />)}
     <div className="account-list-foot">
       <small>{`Menampilkan ${number(list.rows.length)} dari ${number(list.total)} akun`}</small>
-      {list.hasMore && <button type="button" className="button secondary small-button" disabled={list.loading} onClick={list.loadMore}>{list.loading ? "Memuat…" : list.error ? "Coba lagi" : "Muat lebih banyak"}</button>}
+      {list.hasMore && <Button size="sm" disabled={list.loading} onClick={list.loadMore}>{list.loading ? "Memuat…" : list.error ? "Coba lagi" : "Muat lebih banyak"}</Button>}
     </div>
-    {list.error && <div className="error-message" role="alert">{list.error}</div>}
+    {list.error && <ErrorState message={list.error} />}
   </div>;
 }
 

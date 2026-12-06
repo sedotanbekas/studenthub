@@ -15,7 +15,7 @@ export function YearsPanel({ onOpen, onShowClasses }: PanelProps) {
   const years = [...data.years].sort((a, b) => b.startDate.localeCompare(a.startDate));
   return <section className="panel acad-panel" aria-labelledby="years-title">
     <div className="acad-panel-head">
-      <div><h2 id="years-title">Tahun ajaran & semester</h2><p className="muted">Absensi hanya berjalan pada tanggal yang masuk semester.</p></div>
+      <div><h2 id="years-title">Tahun ajaran & semester</h2><p className="muted">Kehadiran hanya berjalan pada tanggal yang masuk semester.</p></div>
       {canManage && <button type="button" className="button primary" onClick={() => onOpen({ kind: "year" })}><Icon name="plus" size={17} />Tahun ajaran baru</button>}
     </div>
     {years.length === 0

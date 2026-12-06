@@ -1,11 +1,13 @@
 "use client";
+import "@/styles/pages/account.css";
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { ErrorState } from "@/components/ui/state";
 import { api } from "@/lib/frontend/api";
 import { operations } from "@/lib/frontend/catalog";
 import type { Operation } from "@/lib/frontend/types";
 import { ActionDialog } from "./action-dialog";
 import { useHub } from "./context";
-import { Icon } from "./icon";
 import { PasswordInput } from "./password-input";
 import { DEMO_MESSAGE, SecurityCard } from "./security-card";
 import { WebPushCard } from "./web-push-card";
@@ -59,14 +61,14 @@ function PasswordForm({ forced = false, submitLabel, onDone }: { forced?: boolea
     <label className="field">{forced ? "Kata sandi awal" : "Kata sandi saat ini"}<PasswordInput name="currentPassword" autoComplete="current-password" required />{forced && <small className="field-hint">Kata sandi yang baru saja kamu pakai untuk masuk.</small>}</label>
     <label className="field">Kata sandi baru<PasswordInput name="newPassword" autoComplete="new-password" minLength={8} required /><small className="field-hint">Minimal 8 karakter, berisi huruf dan angka.</small></label>
     <label className="field">Ulangi kata sandi baru<PasswordInput name="confirmPassword" autoComplete="new-password" minLength={8} required /></label>
-    {error && <div className="error-message" role="alert">{error}</div>}
-    <button className="button primary" disabled={busy}>{busy ? "Menyimpan…" : submitLabel}<Icon name="arrow" size={18} /></button>
+    {error && <ErrorState message={error} />}
+    <Button type="submit" variant="primary" iconEnd="arrow" busy={busy} busyLabel="Menyimpan…">{submitLabel}</Button>
   </form>;
 }
 
 function PasswordCard() {
   const [open, setOpen] = useState(false);
-  const action = !open && <button type="button" className="button secondary" onClick={() => setOpen(true)}>Ganti kata sandi</button>;
+  const action = !open && <Button onClick={() => setOpen(true)}>Ganti kata sandi</Button>;
   return <SecurityCard icon="key" title="Kata sandi" text="Perbarui kata sandi secara berkala. Perangkat lain akan dikeluarkan setelah diganti." action={action}>{open && <PasswordForm submitLabel="Simpan kata sandi baru" onDone={() => setOpen(false)} />}</SecurityCard>;
 }
 
@@ -80,12 +82,12 @@ function LoginEmailCard() {
   });
   const { email, loginNpsn } = me.user;
   const text = <>{loginNpsn ? <>Masuk dengan NPSN <strong>{loginNpsn}</strong>{email ? <> atau email <strong>{email}</strong></> : ""}.</> : email ? <>Masuk dengan email <strong>{email}</strong>.</> : "Belum ada email login."}{loginNpsn && !email ? " Tambahkan email agar tidak perlu mengingat NPSN." : ""}</>;
-  const action = !open && <button type="button" className="button secondary" onClick={() => setOpen(true)}>{email ? "Ubah email login" : "Tambahkan email (bisa untuk login)"}</button>;
+  const action = !open && <Button onClick={() => setOpen(true)}>{email ? "Ubah email login" : "Tambahkan email (bisa untuk login)"}</Button>;
   return <SecurityCard icon="mail" title="Cara masuk" text={text} action={action}>{open && <form className="security-form" onSubmit={onSubmit}>
     <label className="field">Email<input name="email" type="email" autoComplete="email" placeholder="nama@sekolah.sch.id" defaultValue={email ?? ""} required /></label>
     <label className="field">Kata sandi saat ini<PasswordInput name="currentPassword" autoComplete="current-password" required /><small className="field-hint">Untuk memastikan ini benar-benar kamu.</small></label>
-    {error && <div className="error-message" role="alert">{error}</div>}
-    <div className="security-actions"><button type="button" className="button secondary" disabled={busy} onClick={() => setOpen(false)}>Batal</button><button className="button primary" disabled={busy}>{busy ? "Menyimpan…" : "Simpan email"}</button></div>
+    {error && <ErrorState message={error} />}
+    <div className="security-actions"><Button disabled={busy} onClick={() => setOpen(false)}>Batal</Button><Button type="submit" variant="primary" busy={busy} busyLabel="Menyimpan…">Simpan email</Button></div>
   </form>}</SecurityCard>;
 }
 
@@ -103,7 +105,7 @@ function TrustedDeviceCard() {
     } catch (e) { toast(e instanceof Error ? e.message : "Permintaan gagal."); }
     finally { setBusy(false); }
   }
-  const action = <button type="button" className="button secondary" disabled={busy} onClick={() => void forget()}>{busy ? "Memproses…" : "Lupakan semua perangkat"}</button>;
+  const action = <Button busy={busy} onClick={() => void forget()}>Lupakan semua perangkat</Button>;
   return <SecurityCard icon="shield" title="Perangkat tepercaya" text="Browser yang dicentang “Ingat perangkat ini” saat masuk tidak diminta kode autentikator selama 30 hari." action={action} />;
 }
 
@@ -113,8 +115,8 @@ function TotpTask() {
   const step = (id: string) => operations.find(o => o.id === id) ?? null;
   return <SecurityCard task icon="shield" title="Aktifkan autentikasi dua langkah" text="Akun super admin wajib memakai kode dari aplikasi autentikator (Google Authenticator, Authy, dsb.) sebelum melanjutkan.">
     <ol className="task-steps">
-      <li><span>Tampilkan rahasia TOTP, lalu tambahkan ke aplikasi autentikator.</span><button type="button" className="button primary" onClick={() => setOp(step("setupMyTotp"))}>Tampilkan rahasia</button></li>
-      <li><span>Masukkan kode 6 digit dari aplikasi autentikator.</span><button type="button" className="button secondary" onClick={() => setOp(step("confirmMyTotp"))}>Masukkan kode</button></li>
+      <li><span>Tampilkan rahasia TOTP, lalu tambahkan ke aplikasi autentikator.</span><Button variant="primary" onClick={() => setOp(step("setupMyTotp"))}>Tampilkan rahasia</Button></li>
+      <li><span>Masukkan kode 6 digit dari aplikasi autentikator.</span><Button onClick={() => setOp(step("confirmMyTotp"))}>Masukkan kode</Button></li>
     </ol>
     {op && <ActionDialog key={op.id} op={op} onClose={() => setOp(null)} onDone={() => undefined} />}
   </SecurityCard>;

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import type { SponsorBalanceDto } from "@/lib/frontend/ad-types";
 import { useHub } from "../context";
 import { Icon } from "../icon";
@@ -9,8 +10,8 @@ export function AccountCard({ account }: { account: SponsorBalanceDto["topUpAcco
   const { toast } = useHub();
   const [copied, setCopied] = useState(false);
   if (!account) {
-    return <div className="account-card is-empty">
-      <span className="account-icon" aria-hidden="true"><Icon name="wallet" size={22} /></span>
+    return <div className="bank-card is-empty">
+      <span className="bank-icon" aria-hidden="true"><Icon name="wallet" size={22} /></span>
       <div><strong>Rekening belum diatur admin</strong><p>Top-up dibuka setelah admin studenthub.id mengatur rekening tujuan.</p></div>
     </div>;
   }
@@ -25,15 +26,13 @@ export function AccountCard({ account }: { account: SponsorBalanceDto["topUpAcco
       toast("Tidak dapat menyalin otomatis. Salin nomor rekening secara manual.");
     }
   }
-  return <div className="account-card">
+  return <div className="bank-card">
     <span className="kicker">Transfer ke</span>
-    <span className="account-bank">{account.bankName}</span>
-    <div className="account-row">
-      <strong className="account-number">{number}</strong>
-      <button type="button" className="button secondary small-button" onClick={() => void copy()} aria-label={`Salin nomor rekening ${number}`}>
-        <Icon name={copied ? "check" : "report"} size={17} />{copied ? "Tersalin" : "Salin"}
-      </button>
+    <span className="bank-name">{account.bankName}</span>
+    <div className="bank-row">
+      <strong className="bank-number">{number}</strong>
+      <Button size="sm" icon={copied ? "check" : "copy"} onClick={() => void copy()} aria-label={`Salin nomor rekening ${number}`}>{copied ? "Tersalin" : "Salin"}</Button>
     </div>
-    <span className="account-holder">a.n. {account.accountHolder}</span>
+    <span className="bank-holder">a.n. {account.accountHolder}</span>
   </div>;
 }

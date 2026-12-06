@@ -8,7 +8,7 @@ import { GradeSheet } from "../domain-views";
 import { HubLink } from "../hub-link";
 import { useHub } from "../context";
 import { Icon } from "../icon";
-import { StepActions, StepIntro, useWizardApi, WizardDialog, type CustomActionProps } from "./wizard-kit";
+import { StepActions, StepIntro, useWizardApi, WizardDialog, WizardOutcome, type CustomActionProps } from "./wizard-kit";
 
 /** Wizard rapor satu kelas: semester & kelas -> mapel kelas -> isi nilai per mapel -> terbitkan rapor yang lengkap. */
 interface TermOption { readonly id: string; readonly label: string; readonly academicYearId: string; readonly isActive?: boolean }
@@ -66,7 +66,7 @@ export function ReportWizard({ onClose, onDone, onFallback }: CustomActionProps)
   const afterSave = () => { data.loadReadiness(); onDone(); };
   const reachable = !termId || !classId ? 0 : !subjects ? 1 : subjects.length === 0 ? 1 : 3;
   const term = terms?.find((t) => t.id === termId);
-  return <WizardDialog eyebrow="Rapor siswa" title="Isi nilai & terbitkan rapor" steps={STEPS} index={index} reachable={reachable} onStep={setIndex} onClose={onClose}
+  return <WizardDialog eyebrow="Rapor" title="Isi nilai & terbitkan rapor" steps={STEPS} index={index} reachable={reachable} onStep={setIndex} onClose={onClose}
     fallback={onFallback ? { label: "Buka formulir lengkap", onClick: onFallback } : undefined}>
     {index === 0 && <PickStep terms={terms} term={term} classId={classId} onChoose={data.choose} onNext={next} />}
     {index === 1 && <SubjectsStep subjects={subjects} onBack={() => setIndex(0)} onNext={() => setIndex(2)} />}
@@ -148,7 +148,9 @@ function PublishStep({ termId, classId, readiness, onPublished, onBack, onClose 
     setPublished(result.publishedIds.length); onPublished(); toast(`${result.publishedIds.length} rapor terbit.`);
   });
   if (published !== null) return <>
-    <StepIntro title="Rapor terbit" tone="success" why={`${published} rapor kini bisa dilihat siswa. Nilai, KKM, dan rekap kehadiran dikunci saat terbit; tarik terbit bila perlu memperbaiki.`} />
+    <WizardOutcome title={`${published} rapor terbit`} next={[{ label: "Lihat daftar rapor", href: "/hub/reports" }, { label: "Kembali ke Akademik", href: "/hub/academics" }]} onNavigate={onClose}>
+      <p>Rapor kini bisa dilihat siswa. Nilai, KKM, dan rekap kehadiran dikunci saat terbit; tarik terbit bila perlu memperbaiki.</p>
+    </WizardOutcome>
     <StepActions><button type="button" className="button primary" onClick={onClose}>Selesai</button></StepActions>
   </>;
   return <>

@@ -1,5 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Checkbox, Field, Input } from "@/components/ui/field";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import { REMINDER_LEAD_MAX, REMINDER_LEAD_MIN } from "@/lib/attendance/reminder-rules";
 import { api, scoped } from "@/lib/frontend/api";
 import { demoRows } from "@/lib/frontend/demo";
@@ -40,8 +44,8 @@ export function AttendanceReminderCard() {
   const [draft, setDraft] = useState<{ enabled: boolean; leadMinutes: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState("");
-  if (error) return <SecurityCard icon="bell" title="Pengingat absen" text={<>{error} <button type="button" className="text-button" onClick={() => setVersion(v => v + 1)}>Coba lagi</button></>} />;
-  if (!data) return <section className="security-card"><div className="skeleton" /><div className="skeleton" /></section>;
+  if (error) return <SecurityCard icon="bell" title="Pengingat absen" text={error}><Button size="sm" onClick={() => setVersion(v => v + 1)}>Coba lagi</Button></SecurityCard>;
+  if (!data) return <Card className="security-card"><Skeleton lines={2} label="Memuat pengingat absen" /></Card>;
   const current = draft ?? { enabled: data.enabled, leadMinutes: data.leadMinutes };
   const view: ReminderSettingsView = { ...data, ...current };
   const changed = current.enabled !== data.enabled || current.leadMinutes !== data.leadMinutes;
@@ -60,10 +64,10 @@ export function AttendanceReminderCard() {
   const text = <>{reminderPreview(view).map(line => <span key={line} className="reminder-line">{line}</span>)}</>;
   return <SecurityCard icon="bell" title="Pengingat absen" text={text}>
     <div className="reminder-form">
-      <label className="check-field"><input type="checkbox" checked={current.enabled} disabled={readOnly} onChange={e => setDraft({ ...current, enabled: e.target.checked })} /><span>Kirim pengingat absen</span></label>
-      <label className="field reminder-lead">Menit sebelum jam masuk<input type="number" inputMode="numeric" min={REMINDER_LEAD_MIN} max={REMINDER_LEAD_MAX} step={1} disabled={readOnly || !current.enabled} value={Number.isFinite(current.leadMinutes) ? current.leadMinutes : ""} onChange={e => setDraft({ ...current, leadMinutes: e.target.value === "" ? Number.NaN : Number(e.target.value) })} /></label>
-      {!readOnly && <button type="button" className="button primary small-button" disabled={busy || !changed || !isValidLead(current.leadMinutes)} onClick={() => void save()}>{busy ? "Menyimpan…" : "Simpan"}</button>}
-      {saveError && <p className="error-message" role="alert">{saveError}</p>}
+      <Checkbox label="Kirim pengingat absen" checked={current.enabled} disabled={readOnly} onChange={e => setDraft({ ...current, enabled: e.target.checked })} />
+      <Field label="Menit sebelum jam masuk" className="reminder-lead"><Input type="number" inputMode="numeric" min={REMINDER_LEAD_MIN} max={REMINDER_LEAD_MAX} step={1} disabled={readOnly || !current.enabled} value={Number.isFinite(current.leadMinutes) ? current.leadMinutes : ""} onChange={e => setDraft({ ...current, leadMinutes: e.target.value === "" ? Number.NaN : Number(e.target.value) })} /></Field>
+      {!readOnly && <Button size="sm" variant="primary" disabled={!changed || !isValidLead(current.leadMinutes)} busy={busy} busyLabel="Menyimpan…" onClick={() => void save()}>Simpan</Button>}
+      {saveError && <ErrorState message={saveError} />}
     </div>
     <p className="reminder-reach">{reachText(data)}</p>
   </SecurityCard>;

@@ -1,0 +1,17 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .person-cell { display: flex; align-items: center; gap: var(--space-3); text-align: left; }
+  .person-cell strong { display: block; }
+  .person-cell small { color: var(--text-3); }
+  .table-avatar { width: 36px; height: 36px; font-size: var(--text-xs); }
+  .attendance-cell { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .cell-text { color: var(--text-1); }
+  .table-detail { display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); border: var(--border-w) solid var(--border-2); border-radius: var(--radius-control); color: var(--text-1); }
+  .table-detail:hover { border-color: var(--primary-line); color: var(--primary-ink); }
+  .clickable-row { cursor: pointer; }
+  .clickable-row:hover td { background: color-mix(in srgb, var(--primary-soft) 55%, transparent); }
+  @media (max-width: 760px) {
+    .clickable-row:hover td { background: transparent; }
+    .attendance-cell { align-items: flex-end; }
+  }
+}

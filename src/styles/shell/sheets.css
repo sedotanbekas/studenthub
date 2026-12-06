@@ -1,0 +1,22 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  /* Lembar ajakan notifikasi/pasang HP, ikon cepat, banner "Masuk sebagai": dipakai kerangka & halaman masuk (selalu dimuat dari layout). */
+  /* Lembar ajakan notifikasi HP (N3): di atas bar tab, tidak menutupi seluruh layar (bukan modal). */
+  .push-sheet { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; transform: translateX(-50%); display: flex; gap: 14px; align-items: flex-start; width: min(440px, calc(100vw - 24px)); padding: var(--space-4); background: var(--surface-1); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-lg); box-shadow: var(--shadow-4); }
+  .push-sheet-body { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+  .push-sheet-body h2 { font-size: var(--text-lg); }
+  .push-sheet-body p, .push-sheet-body ol { color: var(--text-3); }
+  .push-sheet-body ol, .push-steps { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); }
+  .push-steps { color: var(--text-3); }
+  .push-sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: var(--space-1); }
+  .push-sheet-actions .text-button { min-height: var(--tap-min); }
+  @media (max-width: 760px) { .push-sheet { bottom: calc(92px + env(safe-area-inset-bottom)); } }
+  .quick-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary-ink); flex-shrink: 0; }
+  /* Warna ikon: nada 0-3 (bawaan, sekunder, animasi, logo); dipakai beranda, lembar pasang/push, kartu keamanan. */
+  .quick-icon.tone-0 { background: var(--primary-soft); color: var(--primary-ink); }
+  .quick-icon.tone-1 { background: var(--secondary-soft); color: var(--secondary-ink); }
+  .quick-icon.tone-2 { background: var(--animation-soft); color: var(--text-1); }
+  .quick-icon.tone-3 { background: var(--logo); color: var(--on-logo); }
+  .impersonation-banner { justify-content: space-between; }
+  .impersonation-text { flex: 1 1 220px; min-width: 0; margin: 0; }
+}

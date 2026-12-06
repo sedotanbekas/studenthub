@@ -1,0 +1,45 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .wizard-dialog { width: min(var(--dialog-w-lg), calc(100vw - 24px)); }
+  .wizard-dialog-body { gap: var(--space-4); }
+  .wizard-progress-head { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-5) 0; background: var(--surface-1); }
+  .wizard-count { margin: 0; color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-bold); }
+  .wizard-meter { height: var(--space-2); overflow: hidden; border-radius: var(--radius-full); background: var(--surface-3); }
+  .wizard-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width var(--dur-base) var(--ease-out); }
+  .wizard-steps-bar { display: flex; gap: var(--space-2); margin: 0; padding: var(--space-3) var(--space-5); overflow-x: auto; border-bottom: var(--border-w) solid var(--border-1); background: var(--surface-1); list-style: none; scrollbar-width: thin; }
+  .wizard-steps-bar li { flex: 0 0 auto; }
+  .wizard-steps-bar button { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border-radius: var(--radius-control); color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-bold); }
+  .wizard-steps-bar button .step-mark { width: 26px; height: 26px; font-size: var(--text-xs); }
+  .wizard-steps-bar button.current { background: var(--primary-soft); color: var(--primary-ink); }
+  .wizard-steps-bar button:disabled { opacity: 0.5; }
+  .step-mark { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border: 2px solid var(--border-2); border-radius: 50%; background: var(--surface-1); color: var(--text-2); font-size: var(--text-sm); font-weight: var(--weight-heavy); }
+  .wizard-step.current .step-mark, .wizard-steps-bar button.current .step-mark { border-color: var(--primary); color: var(--primary-ink); }
+  .wizard-step.done .step-mark, .wizard-steps-bar button.done .step-mark { border-color: var(--status-success-solid); background: var(--status-success-solid); color: var(--text-on-status); }
+  .wizard-step-intro { display: flex; flex-direction: column; gap: var(--space-2); }
+  .wizard-step-intro h3 { font-size: var(--text-xl); line-height: var(--leading-xl); }
+  .wizard-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+  .wizard-actions .muted { margin-right: auto; font-size: var(--text-sm); }
+  .wizard-back { align-self: flex-start; }
+  .wizard-actions-main { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); margin-left: auto; }
+  .wizard-fallback { display: flex; justify-content: center; padding: 0 var(--space-5) var(--space-4); }
+  .wizard-close-warning p { margin-top: var(--space-1); color: inherit; }
+  .confirm-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  /* Layar akhir: hasil + langkah berikutnya (satu-dua tautan) + tombol Selesai. */
+  .wizard-outcome { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); background: var(--status-success-soft); color: var(--status-success-ink); }
+  .wizard-outcome strong { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .wizard-outcome p { color: inherit; }
+  .wizard-next { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .wizard-next a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); color: var(--link-color); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) {
+    .wizard-dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+    .wizard-steps-bar { padding: var(--space-3) var(--space-4); }
+    .wizard-progress-head { padding: var(--space-3) var(--space-4) 0; }
+    .wizard-steps-bar button span:not(.step-mark) { display: none; }
+    .wizard-steps-bar button.current span:not(.step-mark) { display: inline; }
+    .wizard-actions-main { width: 100%; }
+    .wizard-actions-main .button { flex: 1 1 auto; }
+  }
+  @media print {
+    .wizard-steps-bar, .wizard-progress-head, .wizard-actions, .wizard-fallback, .wizard-step-intro .acad-why { display: none; }
+  }
+}

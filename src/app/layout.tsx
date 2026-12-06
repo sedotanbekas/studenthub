@@ -1,32 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
-import "../styles/shell.css";
-import "../styles/content.css";
-import "../styles/student.css";
-import "../styles/charts.css";
-import "../styles/ads.css";
-import "../styles/sponsor.css";
-import "../styles/spp.css";
-import "../styles/monitor.css";
-import "../styles/campaigns.css";
-import "../styles/review.css";
-import "../styles/accounts.css";
-import "../styles/school-charts.css";
-import "../styles/academics.css";
-import "../styles/wizards.css";
-import "../styles/glass.css";
-import "../styles/login-art.css";
-import "../styles/roles.css";
-import "../styles/transitions.css";
+import { FONT_CLASSNAMES } from "@/lib/frontend/fonts";
+import "../styles/layers.css";
+import "../styles/tokens/primitives.css";
+import "../styles/tokens/school.css";
+import "../styles/tokens/semantic.css";
+import "../styles/tokens/modes.css";
+import "../styles/tokens/domain-brand.css";
+import "../styles/base/reset.css";
+import "../styles/base/typography.css";
+import "../styles/base/forms.css";
+import "../styles/base/focus.css";
+import "../styles/base/tables.css";
+import "../styles/components/avatar.css";
+import "../styles/components/badge.css";
+import "../styles/components/button.css";
+import "../styles/components/card.css";
+import "../styles/components/dialog.css";
+import "../styles/components/field.css";
+import "../styles/components/stat.css";
+import "../styles/components/state.css";
+import "../styles/components/tabs.css";
+import "../styles/components/toast.css";
+import "../styles/shell/app-shell.css";
+import "../styles/shell/sidebar.css";
+import "../styles/shell/topbar.css";
+import "../styles/shell/tab-bar.css";
+import "../styles/shell/identity.css";
+import "../styles/shell/transitions.css";
+import "../styles/shell/splash.css";
+// CSS fitur lama TIDAK diimpor di sini: dimuat bersama modul fiturnya yang lazy (hub-section & turunannya) agar tidak
+// menghambat render /hub tamu. Berkas: academics, accounts, ads, campaigns, charts, content, monitor, review, roles,
+// school-charts, sponsor, spp, student, wizards. Yang tetap di sini dipakai kerangka/lembar: shell/sheets (lembar push/pasang,
+// banner penyamaran). Halaman masuk & pasang: pages/login.css & pages/install.css dimuat modul komponennya (login.tsx,
+// school-login.tsx, install.tsx). Aturan: docs/design/06-ui-ux.md §3.4.
+import "../styles/shell/sheets.css";
 import "../styles/print.css";
-import "../styles/splash.css";
-import "../styles/student-rounded.css";
-import "../styles/install.css";
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-/** Font bulat tebal untuk tulisan logo "StudentHub" (logo & splash). */
-const brand = Fredoka({ subsets: ["latin"], weight: "700", variable: "--font-brand", display: "swap" });
 export const metadata: Metadata = {
   // Judul tab: nama merek + apa isinya (permintaan pemilik 2026-10-07; dulu "studenthub.id").
   title: { default: "Student Hub - Absensi, Rapor & Tagihan Sekolah", template: "%s - Student Hub" },
@@ -37,9 +46,9 @@ export const metadata: Metadata = {
   // Ikon bawaan lewat metadata (bukan berkas app/icon.png yang selalu menang): /hub menggantinya dengan logo unggahan.
   icons: { icon: [{ url: "/brand/icon-96.png", type: "image/png", sizes: "96x96" }], apple: [{ url: "/brand/apple-icon-180.png", sizes: "180x180" }] },
 };
-/** theme-color dikelola saat runtime oleh applyTheme (warna banner tema sekolah), bukan di sini. */
+/** theme-color dikelola saat runtime oleh applyAppearance (warna banner tema sekolah), bukan di sini. */
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // Skrip boot splash (app/hub/layout.tsx) memasang data-splash & warna splash di <html> sebelum hidrasi.
-  return <html lang="id" className={`${sans.variable} ${brand.variable}`} suppressHydrationWarning><body>{children}</body></html>;
+  // Skrip boot (app/(shell)/layout.tsx) memasang data-splash, warna splash, dan tampilan sekolah di <html> sebelum hidrasi.
+  return <html lang="id" className={FONT_CLASSNAMES} suppressHydrationWarning><body>{children}</body></html>;
 }

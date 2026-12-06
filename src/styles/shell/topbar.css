@@ -1,0 +1,21 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  .topbar { position: sticky; top: 0; z-index: var(--z-topbar); display: flex; align-items: center; gap: var(--space-3); min-height: var(--topbar-h); padding: var(--space-2) var(--space-6); background: var(--surface-1); border-bottom: var(--border-w) solid var(--border-1); }
+  .topbar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-heading); font-size: var(--text-lg); line-height: var(--leading-lg); font-weight: var(--weight-heading); }
+  .topbar-tools { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+  .notification-button { position: relative; }
+  .notification-button .badge-dot { position: absolute; top: 10px; right: 11px; width: 10px; height: 10px; border: 2px solid var(--surface-1); }
+  .topbar-account { display: inline-grid; place-items: center; min-width: var(--tap-min); min-height: var(--tap-min); border-radius: var(--radius-control); }
+  .topbar-account:hover { background: var(--surface-2); }
+  .mobile-menu, .back-button, .topbar-mark { display: none; }
+  .topbar-mark .brand-logo { width: 36px; height: 36px; }
+  .env-badge { flex: none; padding: var(--space-1) var(--space-3); border: var(--border-w) solid var(--status-warning-line); border-radius: var(--radius-badge); background: var(--status-warning-soft); color: var(--status-warning-ink); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+  @media (max-width: 960px) {
+    .topbar { min-height: var(--topbar-h-mobile); padding: calc(var(--space-2) + env(safe-area-inset-top)) var(--space-3) var(--space-2); }
+    .mobile-menu { display: inline-flex; }
+    .back-button, .topbar-mark { display: inline-flex; align-items: center; }
+  }
+  @media (max-width: 760px) {
+    .mobile-menu { display: none; }
+  }
+}

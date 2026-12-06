@@ -154,8 +154,8 @@ test("recapFileName: slug ASCII, semua kelas, cadangan 'kelas'", () => {
   assert.equal(recapFileName("2026-09", null), "rekap-kehadiran-semua-kelas-2026-09.xlsx");
 });
 
-test("RECAP_TONE_COLORS sama dengan token --att-*-soft / --att-*-ink di charts.css", () => {
-  const css = readFileSync("src/styles/charts.css", "utf8");
+test("RECAP_TONE_COLORS sama dengan token --att-*-soft / --att-*-ink di tokens/semantic.css", () => {
+  const css = readFileSync("src/styles/tokens/semantic.css", "utf8");
   const token = (name: string) => new RegExp(`--att-${name}:\\s*(#[0-9a-f]{6})`, "i").exec(css)?.[1]?.toLowerCase();
   for (const [tone, colors] of Object.entries(RECAP_TONE_COLORS)) {
     assert.equal(colors.fill, token(`${tone}-soft`), `${tone} fill`);

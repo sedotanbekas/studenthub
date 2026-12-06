@@ -1,0 +1,119 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Halaman Akademik: panduan pengaturan (in-page), formulir dialog/inline, tab, kartu tahun ajaran. */
+  .academics-page { display: flex; flex-direction: column; gap: var(--space-4); }
+  .guide-button { position: relative; }
+  .guide-dot { position: absolute; top: 7px; right: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--status-warning-solid); box-shadow: 0 0 0 2px var(--surface-1); }
+
+  /* Panduan pengaturan */
+  .setup-wizard { display: flex; flex-direction: column; gap: var(--space-5); padding: var(--space-6); }
+  .wizard-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+  .wizard-top h2 { margin-top: var(--space-1); font-size: var(--text-2xl); line-height: var(--leading-2xl); }
+  .wizard-top p { max-width: 62ch; margin-top: var(--space-2); color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .wizard-progress { flex: 0 1 240px; height: var(--space-2); overflow: hidden; border-radius: var(--radius-full); background: var(--surface-3); }
+  .wizard-progress span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width var(--dur-base) var(--ease-out); }
+  .wizard-body { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .wizard-rail { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .wizard-step { position: relative; display: flex; align-items: flex-start; gap: var(--space-3); width: 100%; padding: var(--space-3); border: var(--border-w) solid transparent; border-radius: var(--radius-md); color: var(--text-1); text-align: left; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+  .wizard-step:hover { background: var(--surface-2); }
+  .wizard-step.current { border-color: var(--primary-line); background: var(--primary-soft); }
+  .step-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+  .step-text strong { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .step-text small { color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-xs); overflow-wrap: anywhere; }
+  .wizard-pane { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; padding: var(--space-5); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-lg); background: var(--surface-1); animation: wizard-in var(--dur-base) var(--ease-out); }
+  .wizard-pane h3 { margin-top: calc(var(--space-2) * -1); font-size: var(--text-xl); line-height: var(--leading-xl); }
+  .wizard-pane h3:focus { outline: none; }
+  @keyframes wizard-in { from { opacity: 0; transform: translateY(6px); } }
+  .wizard-done { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--status-success-soft); color: var(--status-success-ink); }
+  .wizard-done > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .wizard-done span { color: var(--text-2); overflow-wrap: anywhere; }
+  .done-mark { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--status-success-solid); color: var(--text-on-status); }
+
+  /* Formulir */
+  .acad-why { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .acad-why svg { flex: none; margin-top: 2px; color: var(--primary-ink); }
+  .acad-why.warning { color: var(--status-warning-ink); }
+  .acad-why.warning svg { color: var(--status-warning-solid); }
+  .acad-why.success { color: var(--status-success-ink); }
+  .acad-why.success svg { color: var(--status-success-solid); }
+  .acad-form.inline, .acad-form-body { display: flex; flex-direction: column; gap: var(--space-4); }
+  .acad-form-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-3); }
+  .acad-footer-extra { display: inline-flex; align-items: center; margin-right: auto; }
+  .acad-delete-blocked { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .acad-delete-blocked small { color: var(--text-3); font-size: var(--text-xs); }
+  .acad-static { display: block; color: var(--text-1); font-size: var(--text-md); }
+  .acad-bounds { margin: calc(var(--space-1) * -1) 0 0; font-size: var(--text-xs); }
+  .acad-segmented { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+  .acad-segmented legend { margin-bottom: var(--space-2); }
+  .acad-segmented label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4); border: 2px solid var(--border-2); border-radius: var(--radius-control); font-weight: var(--weight-bold); cursor: pointer; }
+  .acad-segmented label.selected { border-color: var(--primary-line); background: var(--primary-soft); color: var(--primary-ink); }
+  .acad-segmented input { width: 18px; height: 18px; min-height: 18px; accent-color: var(--primary); }
+  .level-group { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; border: 0; }
+  .level-group legend { margin-bottom: var(--space-2); color: var(--text-3); font-size: var(--text-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+  .level-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-3); }
+  .level-card { position: relative; display: flex; flex-direction: column; gap: 2px; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-12); border: 2px solid var(--border-2); border-radius: var(--radius-md); background: var(--surface-1); cursor: pointer; }
+  .level-card input { position: absolute; top: var(--space-4); left: var(--space-4); width: 20px; height: 20px; min-height: 20px; accent-color: var(--primary); }
+  .level-card strong { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .level-card small { color: var(--text-3); font-size: var(--text-xs); }
+  .level-card.selected { border-color: var(--primary-line); background: var(--primary-soft); }
+  .level-group:disabled .level-card { cursor: not-allowed; opacity: 0.7; }
+  .chip-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chip-list .pill small { color: var(--text-3); font-weight: var(--weight-semibold); }
+  .acad-check-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+  .acad-check-list .check-field { padding: var(--space-3); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); }
+  .acad-inline-notice { align-items: center; }
+  .acad-inline-notice .notice-text { flex: 1 1 260px; min-width: 0; }
+  .acad-inline-notice .button { flex: none; }
+  .acad-inline-notice .error-message, .acad-inline-notice .notice-error { flex-basis: 100%; }
+
+  /* Tab & panel */
+  .acad-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .acad-panel { display: flex; flex-direction: column; gap: var(--space-4); }
+  .acad-panel-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+  .acad-panel-head h2 { font-size: var(--text-xl); line-height: var(--leading-xl); }
+  .acad-panel-head p { margin-top: var(--space-1); font-size: var(--text-sm); }
+  .acad-head-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
+  .acad-year-select { display: flex; flex-direction: column; gap: var(--space-1); color: var(--text-3); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+  .acad-year-select select { min-width: 150px; min-height: var(--tap-min); padding: var(--space-2) var(--space-3); }
+  .acad-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .acad-table th { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-2); background: var(--surface-2); color: var(--text-2); font-size: var(--text-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-align: left; text-transform: uppercase; white-space: nowrap; }
+  .acad-table td { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-1); vertical-align: middle; }
+  .acad-table .row-actions { text-align: right; white-space: nowrap; }
+  .acad-table .row-actions .button + .button { margin-left: var(--space-2); }
+  .cell-warning { display: block; color: var(--status-warning-ink); font-size: var(--text-xs); font-weight: var(--weight-bold); }
+  .year-list { display: grid; gap: var(--space-4); }
+  .year-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-lg); background: var(--surface-1); }
+  .year-card.running { border-color: var(--primary-line); box-shadow: inset 0 0 0 1px var(--primary-line); }
+  .year-card header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+  .year-card h3 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .year-card header p { margin-top: var(--space-1); font-size: var(--text-sm); }
+  .term-slots { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .term-slot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); }
+  .term-slot > span:first-child { display: flex; flex: 1 1 200px; flex-direction: column; gap: 2px; min-width: 0; }
+  .term-slot > span:first-child small { color: var(--text-3); font-size: var(--text-sm); }
+  .term-slot.empty { border-style: dashed; }
+  .term-slot.active { border-color: var(--status-success-line); background: var(--status-success-soft); }
+  .term-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .term-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-left: auto; }
+  .term-slot .error-message { flex-basis: 100%; }
+  .year-card footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); border-top: var(--border-w) solid var(--border-1); font-size: var(--text-sm); }
+
+  @media (max-width: 860px) {
+    .setup-wizard { padding: var(--space-4); }
+    .wizard-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .wizard-rail { flex-direction: row; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-1); scroll-snap-type: x proximity; scrollbar-width: none; }
+    .wizard-rail li { flex: 0 0 auto; scroll-snap-align: start; }
+    .wizard-step { align-items: center; width: auto; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); }
+    .wizard-step small { display: none; }
+    .wizard-pane { padding: var(--space-4); }
+  }
+  @media (max-width: 640px) {
+    .acad-head-actions { width: 100%; }
+    .acad-year-select { flex: 1 1 140px; }
+    .acad-panel-head > .button, .acad-head-actions .button { flex: 1 1 auto; }
+    .term-actions { margin-left: 0; }
+    .wizard-actions .muted { flex-basis: 100%; }
+    .acad-table .row-actions { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wizard-pane { animation: none; } }
+}

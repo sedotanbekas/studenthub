@@ -1,5 +1,7 @@
 "use client";
 import { useId, useState, type MouseEvent } from "react";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
+import { EmptyState, Skeleton } from "@/components/ui/state";
 import type { AdPerformanceDto } from "@/lib/frontend/ad-types";
 import { label, number, rupiah } from "@/lib/frontend/format";
 import { adTone, formatCtr, SORT_OPTIONS, type AdDisplayStatus, type PerformanceSort } from "@/lib/frontend/sponsor-insights-rules";
@@ -9,7 +11,7 @@ import { Icon } from "../icon";
 /** Gambar mini banner 2:1; tanpa gambar / gagal dimuat -> ikon gambar. */
 export function AdThumb({ src }: { src: string | null }) {
   const [broken, setBroken] = useState(false);
-  return <span className="campaign-thumb" aria-hidden="true">
+  return <span className="brand-thumb" aria-hidden="true">
     {src && !broken
       // eslint-disable-next-line @next/next/no-img-element -- banner dari /media atau proxy berkas privat; next/image tidak melayani keduanya
       ? <img src={src} alt="" loading="lazy" decoding="async" draggable={false} onError={() => setBroken(true)} />
@@ -17,9 +19,11 @@ export function AdThumb({ src }: { src: string | null }) {
   </span>;
 }
 
-/** Pil status tayang iklan (LIVE = hijau, menunggu/terjadwal = kuning, masalah = merah). */
+const AD_BADGE_TONE: Readonly<Record<ReturnType<typeof adTone>, BadgeTone>> = { green: "success", amber: "warning", red: "danger", neutral: "neutral" };
+
+/** Lencana status tayang iklan (LIVE = hijau, menunggu/terjadwal = kuning, masalah = merah). */
 export function AdStatus({ status }: { status: AdDisplayStatus }) {
-  return <span className={`status ${adTone(status)}`}><i />{label(status)}</span>;
+  return <Badge tone={AD_BADGE_TONE[adTone(status)]}>{label(status)}</Badge>;
 }
 
 interface PerformanceTableProps {
@@ -44,8 +48,8 @@ export function PerformanceTable({ rows, thumbs, loading, sort, onSort, selected
       <div><h2 id={headingId}>Performa per iklan</h2><p>Pilih iklan untuk melihat angkanya saja.</p></div>
       <Segmented options={SORT_OPTIONS} value={sort} onChange={onSort} ariaLabel="Urutkan tabel menurut" />
     </div>
-    {!rows ? <div className="chart-skeleton" aria-hidden="true"><span className="skeleton" /><span className="skeleton" /><span className="skeleton" /></div>
-      : !rows.length ? <p className="empty-line"><Icon name="megaphone" size={22} />Belum ada iklan.</p>
+    {!rows ? <Skeleton lines={3} label="Memuat performa iklan" />
+      : !rows.length ? <EmptyState size="panel" icon="megaphone" title="Belum ada iklan." />
         : <div className={`table-scroll perf-scroll${loading ? " is-loading" : ""}`}><table className="perf-table">
           <thead><tr><th scope="col">Iklan</th>{COLUMNS.map(c => <th key={c.key} scope="col" className={c.key === sort ? "sorted" : undefined} aria-sort={c.key === sort ? "descending" : undefined}>{c.label}</th>)}</tr></thead>
           <tbody>{rows.map(row => <PerformanceRow key={row.adId} row={row} thumb={thumbs.get(row.adId) ?? row.imageUrl} selected={row.adId === selected} onSelect={onSelect} />)}</tbody>

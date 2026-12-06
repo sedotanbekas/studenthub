@@ -1,0 +1,48 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  /* Kerangka analitik bersama (sponsor: sponsor-home, analytics-page, insights-*; SPP: spp-analytics-page, spp-panels): halaman, blok KPI, panel, kolom, tabel performa. */
+  .brand-analytics { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+  .insight-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); transition: opacity var(--dur-fast); }
+  .insight-kpis.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .insight-kpis .stat-tile { min-width: 0; }
+  .insight-kpis .sparkline { max-width: 100%; }
+  .insight-kpis.is-loading, .perf-scroll.is-loading, .insight-panel .is-loading { opacity: 0.55; }
+  .insight-panel { gap: var(--space-4); }
+  .insight-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+  .insight-heading > div:first-child { min-width: 0; }
+  .insight-heading p { margin-top: var(--space-1); color: var(--text-3); font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .brand-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .brand-columns.trend-row { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: stretch; }
+  .perf-table { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .perf-table thead th { background: transparent; text-align: right; }
+  .perf-table thead th:first-child { text-align: left; }
+  .perf-table thead th.sorted { color: var(--primary-ink); }
+  .perf-table tbody th { padding: var(--space-2) var(--space-3) var(--space-2) 0; background: transparent; border-bottom: var(--border-w) solid var(--border-1); font: inherit; letter-spacing: 0; text-transform: none; white-space: normal; color: inherit; }
+  .perf-table td { text-align: right; font-weight: var(--weight-bold); color: var(--text-1); white-space: nowrap; }
+  .perf-table tbody tr { cursor: pointer; }
+  .perf-table tbody tr.on { background: var(--primary-soft); }
+  .perf-table tbody tr.on .perf-ad strong { color: var(--primary-ink); }
+  @media (max-width: 1100px) {
+    .insight-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .insight-kpis.cols-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .brand-columns, .brand-columns.trend-row { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .insight-kpis.cols-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .insight-kpis { gap: var(--space-3); }
+    .insight-kpis .stat-card { padding: var(--space-4); gap: var(--space-2); }
+    .insight-kpis .stat-card strong { font-size: var(--text-xl); }
+    .insight-kpis .stat-icon { width: 32px; height: 32px; }
+    .insight-kpis .stat-icon svg { width: 17px; height: 17px; }
+    .insight-kpis .stat-tile .delta { font-size: var(--text-xs); }
+    .perf-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    .perf-table, .perf-table tbody { display: block; }
+    .perf-table tbody tr { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) minmax(0, 0.7fr) minmax(0, 1.5fr); gap: var(--space-2) 6px; padding: var(--space-3) var(--space-2); border-bottom: var(--border-w) solid var(--border-1); border-radius: var(--radius-sm); }
+    .perf-table tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
+    .perf-table td { display: flex; flex-direction: column; min-width: 0; padding: 0 0 0 var(--space-1); border: 0; text-align: left; font-size: var(--text-sm); }
+    .perf-table td::before { content: attr(data-label); font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--text-3); }
+      .insight-heading .segmented button { padding: var(--space-2) var(--space-3); }
+  }
+}

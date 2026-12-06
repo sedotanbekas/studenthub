@@ -1,13 +1,16 @@
 "use client";
 import { useId, useState } from "react";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
 import type { AdDto, AdPerformanceDto } from "@/lib/frontend/ad-types";
-import { scheduleRange, statusTone, targetSummary } from "@/lib/frontend/campaign-rules";
+import { scheduleRange, statusTone, targetSummary, type StatusTone } from "@/lib/frontend/campaign-rules";
 import { initials, label, number, rupiah } from "@/lib/frontend/format";
 import { Icon } from "../icon";
 
-/** Pill status kampanye (label dari kamus enum, nada dari aturan kampanye; titik + teks, bukan hanya warna). */
+const BADGE_TONE: Readonly<Record<StatusTone, BadgeTone>> = { green: "success", blue: "info", amber: "warning", red: "danger", neutral: "neutral" };
+
+/** Lencana status kampanye (label dari kamus enum, nada dari aturan kampanye; ikon + teks, bukan hanya warna). */
 export function CampaignStatus({ status }: { status: AdDto["displayStatus"] }) {
-  return <span className={`status ${statusTone(status)}`}><i />{label(status)}</span>;
+  return <Badge tone={BADGE_TONE[statusTone(status)]}>{label(status)}</Badge>;
 }
 
 /** Thumbnail banner 2:1; berkas rusak/terhapus -> inisial sponsor. */

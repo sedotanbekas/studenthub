@@ -1,0 +1,26 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer tokens {
+  :root, [data-identity-scope] {
+    --surface-canvas: var(--n-50); --surface-1: var(--n-0); --surface-2: var(--n-100); --surface-3: var(--n-200);
+    --surface-inverse: var(--n-900); --on-inverse: var(--n-0);
+    --text-1: var(--n-900); --text-2: var(--n-700); --text-3: var(--n-600); --text-placeholder: var(--n-500);
+    --text-disabled: var(--n-400); --text-on-status: var(--n-0);
+    --border-1: var(--n-200); --border-2: var(--n-500);
+    --focus-color: var(--primary-ink); --link-color: var(--primary-ink); --link-decoration: none;
+    --selection: var(--primary-soft);
+    /* Visualisasi data (dipindah verbatim dari charts.css): status kehadiran = satu sumber untuk pin, chip, donat, tren. */
+    --chart-surface: var(--surface-1); --chart-grid: #e5e8ee; --chart-axis: #c3c8d2; --chart-text: #5b6477;
+    --att-hadir: #12805a; --att-hadir-soft: #dcf2e9; --att-hadir-ink: #0b5a3f;
+    --att-terlambat: #a86400; --att-terlambat-soft: #fbefd8; --att-terlambat-ink: #6b4000;
+    --att-izin: #2a78d6; --att-izin-soft: #e0ecfb; --att-izin-ink: #1b4f91;
+    --att-sakit: #4a3aa7; --att-sakit-soft: #e9e6f7; --att-sakit-ink: #33287a;
+    --att-alpha: #c62d2d; --att-alpha-soft: #fbe3e3; --att-alpha-ink: #8a1f1f;
+    --att-belum: #7a7f8c; --att-belum-soft: #eef0f3; --att-belum-ink: #444955;
+    --att-other-soft: #e6eaf2; --att-other-ink: #3d4a63;
+    --att-holiday-soft: #f3ecdc; --att-holiday-ink: #5f5235;
+    --att-off-soft: #f1f2f5; --att-off-ink: #6b7080;
+    --att-pending-soft: #eef0f3; --att-pending-ink: #5b6070;
+    --att-unclosed-soft: #fff5cc; --att-unclosed-ink: #6e5200;
+    --att-none-soft: #fafbfc; --att-none-ink: #80869a;
+  }
+}

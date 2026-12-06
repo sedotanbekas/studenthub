@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/choice-chips.css";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   LATE_REASON_CATEGORIES,
@@ -82,11 +83,11 @@ export function LateReasonForm({ initial, onSaved, onCancel }: FormProps) {
   </div>;
 }
 
-interface PanelProps { readonly reason: LateReasonDto | null; readonly editable: boolean; readonly onSaved: (result: LateReasonResultDto) => void }
+interface PanelProps { readonly reason: LateReasonDto | null; readonly editable: boolean; /** Formulir langsung terbuka saat dipasang (pintasan ?alasan=1). */ readonly initialOpen?: boolean; readonly onSaved: (result: LateReasonResultDto) => void }
 
 /** Baris alasan di kartu "Hari ini": belum diisi -> [Isi alasan]; terisi -> teks + [Ubah] selama masih boleh. */
-export function LateReasonPanel({ reason, editable, onSaved }: PanelProps) {
-  const [open, setOpen] = useState(false);
+export function LateReasonPanel({ reason, editable, initialOpen = false, onSaved }: PanelProps) {
+  const [open, setOpen] = useState(initialOpen);
   const [message, setMessage] = useState("");
   if (!reason && !editable) return null;
   if (open) return <div className="late-reason-panel"><LateReasonForm initial={draftOf(reason)} onCancel={() => setOpen(false)} onSaved={result => { setOpen(false); setMessage(result.message); onSaved(result); }} /></div>;
@@ -125,7 +126,7 @@ export function DoneLateReason({ attendance, draft }: { readonly attendance: Lat
   if (phase.kind === "saving") return <p className="muted" role="status">Menyimpan alasan…</p>;
   if (phase.kind === "saved") return <p className="success-message" role="status">Alasan: {lateReasonShort(phase.reason)} · tersimpan.</p>;
   if (phase.kind === "error") return <p className="error-message" role="alert">Alasan belum tersimpan: {phase.message}<button type="button" className="text-button" onClick={retry}>Coba lagi</button></p>;
-  if (phase.kind === "later") return <p className="muted">Alasan bisa diisi nanti di halaman Absensi, sampai jam sekolah usai.</p>;
+  if (phase.kind === "later") return <p className="muted">Alasan bisa diisi nanti di halaman Kehadiran, sampai jam sekolah usai.</p>;
   if (lateReasonNextStep(attendance, draft) !== "ASK") return null;
   return <section className="late-reason-done" aria-labelledby="late-reason-done-title">
     <h3 id="late-reason-done-title">Kenapa terlambat?</h3><p className="muted">Opsional · bisa diisi nanti, sampai jam sekolah usai.</p>

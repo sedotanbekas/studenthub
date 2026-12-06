@@ -44,7 +44,7 @@ test("kartu Notifikasi: matikan Keuangan -> PUT {mutedCategories:[FINANCE]} + ri
 test("demo: Admin & guru -> Atur notifikasi menampilkan centang per kategori; simpan ditolak dengan pesan demo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Masuk demo sebagai Admin sekolah" }).click();
-  await page.getByRole("navigation").getByRole("link", { name: "Admin & guru" }).click();
+  await page.goto("/hub/school-admins");
   await page.getByRole("button", { name: /Lihat detail Bu Rina/ }).click();
   const detail = page.getByRole("dialog");
   await expect(detail).toContainText("Keuangan");

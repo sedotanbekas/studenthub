@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/money-input.css";
 import { useEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import {
   displayNumeric,

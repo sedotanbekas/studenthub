@@ -1,0 +1,9 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
+  /* Gaya dasar tabel tanpa kelas (tabel grafik, tabel dokumen). Spesifisitas nol: kelas pola (.data-table, .perf-table, .recap-table) selalu menang. */
+  :where(table) { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--leading-sm); }
+  :where(th, td) { padding: var(--space-2) var(--space-3); border-bottom: var(--border-w) solid var(--border-1); text-align: left; vertical-align: middle; }
+  :where(th) { color: var(--text-2); font-size: var(--text-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+  :where(thead th) { background: var(--surface-2); border-bottom-color: var(--border-2); }
+  :where(tbody tr:hover) { background: var(--surface-2); }
+}

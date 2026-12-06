@@ -1,5 +1,6 @@
 "use client";
-import "leaflet/dist/leaflet.css";
+import "@/styles/patterns/leaflet.css";
+import { Button } from "@/components/ui/button";
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { MonitorMapController, type SchoolArea } from "./monitor-map-controller";
 import type { MapPoint } from "./monitor-rules";
@@ -61,7 +62,7 @@ export function MonitorMap({ school, points, onSelect, onDetail, handle }: Monit
     <div ref={container} className="monitor-canvas" />
     {failed && <div className="monitor-map-error">
       <p role="alert">Peta belum berhasil dimuat. Periksa koneksi internet, lalu coba lagi.</p>
-      <button type="button" className="button secondary" onClick={retry}>Coba lagi</button>
+      <Button onClick={retry}>Coba lagi</Button>
     </div>}
   </>;
 }

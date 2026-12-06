@@ -122,12 +122,45 @@ model School {
   adClicks           AdClick[]
   files              StoredFile[]
   auditLogs          AuditLog[]
+  identity           SchoolIdentity?
+  logo               SchoolLogo?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([provinceCode, cityCode])
   @@index([cityCode])
+}
+
+/// Identitas tampilan sekolah (rombak UI 2026-12): satu baris per sekolah, tidak ada baris = bawaan. Warna tetap di
+/// School.theme*. Validasi di aplikasi (tanpa enum/CHECK DB). Metadata logo; byte logo di SchoolLogo.
+model SchoolIdentity {
+  schoolId      String    @id
+  displayName   String?   @db.VarChar(60)
+  shortName     String?   @db.VarChar(24)
+  tagline       String?   @db.VarChar(100)
+  shape         String?   @db.VarChar(16)
+  density       String?   @db.VarChar(16)
+  fontPair      String?   @db.VarChar(24)
+  logoUpdatedAt DateTime?
+  /// Geometri masker splash dari siluet logo {ox, oy, inscribed}.
+  logoGeometry  Json?
+  logoWidth     Int?      @db.SmallInt
+  logoHeight    Int?      @db.SmallInt
+  updatedAt     DateTime  @default(now()) @updatedAt
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+}
+
+/// Byte logo sekolah (WebP hasil re-encode <= 512 px). Tabel terpisah agar byte tidak ikut terbaca bersama identitas.
+model SchoolLogo {
+  schoolId  String   @id
+  data      Bytes    @db.MediumBlob
+  mimeType  String   @db.VarChar(30)
+  sha256    String   @db.Char(64)
+  createdAt DateTime @default(now())
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Restrict, onUpdate: Restrict)
 }
 
 /// Libur / hari non-sekolah, rentang tanggal lokal inklusif.

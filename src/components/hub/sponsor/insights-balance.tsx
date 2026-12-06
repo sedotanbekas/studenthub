@@ -2,7 +2,7 @@
 import type { SponsorBalanceDto, SponsorDto } from "@/lib/frontend/ad-types";
 import { number, rupiah } from "@/lib/frontend/format";
 import { accountNotice, balanceAlert, runwayLabel } from "@/lib/frontend/sponsor-insights-rules";
-import { HubLink } from "../hub-link";
+import { LinkButton } from "@/components/ui/button";
 import { Icon } from "../icon";
 
 /** Pemberitahuan status akun sponsor (sedang ditinjau / ditangguhkan); akun aktif -> tidak tampil. */
@@ -15,11 +15,14 @@ export function AccountNoticeBanner({ profile }: { profile: SponsorDto | null })
   </div>;
 }
 
+const ALERT_TEXT = { empty: "Saldo habis — iklan berhenti tayang sampai saldo diisi.", low: "Saldo mulai menipis — isi ulang agar kampanye tetap tayang." } as const;
+
 /**
- * Kartu saldo bergradien (warna banner sekolah): saldo, perkiraan sisa klik, catatan halus (saldo
- * menipis, top-up menunggu verifikasi, perkiraan umur saldo), dan dua aksi utama.
+ * Kartu saldo: saldo, perkiraan sisa klik, pesan saldo menipis TEPAT di sebelah tombol utama "Isi saldo",
+ * serta catatan halus (top-up menunggu verifikasi, perkiraan umur saldo) dan aksi kedua "Buat kampanye".
  */
 export function BalanceHero({ balance, weekSpend }: { balance: SponsorBalanceDto | null; weekSpend: number | null }) {
+  const alert = balance ? balanceAlert(balance) : null;
   return <section className="brand-hero" aria-labelledby="brand-hero-title">
     <div className="hero-main">
       <h2 id="brand-hero-title" className="hero-kicker"><Icon name="wallet" size={16} />Saldo iklan</h2>
@@ -28,19 +31,20 @@ export function BalanceHero({ balance, weekSpend }: { balance: SponsorBalanceDto
         : <><span className="hero-skeleton wide" aria-hidden="true" /><span className="hero-skeleton" aria-hidden="true" /><span className="sr-only">Memuat saldo…</span></>}
     </div>
     <div className="hero-actions">
-      <HubLink href="/hub/balance" className="button hero-button"><Icon name="plus" size={18} />Isi saldo</HubLink>
-      <HubLink href="/hub/campaigns?baru=1" className="button hero-button ghost"><Icon name="megaphone" size={18} />Buat kampanye</HubLink>
+      <div className="hero-cta">
+        {alert && <p className="hero-note alert" role="note"><Icon name="bell" size={16} />{ALERT_TEXT[alert]}</p>}
+        <LinkButton href="/hub/balance" variant="primary" icon="plus">Isi saldo</LinkButton>
+      </div>
+      <LinkButton href="/hub/campaigns?baru=1" icon="megaphone">Buat kampanye</LinkButton>
     </div>
     {balance && <HeroNotes balance={balance} weekSpend={weekSpend} />}
   </section>;
 }
 
 function HeroNotes({ balance, weekSpend }: { balance: SponsorBalanceDto; weekSpend: number | null }) {
-  const alert = balanceAlert(balance);
   const runway = weekSpend === null ? null : runwayLabel(balance.balance, weekSpend, 7);
-  if (!alert && !balance.pendingTopUps && !runway) return null;
+  if (!balance.pendingTopUps && !runway) return null;
   return <ul className="hero-notes">
-    {alert && <li className="hero-note alert"><Icon name="bell" size={16} />{alert === "empty" ? "Saldo habis — iklan berhenti tayang sampai saldo diisi." : "Saldo mulai menipis — isi ulang agar kampanye tetap tayang."}</li>}
     {balance.pendingTopUps > 0 && <li className="hero-note"><Icon name="history" size={16} />{number(balance.pendingTopUps)} top-up menunggu verifikasi</li>}
     {runway && <li className="hero-note"><Icon name="calendar" size={16} />{runway}</li>}
   </ul>;

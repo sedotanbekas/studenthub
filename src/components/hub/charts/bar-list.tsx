@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/chart.css";
 import { compactNumber } from "@/lib/frontend/chart-rules";
 
 /**

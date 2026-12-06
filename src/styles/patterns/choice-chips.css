@@ -1,0 +1,9 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  /* Chip pilihan tunggal: alasan terlambat (late-reason-form, aria-checked) & panel tinjauan anomali (aria-pressed). */
+  .review-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .review-chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4); border: var(--border-w) solid var(--border-2); border-radius: var(--radius-control); background: var(--surface-1); color: var(--text-2); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-bold); text-align: left; cursor: pointer; }
+  .review-chip:hover { border-color: var(--text-2); }
+  .review-chip[aria-checked="true"], .review-chip[aria-pressed="true"] { border-color: var(--primary-line); background: var(--primary-soft); color: var(--primary-ink); }
+  .review-chip:focus-visible { outline: 3px solid var(--primary-line); outline-offset: 2px; }
+}

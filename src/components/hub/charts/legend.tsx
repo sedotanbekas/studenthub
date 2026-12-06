@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/chart.css";
 
 /** Legenda grafik (>= 2 seri): kunci mengikuti bentuk tanda (kotak = kolom, garis = garis); klik untuk sembunyikan/tampilkan. */
 export interface LegendItem { readonly key: string; readonly label: string; readonly color: string; readonly off?: boolean; readonly value?: string }

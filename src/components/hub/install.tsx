@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/pages/install.css";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { currentDevice } from "@/lib/frontend/app-worker";

@@ -1,5 +1,10 @@
+"use client";
+import "@/styles/pages/account.css";
 import type { ReactNode } from "react";
-import { Icon } from "./icon";
+import { Card } from "@/components/ui/card";
+import { cx } from "@/components/ui/cx";
+import { Icon } from "@/components/ui/icon";
+import { asIconName } from "@/components/ui/icon-paths";
 
 /** Kartu tugas/pengaturan akun (Keamanan akun, pilihan notifikasi N2): ikon + judul + pesan, isi tepat di bawahnya. */
 export const DEMO_MESSAGE = "Mode demo digunakan untuk menjelajahi formulir. Keluar dari demo dan masuk dengan akun untuk menyimpan data.";
@@ -7,5 +12,6 @@ export const DEMO_MESSAGE = "Mode demo digunakan untuk menjelajahi formulir. Kel
 interface CardProps { icon: string; title: string; text: ReactNode; task?: boolean; action?: ReactNode; children?: ReactNode }
 
 export function SecurityCard({ icon, title, text, task = false, action, children }: CardProps) {
-  return <section className={`security-card${task ? " is-task" : ""}`}><div className="security-card-head"><span className="quick-icon tone-0"><Icon name={icon} size={24} /></span><div><h2>{title}</h2><p>{text}</p></div></div>{action}{children}</section>;
+  const heading = <><span className="security-icon"><Icon name={asIconName(icon)} size={22} /></span>{title}</>;
+  return <Card className={cx("security-card", task && "is-task")} title={heading} description={text}>{action}{children}</Card>;
 }

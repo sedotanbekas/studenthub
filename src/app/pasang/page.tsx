@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "../../styles/install-page.css";
+import "../../styles/pages/install-page.css";
 import { InstallPage } from "@/components/hub/install-page";
 import { appIcons, appIdentityMetadata } from "@/lib/app-settings/icon-rules";
 import { getBrandingOrDefault } from "@/lib/app-settings/service";

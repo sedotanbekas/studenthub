@@ -3,6 +3,7 @@ import { platformContracts } from "@/lib/platform/contracts";
 import { filesContracts } from "@/lib/platform/files-contracts";
 import { authContracts } from "@/lib/auth/contracts";
 import { schoolsContracts } from "@/lib/schools/contracts";
+import { schoolIdentityContracts } from "@/lib/schools/identity-contracts";
 import { usersContracts } from "@/lib/users/contracts";
 import { calendarContracts } from "@/lib/calendar/contracts";
 import { academicsContracts } from "@/lib/academics/contracts";
@@ -32,6 +33,7 @@ export const ALL_CONTRACTS: readonly AnyContract[] = [
   ...sppAnalyticsContracts,
   ...authContracts,
   ...schoolsContracts,
+  ...schoolIdentityContracts,
   ...usersContracts,
   ...loginHistoryContracts,
   ...schoolAdminsContracts,

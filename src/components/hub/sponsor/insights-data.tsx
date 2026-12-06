@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { ErrorState } from "@/components/ui/state";
 import { api } from "@/lib/frontend/api";
 import { demoInsights } from "@/lib/frontend/sponsor-insights-rules";
 import { useHub } from "../context";
@@ -37,8 +38,5 @@ export function firstError(...loads: readonly Load<unknown>[]): string {
 /** Pesan galat pemuatan dengan tombol muat ulang. */
 export function LoadError({ message: text, onRetry }: { message: string; onRetry: () => void }) {
   if (!text) return null;
-  return <div className="error-message" role="alert">
-    <span>{text}</span>
-    <button type="button" className="text-button" onClick={onRetry}>Coba lagi</button>
-  </div>;
+  return <ErrorState message={text} onRetry={onRetry} />;
 }

@@ -1,11 +1,16 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import "@/styles/patterns/wizard.css";
+import "@/styles/pages/wizards.css";
+import { useCallback, useState, type ReactNode } from "react";
 import { api, ApiError, scoped } from "@/lib/frontend/api";
 import { demoRows } from "@/lib/frontend/demo";
 import { demoPersonaForUser } from "@/lib/frontend/demo-personas";
-import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
+import { Dialog, DialogBody } from "@/components/ui/dialog";
+import { CloseWarning } from "../discard-guard";
 import { Why } from "../academics/form-kit";
+import { stepProgress } from "../workspace-view-rules";
 import { useHub } from "../context";
+import { HubLink } from "../hub-link";
 import { Icon } from "../icon";
 
 /**
@@ -41,18 +46,29 @@ interface WizardDialogProps {
 }
 
 export function WizardDialog({ eyebrow, title, steps, index, reachable, lockedBefore = 0, notice, onStep, onClose, busy = false, fallback, children }: WizardDialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { ref.current?.showModal(); const el = ref.current; return () => el?.close(); }, []);
-  return <dialog ref={ref} className="action-dialog wizard-dialog" aria-labelledby="wizard-title" onCancel={(e) => { if (!isOwnDialogCancel(e)) return; e.preventDefault(); if (!busy) onClose(); }}>
-    <div className="dialog-heading"><div><span className="eyebrow">{eyebrow}</span><h2 id="wizard-title">{title}</h2></div><button type="button" className="icon-button" aria-label="Tutup" disabled={busy} onClick={onClose}><Icon name="close" /></button></div>
+  const progress = stepProgress(steps, index);
+  return <Dialog eyebrow={eyebrow} title={title} size="lg" className="wizard-dialog" busy={busy} onClose={onClose}>
+    <div className="wizard-progress-head">
+      <p className="wizard-count">{progress.text}</p>
+      <div className="wizard-meter" role="progressbar" aria-label="Kemajuan panduan" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}><span style={{ width: `${progress.percent}%` }} /></div>
+    </div>
     <ol className="wizard-steps-bar">{steps.map((step, i) => <li key={step.key}>
       <button type="button" className={i < index ? "done" : i === index ? "current" : ""} aria-current={i === index ? "step" : undefined} disabled={busy || i > reachable || i < lockedBefore} onClick={() => onStep(i)}>
         <span className="step-mark" aria-hidden="true">{i < index ? "✓" : i + 1}</span><span>{step.title}</span>
       </button>
     </li>)}</ol>
-    <div className="dialog-body wizard-dialog-body">{children}{notice}</div>
+    <DialogBody className="wizard-dialog-body">{children}{notice}</DialogBody>
     {fallback && <div className="wizard-fallback"><button type="button" className="text-button" disabled={busy} onClick={fallback.onClick}>{fallback.label}</button></div>}
-  </dialog>;
+  </Dialog>;
+}
+
+/** Layar akhir wizard: hasil + "Langkah berikutnya" (1-2 tautan); tombol utama "Selesai" dipasang pemanggil di StepActions. */
+export function WizardOutcome({ title, children, next = [], onNavigate }: { title: string; children?: ReactNode; next?: readonly { readonly label: string; readonly href: string }[]; onNavigate: () => void }) {
+  return <div className="wizard-outcome" role="status">
+    <strong>{title}</strong>
+    {children}
+    {next.length > 0 && <><p>Langkah berikutnya</p><ul className="wizard-next">{next.slice(0, 2).map(item => <li key={item.href}><HubLink href={item.href} onClick={event => { onNavigate(); if (item.href === window.location.pathname) event.preventDefault(); }}>{item.label}<Icon name="arrow" size={15} /></HubLink></li>)}</ul></>}
+  </div>;
 }
 
 /** Judul langkah + satu kalimat kenapa/akibatnya. */
@@ -99,19 +115,6 @@ export function saveTextFile(text: string, filename: string, type = "text/csv;ch
 export function useCloseGuard(onClose: () => void, warning: string | null): { request: () => void; notice: ReactNode } {
   const [confirming, setConfirming] = useState(false);
   const request = () => { if (warning) setConfirming(true); else onClose(); };
-  const notice = confirming && warning ? <CloseWarning text={warning} onStay={() => setConfirming(false)} onLeave={onClose} /> : null;
+  const notice = confirming && warning ? <CloseWarning title="Tutup panduan?" text={warning} stayLabel="Kembali" leaveLabel="Tetap tutup" onStay={() => setConfirming(false)} onLeave={onClose} /> : null;
   return { request, notice };
-}
-
-function CloseWarning({ text, onStay, onLeave }: { text: string; onStay: () => void; onLeave: () => void }) {
-  const stay = useRef<HTMLButtonElement>(null);
-  useEffect(() => { stay.current?.focus(); }, []);
-  return <div className="danger-confirm wizard-close-warning" role="alertdialog" aria-labelledby="close-warning-title" aria-describedby="close-warning-text">
-    <strong id="close-warning-title">Tutup panduan?</strong>
-    <p id="close-warning-text">{text}</p>
-    <div className="confirm-buttons">
-      <button ref={stay} type="button" className="button secondary small-button" onClick={onStay}>Kembali</button>
-      <button type="button" className="button danger small-button" onClick={onLeave}>Tetap tutup</button>
-    </div>
-  </div>;
 }

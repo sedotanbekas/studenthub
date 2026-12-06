@@ -7,7 +7,7 @@ import { useSaving } from "../academics/use-academics";
 import { useHub } from "../context";
 import { Icon } from "../icon";
 import { DEFAULT_STUDENT_PASSWORD } from "@/lib/students/constants";
-import { DEMO_BLOCKED, saveTextFile, StepActions, StepIntro, useWizardApi, WizardDialog, type CustomActionProps } from "./wizard-kit";
+import { DEMO_BLOCKED, saveTextFile, StepActions, StepIntro, useWizardApi, WizardDialog, WizardOutcome, type CustomActionProps } from "./wizard-kit";
 
 /** Wizard impor siswa: templat -> unggah & periksa (dry-run) -> simpan (semua atau tidak sama sekali) -> kata sandi awal. */
 interface ImportResult { readonly dryRun: boolean; readonly report: ImportReport; readonly created?: number; readonly credentials?: readonly Credential[] }
@@ -43,7 +43,7 @@ export function ImportStudentsWizard({ onClose, onDone, onFallback }: CustomActi
     setSaved(result); onDone(); setIndex(3);
     toast(`${result.created ?? 0} siswa tersimpan.`);
   });
-  return <WizardDialog eyebrow="Data siswa" title="Impor siswa dari Excel" steps={STEPS} index={index} reachable={reachable} lockedBefore={saved ? 3 : 0} onStep={setIndex} onClose={onClose} busy={saving.busy}
+  return <WizardDialog eyebrow="Siswa" title="Impor siswa dari Excel" steps={STEPS} index={index} reachable={reachable} lockedBefore={saved ? 3 : 0} onStep={setIndex} onClose={onClose} busy={saving.busy}
     fallback={onFallback && !saved ? { label: "Buka formulir impor lengkap", onClick: onFallback } : undefined}>
     {index === 0 && <TemplateStep onNext={() => setIndex(1)} />}
     {index === 1 && <UploadStep file={file} activate={activate} releaseNisn={releaseNisn} check={check} busy={saving.busy} onFile={pick} onActivate={(v) => { setActivate(v); setCheck(null); }} onRelease={(v) => { setReleaseNisn(v); setCheck(null); }} onCheck={runCheck} onBack={() => setIndex(0)} onNext={() => setIndex(2)} />}
@@ -116,8 +116,12 @@ function PasswordsStep({ result, activate, onClose }: { result: ImportResult; ac
   const credentials = result.credentials ?? [];
   const download = () => saveTextFile(credentialsCsv(credentials), "kata-sandi-awal-siswa.csv");
   const print = () => window.print();
+  const count = result.created ?? credentials.length;
   return <>
-    <StepIntro title="Kata sandi awal" tone="warning" why={credentials.length ? `Siswa masuk dengan NISN dan kata sandi awal ${DEFAULT_STUDENT_PASSWORD}; wajib diganti saat masuk pertama (berlaku 14 hari). Unduh atau cetak daftar bila perlu dibagikan.` : activate ? "Siswa tersimpan." : "Siswa tersimpan sebagai draf; kata sandi dibuat saat siswa diaktifkan."} />
+    <WizardOutcome title={`${count} siswa tersimpan`} next={[{ label: "Lihat daftar siswa", href: "/hub/students" }, { label: "Atur kelas dan mapel", href: "/hub/academics" }]} onNavigate={onClose}>
+      <p>{activate ? "Siswa aktif bisa langsung masuk dan absen." : "Siswa tersimpan sebagai draf; kata sandi dibuat saat siswa diaktifkan."}</p>
+    </WizardOutcome>
+    {credentials.length > 0 && <StepIntro title="Kata sandi awal" tone="warning" why={`Siswa masuk dengan NISN dan kata sandi awal ${DEFAULT_STUDENT_PASSWORD}; wajib diganti saat masuk pertama (berlaku 14 hari). Unduh atau cetak daftar bila perlu dibagikan.`} />}
     {credentials.length > 0 && <div className="table-scroll wizard-table credentials-table"><table>
       <thead><tr><th scope="col">Nama</th><th scope="col">NISN (untuk masuk)</th><th scope="col">Kelas</th><th scope="col">Kata sandi sementara</th></tr></thead>
       <tbody>{credentials.map((c) => <tr key={c.row}><td>{c.name}</td><td>{c.nisn}</td><td>{c.className ?? "—"}</td><td><code>{c.temporaryPassword}</code></td></tr>)}</tbody>

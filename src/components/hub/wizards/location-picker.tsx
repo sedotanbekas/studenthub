@@ -1,7 +1,10 @@
 "use client";
-import "leaflet/dist/leaflet.css";
+import "@/styles/pages/wizards.css";
+import "@/styles/patterns/map.css";
+import "@/styles/patterns/leaflet.css";
 import { useEffect, useRef } from "react";
 import type { Circle, CircleMarker, Map as LeafletMap } from "leaflet";
+import { readSchoolAccent } from "@/lib/frontend/token-color";
 
 /**
  * Peta pemilih titik sekolah (Leaflet + OpenStreetMap, tanpa API key): klik peta untuk menaruh titik; lingkaran
@@ -9,7 +12,6 @@ import type { Circle, CircleMarker, Map as LeafletMap } from "leaflet";
  */
 export interface PickedPoint { readonly latitude: number; readonly longitude: number }
 
-const COLOR = "#1d4ed8";
 const OSM_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 /** Tengah Indonesia saat titik belum dipilih. */
@@ -43,8 +45,9 @@ export function LocationPicker({ point, radiusM, focus = null, onPick }: Props) 
       const map = L.map(container.current).setView(view, start ? 17 : region ? FOCUS_ZOOM : 5);
       L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(map);
       const at: [number, number] = start ? [start.latitude, start.longitude] : INDONESIA;
-      const area = L.circle(at, { radius: start ? startRadius : 0, color: COLOR, weight: 2, fillColor: COLOR, fillOpacity: 0.12, opacity: start ? 1 : 0 }).addTo(map);
-      const marker = L.circleMarker(at, { radius: 8, color: "#fff", weight: 3, fillColor: COLOR, fillOpacity: start ? 1 : 0, opacity: start ? 1 : 0 }).addTo(map);
+      const schoolColor = readSchoolAccent();
+      const area = L.circle(at, { radius: start ? startRadius : 0, color: schoolColor, weight: 2, fillColor: schoolColor, fillOpacity: 0.12, opacity: start ? 1 : 0 }).addTo(map);
+      const marker = L.circleMarker(at, { radius: 8, color: "#fff", weight: 3, fillColor: schoolColor, fillOpacity: start ? 1 : 0, opacity: start ? 1 : 0 }).addTo(map);
       map.on("click", (event) => pickRef.current({ latitude: Number(event.latlng.lat.toFixed(7)), longitude: Number(event.latlng.lng.toFixed(7)) }));
       layers.current = { map, point: marker, area };
     });

@@ -1,0 +1,29 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .workspace-page { display: flex; flex-direction: column; gap: var(--space-5); }
+  .data-panel { padding: 0; gap: 0; overflow: hidden; }
+  .table-scroll { position: relative; width: 100%; overflow-x: auto; }
+  .table-loading { padding: var(--space-3) var(--space-5); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .data-table th { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-2); background: var(--surface-2); color: var(--text-2); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-align: left; text-transform: uppercase; white-space: nowrap; }
+  .data-table td { padding: var(--cell-pad-y) var(--cell-pad-x); border-bottom: var(--border-w) solid var(--border-1); vertical-align: middle; }
+  .data-table tbody tr { height: var(--row-h); }
+  .data-table tbody tr:hover { background: color-mix(in srgb, var(--primary-soft) 55%, transparent); }
+  .pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-5); color: var(--text-3); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+  .pagination div { display: flex; gap: var(--space-2); }
+  .view-note { margin: 0; padding: var(--space-3) var(--space-5) var(--space-4); color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-sm); }
+  @media (max-width: 760px) {
+    /* Tabel -> kartu: tajuk disembunyikan visual (tetap terbaca pembaca layar), tiap baris satu kartu. */
+    .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .data-table, .data-table tbody { display: block; }
+    .data-table tbody tr { position: relative; display: flex; flex-direction: column; gap: var(--space-2); height: auto; margin: var(--space-3); padding: var(--card-pad); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-lg); background: var(--surface-1); }
+    .data-table td { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; padding: 0; border: 0; text-align: right; }
+    .data-table td::before { content: attr(data-label); flex: none; color: var(--text-3); font-size: var(--text-sm); text-align: left; }
+    .data-table td[data-label=""]::before { content: none; }
+    .data-table td[data-label=""] { position: absolute; top: var(--space-2); right: var(--space-2); }
+    .data-table tbody tr:has(td[data-label=""]) td:first-child { padding-right: var(--tap-min); }
+  }
+  @media (max-width: 640px) {
+    .pagination { padding-right: var(--space-4); padding-left: var(--space-4); }
+  }
+}

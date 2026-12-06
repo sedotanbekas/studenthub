@@ -1,0 +1,35 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer tokens {
+  :root {
+    --n-0: #ffffff; --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0; --n-300: #cbd5e1; --n-400: #94a3b8;
+    --n-500: #64748b; --n-600: #475569; --n-700: #334155; --n-800: #1e293b; --n-900: #0f172a; --n-950: #020617;
+    --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+    --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px;
+    --text-xs: 0.75rem; --leading-xs: 1rem; --text-sm: 0.875rem; --leading-sm: 1.25rem;
+    --text-md: 1rem; --leading-md: 1.5rem; --text-lg: 1.125rem; --leading-lg: 1.625rem;
+    --text-xl: 1.25rem; --leading-xl: 1.75rem; --text-2xl: 1.5rem; --leading-2xl: 2rem;
+    --text-3xl: 1.875rem; --leading-3xl: 2.375rem; --text-4xl: 2.25rem; --leading-4xl: 2.75rem;
+    --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700; --weight-heavy: 800;
+    --tracking-tight: -0.01em; --tracking-tighter: -0.02em; --tracking-caps: 0.06em;
+    --font-fallback-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-fallback-serif: Georgia, "Times New Roman", serif;
+    --dur-instant: 100ms; --dur-fast: 160ms; --dur-base: 240ms; --dur-page: 420ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-page: cubic-bezier(0.4, 0, 0.2, 1);
+    --status-success-solid: #15803d; --status-success-ink: #14532d; --status-success-soft: #dcfce7; --status-success-line: #15803d;
+    --status-warning-solid: #b45309; --status-warning-ink: #78350f; --status-warning-soft: #fef3c7; --status-warning-line: #b45309;
+    --status-danger-solid: #b91c1c; --status-danger-ink: #7f1d1d; --status-danger-soft: #fee2e2; --status-danger-line: #dc2626;
+    --status-info-solid: #0369a1; --status-info-ink: #0c4a6e; --status-info-soft: #e0f2fe; --status-info-line: #0284c7;
+    --shadow-1: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.1);
+    --shadow-2: 0 4px 12px -2px rgb(15 23 42 / 0.12), 0 2px 4px -2px rgb(15 23 42 / 0.08);
+    --shadow-3: 0 12px 32px -8px rgb(15 23 42 / 0.2);
+    --shadow-4: 0 24px 64px -16px rgb(15 23 42 / 0.32);
+    --overlay: rgb(15 23 42 / 0.5);
+    --brand-ink: #0330a6; --brand-hub: #640ae0;
+    --border-w: 1px; --focus-w: 3px; --focus-offset: 2px; --tap-min: 44px; --radius-full: 999px;
+    --sidebar-w: 272px; --topbar-h: 64px; --topbar-h-mobile: 56px; --tab-bar-h: 64px; --content-max: 1200px;
+    --dialog-w: 640px; --dialog-w-lg: 940px;
+    --z-ghost: 15; --z-page: 16; --z-ghost-back: 17; --z-topbar: 20; --z-tab-bar: 40; --z-overlay: 50;
+    --z-drawer: 60; --z-toast: 70;
+  }
+}

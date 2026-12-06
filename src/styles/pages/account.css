@@ -1,0 +1,39 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* Kartu akun: Keamanan akun (security-panel.tsx), Notifikasi di perangkat, pilihan kabar sekolah, pengingat absen. */
+  .security-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-4); align-items: start; }
+  .security-card { align-items: flex-start; min-width: 0; }
+  .security-card.is-task { grid-column: 1 / -1; border-left: 6px solid var(--primary); }
+  .security-card .panel-heading { align-items: flex-start; width: 100%; }
+  .security-card .panel-heading > div { min-width: 0; }
+  .security-card h2 { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .security-card .panel-heading p { overflow-wrap: anywhere; }
+  .security-card .panel-heading strong { color: var(--text-1); }
+  .security-icon { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary-ink); }
+  .security-form { display: grid; gap: var(--space-4); width: 100%; max-width: 480px; }
+  .security-form > .button { justify-self: start; }
+  .security-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  /* Pengingat absen */
+  .reminder-line { display: block; }
+  .reminder-line + .reminder-line { margin-top: var(--space-1); }
+  .reminder-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-5); width: 100%; }
+  .reminder-form .check-field { align-self: center; }
+  .reminder-lead input { width: 7rem; }
+  .reminder-form .error-message { flex-basis: 100%; margin: 0; }
+  .reminder-reach { color: var(--text-3); font-size: var(--text-sm); }
+
+  /* Kabar sekolah per akun admin: kartu di halaman Notifikasi + field "Kabar yang dikirim". */
+  .notification-prefs-note { display: block; margin-top: var(--space-1); }
+  .notification-prefs-editor { display: grid; gap: var(--space-3); width: 100%; max-width: 560px; }
+  .notification-categories { display: grid; gap: var(--space-3); }
+  .notification-categories .check-field input { width: 20px; height: 20px; margin-top: 2px; }
+  .dialog-footer-inline { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .task-steps { display: grid; gap: var(--space-3); width: 100%; margin: 0; padding-left: var(--space-5); }
+  .task-steps li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+
+  @media (max-width: 640px) {
+    .security-form > .button, .security-card > .button { justify-self: stretch; align-self: stretch; }
+    .dialog-footer-inline .button { flex: 1 1 0; }
+  }
+}

@@ -1,5 +1,9 @@
 "use client";
 import { useEffect, useRef, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import "@/styles/patterns/filter-bar.css";
+import { Button } from "@/components/ui/button";
+import { EmptyState, ErrorState, Skeleton } from "@/components/ui/state";
+import { asIconName } from "@/components/ui/icon-paths";
 import { SEARCH_MAX, shownOfTotal } from "@/lib/frontend/review-rules";
 import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
 import { Icon } from "../icon";
@@ -86,8 +90,8 @@ function QueueBody<T extends { readonly id: string }>({ label, summary, queue, s
     focusFrom.current = null;
     if (items.length > from) list.current?.querySelectorAll<HTMLElement>(".review-item")[from]?.focus();
   }, [items.length, loadingMore]);
-  if (error) return <div className="error-message" role="alert">{error}<button type="button" className="text-button" onClick={queue.reload}>Coba lagi</button></div>;
-  if (loading && items.length === 0) return <div role="status" aria-label="Memuat antrean">{[1, 2, 3].map(i => <div className="skeleton review-skeleton" key={i} />)}</div>;
+  if (error) return <ErrorState message={error} onRetry={queue.reload} />;
+  if (loading && items.length === 0) return <Skeleton label="Memuat antrean" lines={5} />;
   if (items.length === 0) return <ReviewEmpty icon="check" title={empty.title} text={empty.text} />;
   const more = () => { focusFrom.current = items.length; queue.loadMore(); };
   return <>
@@ -111,9 +115,7 @@ function QueueMore<T>({ queue, onMore }: { queue: ReviewQueue<T>; onMore: () => 
   return <div className="review-more">
     {text && <p>{text}</p>}
     {queue.moreError && <p className="field-error" role="alert">{queue.moreError}</p>}
-    {queue.hasMore && <button type="button" className="button secondary" disabled={queue.loadingMore || queue.loading} onClick={onMore}>
-      {queue.loadingMore ? "Memuat…" : "Muat lebih banyak"}
-    </button>}
+    {queue.hasMore && <Button disabled={queue.loadingMore || queue.loading} onClick={onMore}>{queue.loadingMore ? "Memuat…" : "Muat lebih banyak"}</Button>}
   </div>;
 }
 
@@ -127,7 +129,7 @@ export function QueueSearchField({ label, value, onChange }: { label: string; va
 }
 
 export function ReviewEmpty({ icon, title, text }: { icon: string; title: string; text: string }) {
-  return <div className="empty-state review-empty"><span className="review-empty-icon" aria-hidden="true"><Icon name={icon} size={26} /></span><h2>{title}</h2><p>{text}</p></div>;
+  return <EmptyState icon={asIconName(icon)} title={title} text={text} />;
 }
 
 /** Satu baris fakta di detail (label kecil + isi). */

@@ -1,0 +1,9 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  /* Isian nominal rupiah (numeric-input.tsx): awalan "Rp" di dalam kolom. Varian .compact = ukuran isian formulir biasa. */
+  .money-input { position: relative; display: flex; align-items: center; }
+  .money-input span { position: absolute; left: var(--space-4); font-weight: var(--weight-heavy); color: var(--text-3); pointer-events: none; }
+  .money-input input { padding-left: 46px; font-size: var(--text-xl); font-weight: var(--weight-heavy); font-variant-numeric: tabular-nums; }
+  .money-input.compact span { left: 14px; font-weight: var(--weight-bold); }
+  .money-input.compact input { padding-left: 44px; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+}

@@ -1,4 +1,6 @@
 "use client";
+import "@/styles/tokens/domain-partner.css";
+import "@/styles/pages/partner.css";
 import { AdCard, type AdCardData } from "./ad-card";
 
 /**

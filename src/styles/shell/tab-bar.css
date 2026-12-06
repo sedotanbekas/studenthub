@@ -1,0 +1,11 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer shell {
+  .tab-bar { display: none; }
+  @media (max-width: 760px) {
+    .tab-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-tab-bar); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: var(--tab-bar-h); padding: var(--space-1) var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom)); background: var(--surface-1); border-top: var(--border-w) solid var(--border-1); box-shadow: var(--shadow-2); }
+    .tab-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-height: var(--tap-min); padding: var(--space-1); border-radius: var(--radius-md); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-bold); color: var(--text-2); transition: color var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
+    .tab-item:active { transform: scale(0.96); }
+    .tab-item[aria-current="page"] { color: var(--primary-ink); }
+    .tab-item[aria-current="page"]::before { content: ""; position: absolute; top: calc(var(--space-1) * -1); left: 25%; right: 25%; height: 3px; border-radius: 0 0 var(--radius-xs) var(--radius-xs); background: var(--primary-line); }
+  }
+}

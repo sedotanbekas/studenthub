@@ -79,7 +79,7 @@ const PROMPT_TOPICS: Readonly<Record<Role, string>> = {
   STUDENT: "Kabar absen, tagihan, dan pengumuman",
   SCHOOL_ADMIN: "Pengajuan izin, bukti bayar, dan kabar sekolah",
   SPONSOR: "Status iklan dan saldo",
-  SUPER_ADMIN: "Moderasi iklan, top-up, dan kabar platform",
+  SUPER_ADMIN: "Tinjauan iklan, top-up, dan kabar platform",
   REGION_ADMIN: "Kabar platform untuk pemantauan wilayah",
 };
 

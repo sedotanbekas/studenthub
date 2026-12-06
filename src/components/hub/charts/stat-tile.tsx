@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/chart.css";
 import { formatChange, linePath, xPositions } from "@/lib/frontend/chart-rules";
 import { Icon } from "../icon";
 

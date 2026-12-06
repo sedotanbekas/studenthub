@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/choice-chips.css";
 import { useId, useState } from "react";
 import { invalidBlockedByWindow, REVIEW_NOTE_MAX, reviewNoteProblem, type ReviewDecision } from "@/lib/attendance/anomaly-review-rules";
 import type { AnomalyReviewResultDto } from "@/lib/attendance/anomaly-review-schemas";
@@ -6,6 +7,7 @@ import type { RecordDetailDto } from "@/lib/attendance/monitor-schemas";
 import { ApiError } from "@/lib/frontend/api";
 import { label } from "@/lib/frontend/format";
 import { toggleQuickReason } from "@/lib/frontend/review-rules";
+import { Button } from "@/components/ui/button";
 import { useHub } from "../context";
 import { INVALID_REASON_CHIPS, REVIEW_RELOAD_CODES, formatReviewedAt, reviewErrorText, reviewSuccessText, todayLocal } from "./monitor-rules";
 import { sendAnomalyReview } from "./use-monitor-data";
@@ -34,7 +36,7 @@ function ReviewedSummary({ data, onEdit, onCorrect }: { data: RecordDetailDto; o
     <p className="monitor-review-line"><strong>{head}</strong>{review.decision === "VALID" && <button type="button" className="text-button" onClick={onEdit}>Ubah jadi tidak valid</button>}</p>
     {review.note && review.note !== data.note && <p className="muted">“{review.note}”</p>}
     {review.decision === "INVALID" && (data.status === "ALPHA"
-      ? <p className="monitor-review-line">Perlu dipulihkan? Pakai Koreksi absensi.<button type="button" className="button secondary small-button" onClick={onCorrect}>Koreksi absensi</button></p>
+      ? <p className="monitor-review-line">Perlu dipulihkan? Pakai Koreksi absensi.<Button size="sm" onClick={onCorrect}>Koreksi absensi</Button></p>
       : <p className="muted">Status sudah dipulihkan lewat Koreksi absensi ({label(data.status)}).</p>)}
   </section>;
 }
@@ -68,9 +70,9 @@ function ReviewForm({ data, onlyInvalid, onReviewed }: { data: RecordDetailDto; 
     <label className="field" htmlFor={noteId}>Catatan peninjauan<textarea id={noteId} rows={2} maxLength={REVIEW_NOTE_MAX} value={note} onChange={e => setNote(e.target.value)} /><small className="field-hint">Wajib bila Tidak valid — dikirim ke siswa. {note.length}/{REVIEW_NOTE_MAX}</small></label>
     <div className="review-chips">{INVALID_REASON_CHIPS.map(chip => <button key={chip} type="button" className="review-chip" aria-pressed={note.includes(chip)} onClick={() => setNote(n => toggleQuickReason(n, chip))}>{chip}</button>)}</div>
     <div className="monitor-review-actions">
-      {!onlyInvalid && <button type="button" className="button secondary small-button" disabled={busy} onClick={() => void decide("VALID")}>Valid</button>}
+      {!onlyInvalid && <Button size="sm" disabled={busy} onClick={() => void decide("VALID")}>Valid</Button>}
       {invalidBlocked ? <span className="muted">Lebih dari 45 hari — hanya super admin yang bisa menandai Tidak valid.</span>
-        : <button type="button" className="button danger-outline small-button" disabled={busy} onClick={() => void decide("INVALID")}>{busy ? "Menyimpan…" : "Tidak valid"}</button>}
+        : <Button variant="danger-outline" size="sm" busy={busy} busyLabel="Menyimpan…" onClick={() => void decide("INVALID")}>Tidak valid</Button>}
     </div>
     <p className="field-hint">{onlyInvalid ? "Tidak valid: status jadi Alpa dan siswa diberi tahu." : "Valid: absensi tetap. Tidak valid: status jadi Alpa dan siswa diberi tahu."}</p>
     {error && <p className="error-message" role="alert">{error}</p>}

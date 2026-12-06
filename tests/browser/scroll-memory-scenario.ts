@@ -26,43 +26,45 @@ async function goTab(page: Page, name: string, heading: string): Promise<void> {
 }
 
 export async function verifyScrollMemory(page: Page): Promise<void> {
+  // Layar pendek: Rapor siswa kini muat di 844px, jadi tinggi dikecilkan agar kedua halaman pasti bisa digulir.
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 390, height: 480 });
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
 
-  // Kunjungan pertama selalu dari atas; gulir Absensi ke bawah.
-  await goTab(page, "Absensi", "Absensi");
+  // Kunjungan pertama selalu dari atas; gulir Kehadiran ke bawah.
+  await goTab(page, "Kehadiran", "Kehadiran");
   await expect(page.getByRole("heading", { name: /^Riwayat / })).toBeVisible();
   await expectAt(page, 0);
   const attendanceY = await scrollTo(page, 520);
   expect(attendanceY).toBeGreaterThan(100);
 
-  // Rapor belum pernah dibuka: mulai dari atas walau Absensi tadi tergulir; gulir Rapor ke paling bawah.
-  await goTab(page, "Rapor", "Rapor saya");
+  // Rapor belum pernah dibuka: mulai dari atas walau Kehadiran tadi tergulir; gulir Rapor ke paling bawah.
+  await goTab(page, "Rapor", "Rapor");
   await expect(page.getByRole("cell", { name: /Semester/ }).first()).toBeVisible();
   await expectAt(page, 0);
   const reportY = await scrollTo(page, 10_000);
   expect(reportY).toBeGreaterThan(0);
 
   // Kembali ke tab masing-masing: posisi terakhirnya dipulihkan (keluhan utama).
-  await goTab(page, "Absensi", "Absensi");
+  await goTab(page, "Kehadiran", "Kehadiran");
   await expectAt(page, attendanceY);
-  await goTab(page, "Rapor", "Rapor saya");
+  await goTab(page, "Rapor", "Rapor");
   await expectAt(page, reportY);
 
   // Tombol kembali browser juga memulihkan posisi halaman sebelumnya.
   await page.goBack();
-  await expect(page.getByRole("heading", { level: 1, name: "Absensi" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Kehadiran" })).toBeVisible();
   await waitIdle(page);
   await expectAt(page, attendanceY);
 
   // Tab aktif ditekan lagi: gulir ke atas (ala iOS) tanpa pindah halaman; posisi baru ikut diingat.
-  await tab(page, "Absensi").click();
+  await tab(page, "Kehadiran").click();
   await expectAt(page, 0);
   await expect(page).toHaveURL(/\/hub\/my-attendance$/);
-  await goTab(page, "Rapor", "Rapor saya");
+  await goTab(page, "Rapor", "Rapor");
   await expectAt(page, reportY);
-  await goTab(page, "Absensi", "Absensi");
+  await goTab(page, "Kehadiran", "Kehadiran");
   await expectAt(page, 0);
 
   // Ganti persona demo di halaman yang sama: isinya kini milik akun lain, dimulai dari atas.

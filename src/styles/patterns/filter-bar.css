@@ -1,0 +1,13 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .table-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-bottom: var(--border-w) solid var(--border-1); }
+  .table-search { position: relative; flex: 1; min-width: 220px; }
+  .table-search svg { position: absolute; top: 50%; left: var(--space-3); transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+  .table-search input { padding-left: 44px; }
+  .toolbar-actions { display: flex; gap: var(--space-2); margin-left: auto; }
+  .filter-bar { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-bottom: var(--border-w) solid var(--border-1); }
+  .filter-panel { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: var(--border-w) solid var(--border-1); background: var(--surface-canvas); }
+  @media (max-width: 640px) {
+    .table-toolbar, .filter-bar, .filter-panel { padding-right: var(--space-4); padding-left: var(--space-4); }
+  }
+}

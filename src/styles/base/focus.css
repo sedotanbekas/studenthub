@@ -1,0 +1,10 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
+  :focus-visible { outline: var(--focus-w) solid var(--focus-color); outline-offset: var(--focus-offset); }
+  /* Mode warna paksa (Windows kontras tinggi): warna sistem, dan penanda aktif tidak bergantung pada warna latar. */
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid Highlight; }
+    :is(.nav-item, .tab-item)[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+    .switch-field input { border: 2px solid CanvasText; }
+  }
+}

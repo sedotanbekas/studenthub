@@ -1,0 +1,9 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer components {
+  .toast { position: fixed; left: 50%; bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); z-index: var(--z-toast); transform: translateX(-50%); max-width: calc(100vw - 32px); padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); background: var(--surface-inverse); color: var(--on-inverse); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); box-shadow: var(--shadow-2); }
+  .toast[data-tone="success"] { background: var(--status-success-solid); color: var(--text-on-status); }
+  .toast[data-tone="danger"] { background: var(--status-danger-solid); color: var(--text-on-status); }
+  @media (max-width: 760px) {
+    .toast { bottom: calc(var(--tab-bar-h) + var(--space-4) + env(safe-area-inset-bottom)); }
+  }
+}

@@ -1,11 +1,16 @@
 "use client";
+import "@/styles/patterns/insights.css";
+import "@/styles/pages/sponsor.css";
 import { useState } from "react";
+import { LinkButton } from "@/components/ui/button";
+import { FilterChips } from "@/components/ui/filter-chips";
+import { PageHeader } from "@/components/ui/page-header";
+import { Select } from "@/components/ui/field";
+import { EmptyState } from "@/components/ui/state";
 import type { AdDto, AdPerformanceDto, AnalyticsBreakdown, AnalyticsPeriod, AnalyticsPreset, AnalyticsSeries, AnalyticsSummary } from "@/lib/frontend/ad-types";
 import { bannerSrc } from "@/lib/frontend/ad-media";
 import type { Module } from "@/lib/frontend/types";
 import { adOptionLabel, compareLabel, insightsPath, PERIOD_OPTIONS, periodLabel, rangeLabel, type PerformanceSort } from "@/lib/frontend/sponsor-insights-rules";
-import { Segmented } from "../charts/segmented";
-import { HubLink } from "../hub-link";
 import { Icon } from "../icon";
 import { scrollPageToTop } from "../scroll-memory";
 import { BreakdownPanel } from "./insights-breakdown";
@@ -44,7 +49,7 @@ export function SponsorAnalyticsPage({ module }: { module: Module }) {
   const empty = !!kpis && kpis.impressions.value === 0 && kpis.clicks.value === 0;
   const thumbs = new Map((ads.data ?? []).map(ad => [ad.id, bannerSrc(ad)]));
   return <div className="workspace-page brand-analytics">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div></div>
+    <PageHeader title={module.title} description={module.description} />
     <InsightsFilters filter={filter} onChange={update} ads={ads.data ?? []} period={summary.data?.period ?? null} />
     <LoadError message={firstError(summary, series, device, province, table)} onRetry={() => setVersion(v => v + 1)} />
     <KpiGrid keys={ALL_KPIS} summary={summary.data} days={series.data?.days ?? null} compareLabel="vs periode sebelumnya" loading={summary.loading} />
@@ -62,23 +67,19 @@ export function SponsorAnalyticsPage({ module }: { module: Module }) {
 
 function InsightsFilters({ filter, onChange, ads, period }: { filter: Filter; onChange: (patch: Partial<Filter>) => void; ads: readonly AdDto[]; period: AnalyticsPeriod | null }) {
   return <div className="insight-filters" role="group" aria-label="Filter analitik">
-    <Segmented options={PERIOD_OPTIONS} value={filter.preset} onChange={preset => onChange({ preset })} ariaLabel="Periode" />
-    <label className="insight-select">
-      <span className="sr-only">Kampanye</span>
-      <select value={filter.adId} onChange={event => onChange({ adId: event.target.value })}>
-        <option value="">Semua kampanye</option>
-        {ads.map(ad => <option key={ad.id} value={ad.id}>{adOptionLabel(ad)}</option>)}
-      </select>
-    </label>
+    <FilterChips label="Periode" options={PERIOD_OPTIONS} value={filter.preset} onChange={value => onChange({ preset: value as AnalyticsPreset })} />
+    <div className="insight-select">
+      <Select aria-label="Kampanye" value={filter.adId} placeholder="Semua kampanye" onChange={event => onChange({ adId: event.target.value })}
+        options={ads.map(ad => ({ value: ad.id, label: adOptionLabel(ad) }))} />
+    </div>
     {period && <span className="insight-range"><Icon name="calendar" size={16} />{rangeLabel(period)} · {compareLabel(filter.preset)}</span>}
   </div>;
 }
 
 function EmptyPeriod() {
-  return <section className="panel empty-state insight-empty">
-    <span className="empty-icon"><Icon name="chart" size={30} /></span>
-    <h2>Belum ada data pada periode ini</h2>
-    <p>Angka muncul setelah iklan tayang di beranda siswa. Pilih periode atau kampanye lain, atau periksa status kampanye Anda.</p>
-    <HubLink href="/hub/campaigns" className="button secondary small-button">Lihat kampanye<Icon name="arrow" size={16} /></HubLink>
+  return <section className="panel insight-empty">
+    <EmptyState icon="chart" title="Belum ada data pada periode ini"
+      text="Angka muncul setelah iklan tayang di beranda siswa. Pilih periode atau kampanye lain, atau periksa status kampanye Anda."
+      action={<LinkButton href="/hub/campaigns" size="sm" iconEnd="arrow">Lihat kampanye</LinkButton>} />
   </section>;
 }

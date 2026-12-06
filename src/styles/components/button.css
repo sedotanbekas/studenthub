@@ -1,0 +1,28 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer components {
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-h); padding: var(--space-2) var(--space-5); border: var(--border-w) solid transparent; border-radius: var(--radius-control); font-size: var(--text-md); line-height: var(--leading-md); font-weight: var(--weight-semibold); white-space: nowrap; transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-instant); }
+  .button:active:not(:disabled) { transform: scale(0.98); }
+  .button.block { width: 100%; }
+  .button.large { min-height: 56px; font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .small-button { min-height: var(--control-h-sm); padding: var(--space-1) var(--space-4); font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .primary { background: var(--primary); color: var(--on-primary); }
+  .primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .primary:active:not(:disabled) { background: var(--primary-press); }
+  .secondary { background: var(--surface-1); color: var(--text-1); border-color: var(--border-2); }
+  .secondary:hover:not(:disabled) { background: var(--surface-2); }
+  .ghost { background: transparent; color: var(--text-1); }
+  .ghost:hover:not(:disabled) { background: var(--surface-2); }
+  .danger { background: var(--status-danger-solid); color: var(--text-on-status); }
+  .danger:hover:not(:disabled) { background: var(--status-danger-ink); }
+  .danger-outline { background: var(--surface-1); color: var(--status-danger-solid); border-color: var(--status-danger-solid); }
+  .danger-outline:hover:not(:disabled) { background: var(--status-danger-soft); }
+  .selected-button { border-color: var(--primary-line); color: var(--primary-ink); background: var(--primary-soft); }
+  .icon-button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--tap-min); height: var(--tap-min); border-radius: var(--radius-control); color: var(--text-1); flex-shrink: 0; transition: background-color var(--dur-fast), transform var(--dur-instant); }
+  .icon-button:hover:not(:disabled) { background: var(--surface-2); }
+  .icon-button:active:not(:disabled) { transform: scale(0.96); }
+  .icon-button.is-sm { width: 36px; height: 36px; }
+  @media (pointer: coarse) { .small-button { min-height: var(--tap-min); } .icon-button.is-sm { width: var(--tap-min); height: var(--tap-min); } }
+  .icon-button .badge-dot { position: absolute; top: var(--space-2); right: var(--space-2); }
+  .text-link, .text-button { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) 0; color: var(--link-color); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; border-radius: 50%; animation: spin 0.8s linear infinite; flex: none; }
+}

@@ -1,7 +1,9 @@
 "use client";
-import "leaflet/dist/leaflet.css";
+import "@/styles/patterns/map.css";
+import "@/styles/patterns/leaflet.css";
 import { useEffect, useRef } from "react";
 import type { Circle, CircleMarker, Map as LeafletMap } from "leaflet";
+import { readSchoolAccent } from "@/lib/frontend/token-color";
 
 /**
  * Peta absensi (Leaflet + OpenStreetMap, tanpa API key): lingkaran area sekolah, titik sekolah, titik
@@ -10,7 +12,6 @@ import type { Circle, CircleMarker, Map as LeafletMap } from "leaflet";
 export interface SchoolArea { readonly latitude: number; readonly longitude: number; readonly radiusM: number }
 export interface LivePoint { readonly latitude: number; readonly longitude: number; readonly accuracy: number }
 
-const SCHOOL_COLOR = "#1d4ed8";
 const STUDENT_COLOR = "#c2410c";
 const OSM_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
@@ -28,10 +29,11 @@ export function AttendanceMap({ school, position, inside }: { school: SchoolArea
     void import("leaflet").then(L => {
       if (cancelled || !container.current) return;
       const center: [number, number] = [school.latitude, school.longitude];
+      const schoolColor = readSchoolAccent();
       const map = L.map(container.current, { zoomControl: true, attributionControl: true }).setView(center, 17);
       L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(map);
-      L.circle(center, { radius: school.radiusM, color: SCHOOL_COLOR, weight: 2, fillColor: SCHOOL_COLOR, fillOpacity: 0.12 }).addTo(map);
-      L.circleMarker(center, { radius: 7, color: "#fff", weight: 3, fillColor: SCHOOL_COLOR, fillOpacity: 1 }).bindTooltip("Sekolah", { permanent: true, direction: "top", offset: [0, -8] }).addTo(map);
+      L.circle(center, { radius: school.radiusM, color: schoolColor, weight: 2, fillColor: schoolColor, fillOpacity: 0.12 }).addTo(map);
+      L.circleMarker(center, { radius: 7, color: "#fff", weight: 3, fillColor: schoolColor, fillOpacity: 1 }).bindTooltip("Sekolah", { permanent: true, direction: "top", offset: [0, -8] }).addTo(map);
       const student = L.circleMarker(center, { radius: 8, color: "#fff", weight: 3, fillColor: STUDENT_COLOR, fillOpacity: 1, opacity: 0 }).addTo(map);
       const accuracy = L.circle(center, { radius: 0, color: STUDENT_COLOR, weight: 1, fillColor: STUDENT_COLOR, fillOpacity: 0.1, opacity: 0 }).addTo(map);
       layers.current = { map, student, accuracy, fitted: false };

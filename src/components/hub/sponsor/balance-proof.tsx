@@ -1,5 +1,6 @@
 "use client";
 import type { ChangeEvent } from "react";
+import { IconButton } from "@/components/ui/icon-button";
 import { IMAGE_ACCEPT } from "@/lib/frontend/campaign-rules";
 import { number } from "@/lib/frontend/format";
 import { Icon } from "../icon";
@@ -32,7 +33,7 @@ export function ProofField({ file, previewUrl, error, onPick, onClear }: ProofPr
         <img src={previewUrl} alt="Pratinjau bukti transfer" />
         <span className="proof-name"><strong>{file.name}</strong><small>{kb(file.size)}</small></span>
         <label className="button secondary small-button file-button">{input}Ganti</label>
-        <button type="button" className="icon-button" aria-label="Hapus foto bukti" onClick={onClear}><Icon name="close" size={18} /></button>
+        <IconButton label="Hapus foto bukti" icon="close" onClick={onClear} />
       </div>
       : <label className="file-picker proof-drop"><Icon name="camera" size={24} /><span>Pilih foto atau tangkapan layar bukti<small>Pastikan nominal, tanggal, dan rekening tujuan terbaca.</small></span>{input}</label>}
     <small className="field-hint" id={`${id}-hint`}>JPEG, PNG, atau WebP · maksimal 8 MB. Foto HEIC dari iPhone belum didukung.</small>

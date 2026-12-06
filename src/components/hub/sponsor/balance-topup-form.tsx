@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { ErrorState } from "@/components/ui/state";
 import type { SponsorBalanceDto, TopUpDto } from "@/lib/frontend/ad-types";
 import { api } from "@/lib/frontend/api";
 import {
@@ -9,7 +11,6 @@ import {
 import { wibToday } from "@/lib/frontend/demo-ads";
 import { number, rupiah } from "@/lib/frontend/format";
 import { useHub } from "../context";
-import { Icon } from "../icon";
 import { AccountCard } from "./balance-account";
 import { ProofField } from "./balance-proof";
 import { failureOf, type SponsorStatus } from "./campaign-data";
@@ -82,16 +83,29 @@ export function TopUpPanel(props: PanelProps) {
     <AccountCard account={balance.topUpAccount} />
     {block && balance.topUpAccount && <p className="info-message" role="note">{block}</p>}
     <form noValidate onSubmit={e => void submit(e)}>
-      <fieldset className="topup-fields form-grid" disabled={Boolean(block) || busy}>
+      <fieldset className="topup-fields" disabled={Boolean(block) || busy}>
         <legend className="sr-only">Data transfer</legend>
-        <AmountField value={form.amount} min={balance.minTopUpAmount} cpc={balance.defaultCpcAmount} error={errors.amount} onChange={amount => set({ amount })} />
-        <TextField id="transferDate" label="Tanggal transfer" type="date" value={form.transferDate} error={errors.transferDate} onChange={transferDate => set({ transferDate })} range={transferDateRange(wibToday())} />
-        <TextField id="senderBank" label="Bank pengirim" value={form.senderBank} error={errors.senderBank} placeholder="mis. BCA" onChange={senderBank => set({ senderBank })} />
-        <TextField id="senderName" label="Nama pemilik rekening pengirim" value={form.senderName} error={errors.senderName} placeholder="Sesuai rekening bank" onChange={senderName => set({ senderName })} full />
-        <NoteField value={form.note} error={errors.note} onChange={note => set({ note })} />
-        <ProofField file={form.file} previewUrl={proofUrl} error={errors.file} onPick={pick} onClear={clearProof} />
-        {general && <p className="error-message full-width" role="alert">{general}</p>}
-        <button type="submit" className="button primary block full-width" disabled={busy}><Icon name="upload" size={19} />{busy ? "Mengirim…" : "Kirim bukti top-up"}</button>
+        <fieldset className="topup-group">
+          <legend>Nominal & tanggal</legend>
+          <div className="form-grid">
+            <AmountField value={form.amount} min={balance.minTopUpAmount} cpc={balance.defaultCpcAmount} error={errors.amount} onChange={amount => set({ amount })} />
+            <TextField id="transferDate" label="Tanggal transfer" type="date" value={form.transferDate} error={errors.transferDate} onChange={transferDate => set({ transferDate })} range={transferDateRange(wibToday())} />
+          </div>
+        </fieldset>
+        <fieldset className="topup-group">
+          <legend>Pengirim</legend>
+          <div className="form-grid">
+            <TextField id="senderBank" label="Bank pengirim" value={form.senderBank} error={errors.senderBank} placeholder="mis. BCA" onChange={senderBank => set({ senderBank })} />
+            <TextField id="senderName" label="Nama pemilik rekening pengirim" value={form.senderName} error={errors.senderName} placeholder="Sesuai rekening bank" onChange={senderName => set({ senderName })} />
+          </div>
+        </fieldset>
+        <fieldset className="topup-group">
+          <legend>Bukti transfer</legend>
+          <ProofField file={form.file} previewUrl={proofUrl} error={errors.file} onPick={pick} onClear={clearProof} />
+          <NoteField value={form.note} error={errors.note} onChange={note => set({ note })} />
+        </fieldset>
+        {general && <ErrorState message={general} />}
+        <Button type="submit" variant="primary" icon="upload" block busy={busy} busyLabel="Mengirim…">Kirim bukti top-up</Button>
       </fieldset>
     </form>
   </section>;
@@ -105,19 +119,19 @@ function AmountField({ value, min, cpc, error, onChange }: { value: string; min:
     <div className="money-input"><span aria-hidden="true">Rp</span>
       <input id={id} inputMode="numeric" autoComplete="off" placeholder="0" value={formatAmountInput(value)} aria-invalid={Boolean(error)} aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`} onChange={e => onChange(amountDigits(e.target.value))} />
     </div>
-    <div className="quick-amounts" role="group" aria-label="Nominal cepat">
-      {QUICK_AMOUNTS.filter(q => q.value >= min).map(q => <button key={q.value} type="button" className="mini-chip" aria-pressed={value === String(q.value)} onClick={() => onChange(String(q.value))}>{q.label}</button>)}
+    <div className="quick-choices" role="group" aria-label="Nominal cepat">
+      {QUICK_AMOUNTS.filter(q => q.value >= min).map(q => <Button key={q.value} size="sm" selected={value === String(q.value)} onClick={() => onChange(String(q.value))}>{q.label}</Button>)}
     </div>
     <small className="field-hint" id={`${id}-hint`}>Minimal {rupiah(min)}{clicks > 0 ? ` · ≈ ${number(clicks)} klik` : ""}. Transfer persis sebesar nominal ini agar cepat diverifikasi.</small>
     <FieldError id={id} error={error} />
   </div>;
 }
 
-interface TextProps { id: TopUpField; label: string; value: string; error?: string; type?: string; placeholder?: string; full?: boolean; range?: { earliest: string; latest: string }; onChange: (value: string) => void }
+interface TextProps { id: TopUpField; label: string; value: string; error?: string; type?: string; placeholder?: string; range?: { earliest: string; latest: string }; onChange: (value: string) => void }
 
-function TextField({ id, label, value, error, type = "text", placeholder, full, range, onChange }: TextProps) {
+function TextField({ id, label, value, error, type = "text", placeholder, range, onChange }: TextProps) {
   const inputId = `topup-${id}`;
-  return <div className={`field${full ? " full-width" : ""}`}>
+  return <div className="field">
     <label htmlFor={inputId}>{label}</label>
     <input id={inputId} type={type} value={value} placeholder={placeholder} min={range?.earliest} max={range?.latest} autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={error ? `${inputId}-error` : undefined} onChange={e => onChange(e.target.value)} />
     <FieldError id={inputId} error={error} />

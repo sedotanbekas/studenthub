@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   DEFAULT_THEME,
+  THEME_CANVAS,
   THEME_KEYS,
   THEME_PRESETS,
   contrastRatio,
@@ -120,5 +121,53 @@ test("--primary-line (garis/indikator non-teks) selalu >= 3:1 di atas putih, ter
     const vars = themeVariables(colors);
     assert.match(vars["--primary-line"] ?? "", /^#[0-9a-f]{6}$/);
     assert.ok(contrastRatio(vars["--primary-line"]!, "#ffffff") >= 3, `${colors.primaryColor} -> ${vars["--primary-line"]}`);
+  }
+});
+
+/** PRNG deterministik (mulberry32) agar test properti bisa diulang persis. */
+function mulberry32(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function randomHex(next: () => number): string {
+  return `#${Math.floor(next() * 0x1000000).toString(16).padStart(6, "0")}`;
+}
+
+test("THEME_CANVAS = --n-50 dan --primary-press ada tepat setelah --primary-hover", () => {
+  assert.equal(THEME_CANVAS, "#f8fafc");
+  const keys = Object.keys(themeVariables(DEFAULT_THEME));
+  assert.equal(keys[keys.indexOf("--primary-hover") + 1], "--primary-press");
+});
+
+test("properti: 2.000 tema acak selalu menghasilkan token berkontras cukup", () => {
+  const next = mulberry32(20261206);
+  for (let i = 0; i < 2000; i += 1) {
+    const colors = { primaryColor: randomHex(next), secondaryColor: randomHex(next), bannerColor: randomHex(next), animationColor: randomHex(next), logoColor: randomHex(next) };
+    const v = themeVariables(colors);
+    const at = (name: string): string => v[name] ?? "";
+    const label = JSON.stringify(colors);
+    for (const [name, value] of Object.entries(v)) assert.match(value, /^#[0-9a-f]{6}$/, `${name} @ ${label}`);
+    const check = (a: string, b: string, min: number, what: string): void => assert.ok(contrastRatio(a, b) >= min, `${what} ${contrastRatio(a, b).toFixed(2)} < ${min} @ ${label}`);
+    check(at("--on-primary"), at("--primary"), 4.5, "on-primary/primary");
+    check(at("--on-primary"), at("--primary-hover"), 4.5, "on-primary/primary-hover");
+    check(at("--on-primary"), at("--primary-press"), 4.5, "on-primary/primary-press");
+    check(at("--primary-ink"), "#ffffff", 7, "primary-ink/putih");
+    check(at("--primary-ink"), THEME_CANVAS, 4.5, "primary-ink/kanvas");
+    check(at("--primary-ink"), at("--primary-soft"), 4.5, "primary-ink/soft");
+    check(at("--primary-line"), "#ffffff", 3, "primary-line/putih");
+    check(at("--primary-line"), THEME_CANVAS, 3, "primary-line/kanvas");
+    check(at("--on-banner"), at("--banner"), 4.5, "on-banner/banner");
+    check(at("--on-banner"), at("--banner-2"), 4.5, "on-banner/banner-2");
+    check(at("--on-banner-muted"), at("--banner"), 4.5, "on-banner-muted/banner");
+    check(at("--on-secondary"), at("--secondary"), 4.5, "on-secondary/secondary");
+    check(at("--secondary-ink"), "#ffffff", 7, "secondary-ink/putih");
+    check(at("--secondary-ink"), THEME_CANVAS, 4.5, "secondary-ink/kanvas");
+    check(at("--on-logo"), at("--logo"), 4.5, "on-logo/logo");
   }
 });

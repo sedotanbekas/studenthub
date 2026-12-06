@@ -5534,6 +5534,740 @@
         }
       }
     },
+    "/api/v1/school/identity": {
+      "get": {
+        "operationId": "getSchoolIdentity",
+        "tags": [
+          "Sekolah"
+        ],
+        "summary": "Identitas tampilan sekolah (nama, logo, bentuk, kepadatan, huruf)",
+        "description": "Nilai bawaan dipakai bila sekolah belum mengatur (`isCustom=false`). Warna ada di `GET /school/theme`. SUPER_ADMIN wajib menyebut `?schoolId=`; admin sekolah memakai sekolahnya sendiri (schoolId lain -> 403 `SCOPE_MISMATCH`).\n\nAksi POLICY: `schools.identity.read`.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "schoolId",
+            "schema": {
+              "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SchoolIdentity"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "meta": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "error",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak valid. Kode: VALIDATION_FAILED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Tidak terautentikasi. Kode: UNAUTHENTICATED, TOKEN_EXPIRED, SESSION_INVALID, ACCOUNT_INACTIVE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Akses ditolak. Kode: FORBIDDEN, PASSWORD_CHANGE_REQUIRED, SCOPE_MISMATCH.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data tidak ditemukan (termasuk data milik sekolah lain). Kode: NOT_FOUND, SCHOOL_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server. Kode: INTERNAL_ERROR.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateSchoolIdentity",
+        "tags": [
+          "Sekolah"
+        ],
+        "summary": "Ganti identitas tampilan sekolah (utuh)",
+        "description": "Keenam kunci wajib; `null` pada nama/tagline = pakai bawaan. Isi sama dengan yang tersimpan -> 200 tanpa audit. Diaudit sebagai `school.identity_update`. Khusus admin utama (admin tambahan -> 403 `PRIMARY_ADMIN_ONLY`). SUPER_ADMIN wajib menyebut `?schoolId=`; admin sekolah memakai sekolahnya sendiri (schoolId lain -> 403 `SCOPE_MISMATCH`).\n\nAksi POLICY: `schools.identity.update`.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "schoolId",
+            "schema": {
+              "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSchoolIdentityInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SchoolIdentity"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "meta": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "error",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak valid. Kode: VALIDATION_FAILED, INVALID_JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Tidak terautentikasi. Kode: UNAUTHENTICATED, TOKEN_EXPIRED, SESSION_INVALID, ACCOUNT_INACTIVE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Akses ditolak. Kode: FORBIDDEN, PASSWORD_CHANGE_REQUIRED, SCOPE_MISMATCH, PRIMARY_ADMIN_ONLY, IMPERSONATION_FORBIDDEN.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data tidak ditemukan (termasuk data milik sekolah lain). Kode: NOT_FOUND, SCHOOL_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body melebihi batas ukuran. Kode: PAYLOAD_TOO_LARGE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type tidak didukung. Kode: UNSUPPORTED_MEDIA_TYPE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server. Kode: INTERNAL_ERROR.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/school/identity/logo": {
+      "post": {
+        "operationId": "uploadSchoolLogo",
+        "tags": [
+          "Sekolah"
+        ],
+        "summary": "Unggah logo sekolah (multipart)",
+        "description": "JPEG/PNG/WebP statis, sisi terpendek >= 64 px, maks 2 MB -> WebP <= 512 px tanpa EXIF (transparansi dipertahankan). Berkas yang sama dengan yang tersimpan -> 200 tanpa audit. Diaudit sebagai `school.logo_update`. Gagal aturan -> 422 `LOGO_INVALID` {reason}. SUPER_ADMIN wajib menyebut `?schoolId=`; admin sekolah memakai sekolahnya sendiri (schoolId lain -> 403 `SCOPE_MISMATCH`).\n\nAksi POLICY: `schools.identity.update`.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "schoolId",
+            "schema": {
+              "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadSchoolLogoInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SchoolIdentity"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "meta": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "error",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak valid. Kode: VALIDATION_FAILED, INVALID_MULTIPART.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Tidak terautentikasi. Kode: UNAUTHENTICATED, TOKEN_EXPIRED, SESSION_INVALID, ACCOUNT_INACTIVE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Akses ditolak. Kode: FORBIDDEN, PASSWORD_CHANGE_REQUIRED, SCOPE_MISMATCH, PRIMARY_ADMIN_ONLY.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data tidak ditemukan (termasuk data milik sekolah lain). Kode: NOT_FOUND, SCHOOL_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "411": {
+            "description": "Header Content-Length wajib. Kode: LENGTH_REQUIRED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body melebihi batas ukuran. Kode: PAYLOAD_TOO_LARGE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Content-Type tidak didukung. Kode: UNSUPPORTED_MEDIA_TYPE, HEIC_NOT_SUPPORTED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Pelanggaran aturan bisnis. Kode: LOGO_INVALID, IMAGE_UNREADABLE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan (lihat header Retry-After). Kode: RATE_LIMITED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server. Kode: INTERNAL_ERROR.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeSchoolLogo",
+        "tags": [
+          "Sekolah"
+        ],
+        "summary": "Hapus logo sekolah",
+        "description": "Diaudit sebagai `school.logo_remove`; sudah tanpa logo -> 200 tanpa audit. SUPER_ADMIN wajib menyebut `?schoolId=`; admin sekolah memakai sekolahnya sendiri (schoolId lain -> 403 `SCOPE_MISMATCH`).\n\nAksi POLICY: `schools.identity.update`.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "schoolId",
+            "schema": {
+              "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri.",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "description": "Wajib untuk SUPER_ADMIN; admin sekolah memakai sekolahnya sendiri."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/SchoolIdentity"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "meta": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "error",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak valid. Kode: VALIDATION_FAILED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Tidak terautentikasi. Kode: UNAUTHENTICATED, TOKEN_EXPIRED, SESSION_INVALID, ACCOUNT_INACTIVE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Akses ditolak. Kode: FORBIDDEN, PASSWORD_CHANGE_REQUIRED, SCOPE_MISMATCH, PRIMARY_ADMIN_ONLY.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data tidak ditemukan (termasuk data milik sekolah lain). Kode: NOT_FOUND, SCHOOL_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server. Kode: INTERNAL_ERROR.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/public/schools/{ref}": {
+      "get": {
+        "operationId": "getPublicSchool",
+        "tags": [
+          "Sekolah"
+        ],
+        "summary": "Data publik sekolah per NPSN (halaman masuk /s/<NPSN>)",
+        "description": "Hanya field non-sensitif (nama tampilan, tagline, kota, logo, warna, bentuk, kepadatan, huruf). Sekolah tak ada, nonaktif, atau NPSN salah format -> 404 `SCHOOL_NOT_FOUND` seragam. Cache publik 60 dtk.\n\nPublik.",
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ref",
+            "schema": {
+              "type": "string",
+              "maxLength": 32,
+              "description": "NPSN sekolah (8 digit)."
+            },
+            "required": true,
+            "description": "NPSN sekolah (8 digit)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/PublicSchool"
+                    },
+                    "error": {
+                      "type": "null"
+                    },
+                    "meta": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "error",
+                    "meta"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak valid. Kode: VALIDATION_FAILED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data tidak ditemukan (termasuk data milik sekolah lain). Kode: NOT_FOUND, SCHOOL_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan (lihat header Retry-After). Kode: RATE_LIMITED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server. Kode: INTERNAL_ERROR.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/public/schools/{ref}/logo": {
+      "get": {
+        "operationId": "getPublicSchoolLogo",
+        "tags": [
+          "Sekolah"
+        ],
+        "summary": "Gambar logo sekolah (publik, WebP)",
+        "description": "`ref` = ID sekolah (dari `logoUrl`). `size` 128/256/512 (bawaan 256). `v` sama dengan versi sekarang -> Cache-Control immutable 1 tahun, selain itu 5 menit. Tanpa logo / sekolah nonaktif -> 404 `LOGO_NOT_FOUND`.\n\nPublik.",
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ref",
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "ID sekolah (dari `logoUrl`)."
+            },
+            "required": true,
+            "description": "ID sekolah (dari `logoUrl`)."
+          },
+          {
+            "in": "query",
+            "name": "v",
+            "schema": {
+              "description": "Versi logo (ms). Sama dengan versi sekarang -> cache immutable 1 tahun.",
+              "type": "string",
+              "pattern": "^\\d{1,20}$"
+            },
+            "description": "Versi logo (ms). Sama dengan versi sekarang -> cache immutable 1 tahun."
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": {
+              "default": "256",
+              "description": "Sisi kanvas persegi (px): 128, 256 (bawaan), atau 512.",
+              "type": "string",
+              "enum": [
+                "128",
+                "256",
+                "512"
+              ]
+            },
+            "description": "Sisi kanvas persegi (px): 128, 256 (bawaan), atau 512."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berkas biner dengan Content-Type asli (header cache & keamanan: lihat deskripsi operasi).",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Permintaan tidak valid. Kode: VALIDATION_FAILED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data tidak ditemukan (termasuk data milik sekolah lain). Kode: NOT_FOUND, LOGO_NOT_FOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Terlalu banyak permintaan (lihat header Retry-After). Kode: RATE_LIMITED.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Kesalahan server. Kode: INTERNAL_ERROR.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/platform/users": {
       "get": {
         "operationId": "listPlatformUsers",
@@ -36161,6 +36895,100 @@
         ],
         "additionalProperties": false
       },
+      "UpdateSchoolIdentityInput": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "description": "Nama tampilan. null = nama resmi sekolah.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shortName": {
+            "description": "Nama singkat (sidebar, tab HP). null = diturunkan dari nama tampilan.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tagline": {
+            "description": "Tagline (maks 100 karakter, satu baris). null/kosong = tanpa tagline.",
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "tegas",
+              "seimbang",
+              "bulat"
+            ],
+            "description": "Bentuk sudut: tegas, seimbang (bawaan), bulat."
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "lega",
+              "ringkas"
+            ],
+            "description": "Kepadatan: lega (bawaan) atau ringkas."
+          },
+          "fontPair": {
+            "type": "string",
+            "enum": [
+              "modern",
+              "ramah",
+              "jelas",
+              "klasik",
+              "teknik"
+            ],
+            "description": "Pasangan huruf: modern (bawaan), ramah, jelas, klasik, teknik."
+          }
+        },
+        "required": [
+          "displayName",
+          "shortName",
+          "tagline",
+          "shape",
+          "density",
+          "fontPair"
+        ],
+        "additionalProperties": false
+      },
+      "UploadSchoolLogoInput": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentEncoding": "binary",
+            "minLength": 1,
+            "description": "JPEG/PNG/WebP statis, sisi terpendek >= 64 px, maks 2 MB. Disimpan WebP <= 512 px (transparansi dipertahankan) tanpa EXIF."
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "additionalProperties": false
+      },
       "UpdateNotificationPreferencesInput": {
         "type": "object",
         "properties": {
@@ -39406,13 +40234,24 @@
                   },
                   "theme": {
                     "$ref": "#/components/schemas/SchoolTheme"
+                  },
+                  "identity": {
+                    "$ref": "#/components/schemas/MeSchoolIdentity"
+                  },
+                  "loginPath": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "id",
                   "name",
                   "timezone",
-                  "theme"
+                  "theme",
+                  "identity",
+                  "loginPath"
                 ],
                 "additionalProperties": false
               },
@@ -39675,6 +40514,64 @@
           "logoColor",
           "isCustom",
           "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "MeSchoolIdentity": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "tegas",
+              "seimbang",
+              "bulat"
+            ]
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "lega",
+              "ringkas"
+            ]
+          },
+          "fontPair": {
+            "type": "string",
+            "enum": [
+              "modern",
+              "ramah",
+              "jelas",
+              "klasik",
+              "teknik"
+            ]
+          },
+          "logoUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "displayName",
+          "shortName",
+          "tagline",
+          "shape",
+          "density",
+          "fontPair",
+          "logoUrl"
         ],
         "additionalProperties": false
       },
@@ -40949,6 +41846,228 @@
           "defaultSchedule",
           "activeStudentCount",
           "pushReadyStudentCount"
+        ],
+        "additionalProperties": false
+      },
+      "SchoolIdentity": {
+        "type": "object",
+        "properties": {
+          "schoolId": {
+            "type": "string"
+          },
+          "schoolName": {
+            "type": "string",
+            "description": "Nama resmi sekolah (tidak berubah lewat identitas)."
+          },
+          "npsn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Hasil resolveIdentity: nilai tersimpan atau nama resmi."
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "tegas",
+              "seimbang",
+              "bulat"
+            ]
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "lega",
+              "ringkas"
+            ]
+          },
+          "fontPair": {
+            "type": "string",
+            "enum": [
+              "modern",
+              "ramah",
+              "jelas",
+              "klasik",
+              "teknik"
+            ]
+          },
+          "isCustom": {
+            "type": "boolean",
+            "description": "true = ada kolom identitas yang diatur sekolah (non-null)."
+          },
+          "logoUrl": {
+            "description": "URL logo publik berversi (?v=). null = belum ada logo.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "logoUpdatedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "loginPath": {
+            "description": "Halaman masuk sekolah `/s/<NPSN>`; null bila belum ber-NPSN.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null bila sekolah belum pernah mengatur identitas."
+          }
+        },
+        "required": [
+          "schoolId",
+          "schoolName",
+          "npsn",
+          "displayName",
+          "shortName",
+          "tagline",
+          "shape",
+          "density",
+          "fontPair",
+          "isCustom",
+          "logoUrl",
+          "logoUpdatedAt",
+          "loginPath",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "PublicSchool": {
+        "type": "object",
+        "properties": {
+          "npsn": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "city": {
+            "description": "Nama kabupaten/kota.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "logoUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "primaryColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "secondaryColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "bannerColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "animationColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "logoColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              }
+            },
+            "required": [
+              "primaryColor",
+              "secondaryColor",
+              "bannerColor",
+              "animationColor",
+              "logoColor"
+            ],
+            "additionalProperties": false
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "tegas",
+              "seimbang",
+              "bulat"
+            ]
+          },
+          "density": {
+            "type": "string",
+            "enum": [
+              "lega",
+              "ringkas"
+            ]
+          },
+          "fontPair": {
+            "type": "string",
+            "enum": [
+              "modern",
+              "ramah",
+              "jelas",
+              "klasik",
+              "teknik"
+            ]
+          },
+          "loginPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "npsn",
+          "displayName",
+          "shortName",
+          "tagline",
+          "city",
+          "logoUrl",
+          "colors",
+          "shape",
+          "density",
+          "fontPair",
+          "loginPath"
         ],
         "additionalProperties": false
       },
@@ -42251,7 +43370,7 @@
                 "Akun & keamanan",
                 "Beranda & sekolah",
                 "Siswa",
-                "Absensi",
+                "Kehadiran",
                 "Izin & sakit",
                 "Akademik & rapor",
                 "SPP & tagihan",

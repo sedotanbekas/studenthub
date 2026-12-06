@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/state";
 import type { TopUpDto } from "@/lib/frontend/ad-types";
 import { fileSrc } from "@/lib/frontend/ad-media";
 import { longDate } from "@/lib/frontend/campaign-rules";
@@ -25,7 +27,7 @@ export function TopUpHistory({ topUps, localProofs, sponsorStatus, onChanged }: 
   return <section className="panel topup-history" aria-labelledby="topup-history-title">
     <div className="panel-heading"><div><h2 id="topup-history-title">Riwayat top-up</h2><p>Pengajuan terbaru di atas. Bukti hanya bisa dilihat Anda dan admin.</p></div></div>
     {topUps.length === 0
-      ? <p className="muted">Belum ada pengajuan top-up.</p>
+      ? <EmptyState size="panel" icon="wallet" title="Belum ada pengajuan top-up." />
       : <ul className="topup-list">{topUps.map(t => <TopUpRow key={t.id} topUp={t} proof={localProofs[t.id] ?? fileSrc(t.proofFileId)} canCancel={canCancel} onChanged={onChanged} />)}</ul>}
   </section>;
 }
@@ -56,8 +58,8 @@ function TopUpRow({ topUp, proof, canCancel, onChanged }: { topUp: TopUpDto; pro
       {topUp.status === "PENDING" && canCancel && (confirming
         ? <div className="confirm-inline" role="group" aria-label="Konfirmasi pembatalan">
           <span>Batalkan pengajuan ini?</span>
-          <button type="button" className="button danger small-button" disabled={busy} onClick={() => void cancel()}>{busy ? "Membatalkan…" : "Ya, batalkan"}</button>
-          <button type="button" className="button secondary small-button" disabled={busy} onClick={() => setConfirming(false)}>Tidak</button>
+          <Button size="sm" variant="danger" busy={busy} busyLabel="Membatalkan…" onClick={() => void cancel()}>Ya, batalkan</Button>
+          <Button size="sm" disabled={busy} onClick={() => setConfirming(false)}>Tidak</Button>
         </div>
         : <button type="button" className="text-button" onClick={() => setConfirming(true)}>Batalkan</button>)}
     </div>

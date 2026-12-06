@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { isValidSubjectCode, normalizeName, normalizeSubjectCode } from "@/lib/academics/rules";
 import { currentYear, gradeIssue, type ClassView, type SubjectView } from "@/lib/frontend/academics-rules";
 import { EDUCATION_LEVEL_GROUPS, EDUCATION_LEVEL_LABELS, EDUCATION_LEVEL_NAMES, gradeLabel, gradeOptions, isGradeInLevel, type EducationLevel } from "@/lib/schools/education-level";
-import { DeleteButton, FormError, FormFooter, FormFrame, Why, type FormVariant } from "./form-kit";
+import { isDirty } from "@/lib/frontend/workspace-rules";
+import { DeleteButton, FormError, FormFooter, FormFrame, useReportDirty, Why, type FormVariant } from "./form-kit";
 import { useAcademics, useSaving } from "./use-academics";
 
 interface Props { readonly variant: FormVariant; readonly onDone: () => void; readonly onCancel?: () => void }
@@ -12,6 +13,8 @@ export function LevelForm({ variant, onDone, onCancel }: Props) {
   const { data, mutate, reload, toast, canManage, isSuperAdmin } = useAcademics();
   const current = data.school.educationLevel;
   const [level, setLevel] = useState<EducationLevel | null>(current);
+  const [startLevel] = useState(level);
+  useReportDirty(level !== startLevel);
   const saving = useSaving();
   const locked = current !== null && !isSuperAdmin;
   const outside = level ? data.classes.filter((c) => !isGradeInLevel(level, c.gradeLevel)).length : 0;
@@ -53,6 +56,9 @@ export function ClassForm({ variant, cls, yearId, quiet, onDone, onCancel }: Cla
   const [grade, setGrade] = useState<number>(issue?.fixTo ?? cls?.gradeLevel ?? gradeOptions(level)[0]!.value);
   const [isActive, setActive] = useState(cls?.isActive ?? true);
   const [armed, setArmed] = useState(false);
+  const fields = { academicYearId, name, grade, isActive };
+  const [startFields] = useState(fields);
+  useReportDirty(isDirty(startFields, fields));
   const saving = useSaving();
   const clean = normalizeName(name);
   const taken = data.classes.some((c) => c.academicYearId === academicYearId && c.id !== cls?.id && c.name.toLowerCase() === clean.toLowerCase());
@@ -90,6 +96,9 @@ export function SubjectForm({ variant, subject, quiet, onDone, onCancel }: Subje
   const [kkm, setKkm] = useState(String(subject?.kkm ?? 75));
   const [isActive, setActive] = useState(subject?.isActive ?? true);
   const [armed, setArmed] = useState(false);
+  const fields = { code, name, kkm, isActive };
+  const [startFields] = useState(fields);
+  useReportDirty(isDirty(startFields, fields));
   const saving = useSaving();
   const cleanCode = normalizeSubjectCode(code);
   const kkmValue = Number(kkm);
@@ -125,12 +134,14 @@ export function ClassSubjectsForm({ cls, onDone, onCancel }: { cls: ClassView; o
   const [selected, setSelected] = useState<ReadonlySet<string> | null>(null);
   // Gagal memuat = pemetaan lama tidak diketahui; simpan tetap terkunci agar pemetaan lama tidak tertimpa kosong.
   const [loadFailed, setLoadFailed] = useState(false);
+  const [loaded, setLoaded] = useState<ReadonlySet<string> | null>(null);
+  useReportDirty(selected !== null && loaded !== null && [...selected].sort().join() !== [...loaded].sort().join());
   const saving = useSaving();
   const { setError } = saving;
   const subjects = data.subjects.filter((s) => s.isActive || selected?.has(s.id));
   useEffect(() => {
     let active = true;
-    get<ClassSubjectsDto>(`/school/classes/${cls.id}/subjects`).then((dto) => { if (active) setSelected(new Set(dto.subjects.map((s) => s.subjectId))); }).catch((e: unknown) => { if (active) { setLoadFailed(true); setError(e instanceof Error ? e.message : "Mapel kelas belum berhasil dimuat. Tutup lalu buka lagi."); } });
+    get<ClassSubjectsDto>(`/school/classes/${cls.id}/subjects`).then((dto) => { if (active) { const ids = new Set(dto.subjects.map((s) => s.subjectId)); setSelected(ids); setLoaded(ids); } }).catch((e: unknown) => { if (active) { setLoadFailed(true); setError(e instanceof Error ? e.message : "Mapel kelas belum berhasil dimuat. Tutup lalu buka lagi."); } });
     return () => { active = false; };
   }, [cls.id, get, setError]);
   const toggle = (id: string) => setSelected((current) => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; });
