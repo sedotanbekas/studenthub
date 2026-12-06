@@ -1,5 +1,6 @@
 "use client";
 import "@/styles/legacy/wizards.css";
+import "@/styles/pages/dashboard.css";
 import { checklistComplete, sponsorOnboardingSteps, type SponsorFacts } from "@/lib/frontend/onboarding-rules";
 import { ChecklistCard } from "../checklist-card";
 

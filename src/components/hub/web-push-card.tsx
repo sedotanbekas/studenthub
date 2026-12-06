@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Button, type ButtonVariant } from "@/components/ui/button";
 import { blockedHelpSteps, feedbackText, IOS_INSTALL_STEPS } from "@/lib/frontend/web-push-rules";
 import { useHub } from "./context";
 import { DEMO_MESSAGE, SecurityCard } from "./security-card";
@@ -29,7 +30,7 @@ export function WebPushCard() {
   const enable = () => run(async () => feedbackText(await enableWebPush(status), device));
   const disable = () => run(async () => ((await disableWebPush()) ? feedbackText("off", device) : "Belum berhasil. Coba lagi."));
   const recheck = () => run(async () => (currentPermission() === "granted" && (await syncWebPush(status, true)) ? feedbackText("on", device) : feedbackText("blocked", device)));
-  const button = (label: string, onClick: () => Promise<void>, kind = "secondary") => <button type="button" className={`button ${kind}`} disabled={busy} onClick={() => void onClick()}>{busy ? "Memproses…" : label}</button>;
+  const button = (label: string, onClick: () => Promise<void>, variant: ButtonVariant = "secondary") => <Button variant={variant} busy={busy} onClick={() => void onClick()}>{label}</Button>;
   const title = "Notifikasi di perangkat ini";
   if (!demo && !isPushSupported()) {
     const install = device.ios && !device.standalone && (device.iosVersion ?? 0) >= 16.04;

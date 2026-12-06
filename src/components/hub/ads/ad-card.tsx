@@ -1,5 +1,6 @@
 "use client";
-import "@/styles/legacy/ads.css";
+import "@/styles/tokens/domain-partner.css";
+import "@/styles/pages/partner.css";
 import { useState } from "react";
 import { initials } from "@/lib/frontend/format";
 import { Icon } from "../icon";

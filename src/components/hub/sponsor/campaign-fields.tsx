@@ -1,5 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { AD_TITLE_MAX } from "@/lib/ads/constants";
 import type { AdLinkType, SponsorBalanceDto } from "@/lib/frontend/ad-types";
 import { linkHost } from "@/lib/frontend/ad-media";
@@ -17,7 +18,7 @@ type Patch = (patch: Partial<CampaignDraft>) => void;
 export function EditorSection({ step, title, hint, children }: { step: number; title: string; hint?: string; children: ReactNode }) {
   const id = `editor-step-${step}`;
   return <section className="editor-section" aria-labelledby={id}>
-    <div className="section-head"><span className="step" aria-hidden="true">{step}</span><div><h3 id={id}>{title}</h3>{hint && <p>{hint}</p>}</div></div>
+    <div className="section-head"><span className="editor-step" aria-hidden="true">{step}</span><div><h3 id={id}>{title}</h3>{hint && <p>{hint}</p>}</div></div>
     {children}
   </section>;
 }
@@ -75,10 +76,10 @@ export function ScheduleField({ startDate, endDate, minStart, error, onChange }:
       <label className="field"><span>Mulai</span><input id={id} {...dateProps} value={startDate} min={minStart ?? SCHEDULE_DATE_MIN} onChange={e => onChange({ startDate: e.target.value })} /></label>
       <label className="field"><span>Selesai</span><input id="campaign-end" {...dateProps} value={endDate} min={endMin} onChange={e => onChange({ endDate: e.target.value })} /></label>
     </div>
-    <div className="duration-chips" role="group" aria-label="Durasi cepat">
+    <div className="quick-choices" role="group" aria-label="Durasi cepat">
       {DURATIONS.map(n => {
         const end = quickEndDate(startDate, n);
-        return <button key={n} type="button" className="mini-chip" aria-pressed={days === n} disabled={end === null} onClick={() => { if (end) onChange({ endDate: end }); }}>{n} hari</button>;
+        return <Button key={n} size="sm" selected={days === n} disabled={end === null} onClick={() => { if (end) onChange({ endDate: end }); }}>{n} hari</Button>;
       })}
     </div>
     <small className="field-hint" id={`${id}-hint`}>{scheduleHint(startDate, endDate)}</small>

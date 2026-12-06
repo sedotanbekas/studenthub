@@ -1,6 +1,8 @@
 "use client";
-import "@/styles/legacy/campaigns.css";
+import "@/styles/pages/campaigns.css";
 import { useState } from "react";
+import { PageHeader } from "@/components/ui/page-header";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import type { TopUpDto } from "@/lib/frontend/ad-types";
 import type { Module } from "@/lib/frontend/types";
 import { BalanceHero } from "./balance-hero";
@@ -9,7 +11,7 @@ import { TopUpHistory } from "./balance-history";
 import { LedgerPanel } from "./balance-ledger";
 import { TopUpPanel } from "./balance-topup-form";
 
-/** "Saldo & top-up" (sponsor): kartu saldo, formulir top-up dengan bukti, riwayat top-up, dan mutasi saldo. */
+/** "Saldo" (sponsor): kartu saldo, formulir top-up dengan bukti, riwayat top-up, dan mutasi saldo. */
 const pendingOf = (topUps: readonly TopUpDto[]) => topUps.filter(t => t.status === "PENDING").length;
 
 export function BalancePage({ module }: { module: Module }) {
@@ -21,9 +23,9 @@ export function BalancePage({ module }: { module: Module }) {
     update(d => withTopUps(d, [topUp, ...d.topUps]));
   };
   return <div className="workspace-page balance-page">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div></div>
-    {state.kind === "loading" ? <div className="panel" aria-busy="true" aria-label="Memuat saldo"><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div>
-      : state.kind === "error" ? <div className="error-message" role="alert">{state.message}<button type="button" className="text-button" onClick={reload}>Coba lagi</button></div>
+    <PageHeader title={module.title} description={module.description} />
+    {state.kind === "loading" ? <div className="panel"><Skeleton block lines={3} label="Memuat saldo" /></div>
+      : state.kind === "error" ? <ErrorState size="page" message={state.message} onRetry={reload} />
       : <>
         <BalanceHero balance={state.data.balance} spend7d={state.data.spend7d} />
         <div className="balance-grid">
