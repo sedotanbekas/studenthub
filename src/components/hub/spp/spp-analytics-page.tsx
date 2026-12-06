@@ -1,10 +1,11 @@
 "use client";
-import "@/styles/legacy/spp.css";
+import "@/styles/pages/spp.css";
 import "@/styles/legacy/sponsor.css";
 import { useState } from "react";
 import type { Module } from "@/lib/frontend/types";
 import { drillDown, INITIAL_FILTER, scopeOptions, type ChildLevel, type SppFilter } from "@/lib/frontend/spp-analytics-rules";
-import { Segmented } from "../charts/segmented";
+import { PageHeader } from "@/components/ui/page-header";
+import { Tabs } from "@/components/ui/tabs";
 import { useHub } from "../context";
 import { Icon } from "../icon";
 import { SppBreakdownPanel, SppStatusPanel, SppStudentsPanel, SppSummary, SppTrendPanel } from "./spp-panels";
@@ -25,7 +26,7 @@ export function SppAnalyticsPage({ module }: { module: Module }) {
   const canDrill = me.user.role !== "SCHOOL_ADMIN";
   const drill = (child: ChildLevel, key: string) => { const next = drillDown(filter, child, key); if (next) setFilter(next); };
   return <div className="workspace-page brand-analytics spp-analytics">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{data ? `${data.scope.label} · tagihan SPP ${filter.months} bulan terakhir.` : module.description}</p></div></div>
+    <PageHeader title={module.title} description={data ? `${data.scope.label} · tagihan SPP ${filter.months} bulan terakhir.` : module.description} />
     <SppFilters filter={filter} onChange={setFilter} />
     {error && <div className="error-message" role="alert">{error} <button type="button" className="text-button" onClick={() => setVersion(v => v + 1)}>Coba lagi</button></div>}
     {incomplete ? <div className="panel empty-state"><span className="empty-icon"><Icon name="location" size={30} /></span><h3>Lengkapi pilihan lingkup</h3><p>Pilih wilayah atau sekolah yang ingin dilihat.</p></div>
@@ -45,9 +46,9 @@ function SppFilters({ filter, onChange }: { filter: SppFilter; onChange: (next: 
   const options = scopeOptions(me.user.role, region);
   const set = (patch: Partial<SppFilter>) => onChange({ ...filter, ...patch });
   return <div className="spp-filters panel">
-    {options.length > 0 && <Segmented options={options} value={filter.scope} onChange={scope => set({ scope, provinceCode: region?.provinceCode ?? (scope === "all" ? "" : filter.provinceCode), cityCode: region?.cityCode ?? "", schoolId: "" })} ariaLabel="Lingkup analitik" />}
+    {options.length > 0 && <Tabs variant="segmented" options={options} value={filter.scope} onChange={scope => set({ scope, provinceCode: region?.provinceCode ?? (scope === "all" ? "" : filter.provinceCode), cityCode: region?.cityCode ?? "", schoolId: "" })} label="Lingkup analitik" />}
     <ScopeSelectors filter={filter} set={set} />
-    <Segmented options={MONTH_OPTIONS} value={String(filter.months) as "3" | "6" | "12"} onChange={months => set({ months: Number(months) as 3 | 6 | 12 })} ariaLabel="Rentang bulan tagihan" />
+    <Tabs variant="segmented" options={MONTH_OPTIONS} value={String(filter.months) as "3" | "6" | "12"} onChange={months => set({ months: Number(months) as 3 | 6 | 12 })} label="Rentang bulan tagihan" />
   </div>;
 }
 
@@ -70,5 +71,5 @@ function ScopeSelectors({ filter, set }: { filter: SppFilter; set: (patch: Parti
 }
 
 function Select({ label, value, choices, onChange }: { label: string; value: string; choices: Choice[]; onChange: (value: string) => void }) {
-  return <label className="scope-select spp-select">{label}<select value={value} onChange={e => onChange(e.target.value)}><option value="">Pilih {label.toLowerCase()}</option>{choices.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select></label>;
+  return <label className="spp-select">{label}<select value={value} onChange={e => onChange(e.target.value)}><option value="">Pilih {label.toLowerCase()}</option>{choices.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select></label>;
 }
