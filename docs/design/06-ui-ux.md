@@ -349,6 +349,13 @@ dipecah menjadi beberapa blok dengan kondisi sama, masing-masing di berkas pemil
   Pengecualian: `pages/login.css` diimpor `login.tsx`; `pages/install.css` diimpor `install.tsx` dan
   `src/app/pasang/page.tsx`.
 - Gaya `app/(shell)/layout.tsx` tidak mengimpor CSS.
+- CSS fitur lama (`legacy/*` selain `login`, `login-art`, `splash`, `install`, `shell-sheets`) TIDAK diimpor
+  `layout.tsx`; ia diimpor modul fitur yang lazy lewat `hub-section.tsx` (halaman/entri fitur, mis.
+  `import "@/styles/legacy/monitor.css";` di `attendance-monitor-page.tsx`; bagian bersama `content.css` di
+  `hub-section.tsx`), supaya tidak menghambat render `/hub` tamu (jalur kritis: 205,9 KB → 76,0 KB mentah; jangan
+  dinaikkan lagi). Semua layer-nya `@layer base`, jadi urutan muat tidak memengaruhi cascade. Kelas yang dipakai
+  kerangka/halaman masuk/lembar (login, shell, toast, banner, lembar push & pasang) HARUS tetap di berkas yang diimpor
+  `layout.tsx` (`legacy/shell-sheets.css`, `components/*`, `shell/*`), bukan di berkas fitur.
 - Penghapusan baris impor legacy dari `layout.tsx` hanya oleh pemilik `layout.tsx` di fase itu (§9) atau oleh
   langkah "Penutup fase" (§9.3). Paket lain yang mengosongkan berkas legacy mengganti isinya dengan satu baris
   `/* KOSONG — dipindah ke <tujuan>; dihapus penutup fase */` dan TIDAK menyentuh `layout.tsx`.
@@ -1588,7 +1595,10 @@ Semua paket BOLEH membaca seluruh repo. Berkas di luar kolom "boleh" yang ternya
 - `src/components/hub/fields.tsx`: DS-1a (1, satu baris impor) → C4 (3).
 - `src/styles/legacy/student.css`: DS-1a (1) → B1 (2, tambah `.gps-wait`) → C1 (3).
 - `src/styles/legacy/content.css`: DS-1a (1) → C4 (3, pecah). ID-2 (2) hanya MENYALIN darinya (baca saja).
-- `src/components/hub/hub-section.tsx`: ID-2 (2) saja.
+- `src/components/hub/hub-section.tsx`: ID-2 (2) saja (+ FIX2-PERF: satu impor `legacy/content.css`).
+- Paket fase 3/4 yang memindah satu berkas `legacy/*.css` ke `pages/*.css` mengimpor berkas BARU itu dari modul fitur
+  yang sama dengan yang kini mengimpor berkas legacy-nya (§3.4; cari `grep -rn "legacy/<berkas>.css" src`), lalu
+  menghapus impor lama di modul itu — `layout.tsx` tidak disentuh.
 - Aturan legacy yang kini kalah oleh `components/*` (pindahkan ke `pages/*.css` oleh pemiliknya; legacy tetap di `@layer base`, urutan layer TIDAK diubah):
   - C4 (awal fase 3): `legacy/content.css` ~253-255 `.heading-actions > .button.secondary { padding; white-space: normal }` (tombol header meluap di 390px).
   - C2: `legacy/school-charts.css` ~20 `.sc-month > .stat-card.stat-tile { padding:0; border:0; background:none }`.
