@@ -175,3 +175,37 @@ test("keluar: kebalikan masuk (masker menutup -> logo -> tirai ke tombol Masuk),
   expect(duration(log)).toBeLessThanOrEqual(1600);
   expect(await page.evaluate(() => localStorage.getItem("studenthub_resume"))).toBeNull();
 });
+
+test("login dari /s/<npsn>: splash memakai warna banner, logo & nama sekolah (tamu tetap tanpa splash saat membuka halaman)", async ({ page }) => {
+  await markSignedIn(page); // untuk /auth/me setelah masuk; tamu diwakili oleh cookie dihapus di bawah
+  await page.context().clearCookies();
+  const school = { ...identity.school, name: "SMA Cendekia Nusantara", loginPath: "/s/00000000" };
+  let active = false;
+  await page.route("**/api/web/**", route => {
+    const path = new URL(route.request().url()).pathname.replace("/api/web", "");
+    if (path === "/auth/login") { active = true; return route.fulfill({ json: envelope({ ok: true }) }); }
+    if (path === "/session") return route.fulfill({ json: envelope({ active }) });
+    const data = path === "/auth/me" ? { ...identity, school } : path === "/school/dashboard/summary" ? demoSummary : path === "/notifications/unread-count" ? { total: 0 } : [];
+    return route.fulfill({ json: envelope(data, { page: 1, total: 0, totalPages: 1 }) });
+  });
+  await prepare(page, { presenceAgoMs: 0, signedIn: false });
+  await page.addInitScript(() => {
+    (window as unknown as { __skin: unknown[] }).__skin = [];
+    new MutationObserver(() => {
+      const root = document.documentElement;
+      if (root.dataset.splash !== "wipe") return;
+      const el = document.querySelector<HTMLElement>(".splash");
+      (window as unknown as { __skin: unknown[] }).__skin.push({ tint: root.style.getPropertyValue("--splash-a"), school: el?.dataset.school ?? null, name: el?.querySelector(".splash-school-name")?.textContent ?? null, logo: el?.dataset.schoolLogo ?? null });
+    }).observe(document, { subtree: true, attributes: true, attributeFilter: ["data-splash"] });
+  });
+  await page.goto("/s/00000000");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("SMA Cendekia Nusantara");
+  expect(phases(await splashLog(page)), "halaman masuk sekolah tanpa splash").toEqual([]);
+  await page.getByLabel("NISN atau email").fill("1234567890");
+  await page.locator('input[name="password"]').fill("rahasia123");
+  await page.getByRole("button", { name: "Masuk", exact: true }).click();
+  await splashDone(page);
+  const skin = await page.evaluate(() => (window as unknown as { __skin: Array<{ tint: string; school: string | null; name: string | null }> }).__skin);
+  expect(skin[0]).toMatchObject({ tint: "#14532d", school: "1", name: "SMA Cendekia" });
+  expect(phases(await splashLog(page))).toEqual(["wipe", "reveal", null]);
+});

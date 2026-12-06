@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { api } from "@/lib/frontend/api";
 import { DEMO_PERSONAS, demoPersona } from "@/lib/frontend/demo-personas";
 import { nextLoginNotice, type LoginNotice, type LogoutReason } from "@/lib/frontend/identity-confirm-rules";
+import { LOGIN_ORIGIN_KEY, logoutDestination, parseLoginOrigin, pickSchoolByNpsn, schoolLandingPlan } from "@/lib/frontend/school-login-rules";
 import { demoHintCookie, initialSessionView, type SessionHint } from "@/lib/frontend/session-hint";
 import { readDemoTheme, writeDemoTheme } from "@/lib/frontend/theme";
 import { APPEARANCE_STORAGE_KEY } from "@/lib/schools/identity-rules";
@@ -11,7 +12,7 @@ import type { SchoolThemeColors } from "@/lib/schools/theme-rules";
 import type { Identity } from "@/lib/frontend/types";
 import { unreadBadge } from "@/lib/frontend/unread-badge";
 import { loadSections } from "./sections";
-import { SCHOOL_STORAGE_KEY, parseSchoolRef, serializeSchoolRef, type SchoolRef } from "./shell/school-ref";
+import { SCHOOL_STORAGE_KEY, parseSchoolRef, schoolSearchPath, serializeSchoolRef, type SchoolRef } from "./shell/school-ref";
 import { forgetResume, playLogoutSplash } from "./splash";
 import { forgetWebPush } from "./web-push";
 
@@ -50,6 +51,29 @@ function forgetAppearance() {
   try { localStorage.removeItem(APPEARANCE_STORAGE_KEY); } catch { /* penyimpanan diblokir: tidak ada cache untuk dihapus */ }
 }
 
+/** Halaman masuk tempat sesi ini dimulai (/s/<npsn>) atau null; `take` = sekaligus dilupakan (dipakai sekali saat keluar). */
+function readLoginOrigin(take = false): string | null {
+  try {
+    const origin = parseLoginOrigin(localStorage.getItem(LOGIN_ORIGIN_KEY));
+    if (take) localStorage.removeItem(LOGIN_ORIGIN_KEY);
+    return origin;
+  } catch { return null; }
+}
+
+interface Landing { readonly school: SchoolRef | null; readonly notice: string }
+const NO_LANDING: Landing = { school: null, notice: "" };
+
+/** Masuk dari /s/<npsn>: super admin / admin Pemda memilih sekolah itu (payload publik tanpa id -> cari lewat NPSN); akun sekolah lain diberi tahu. */
+async function landingFor(identity: Identity): Promise<Landing> {
+  const plan = schoolLandingPlan({ role: identity.user.role, loginPath: identity.school?.loginPath ?? null }, readLoginOrigin());
+  if (plan.kind === "other-school") return identity.school ? { school: null, notice: `Akunmu terdaftar di ${identity.school.name}, jadi kamu masuk ke sana.` } : NO_LANDING;
+  if (plan.kind !== "preselect") return NO_LANDING;
+  try {
+    const picked = pickSchoolByNpsn((await api(schoolSearchPath(plan.role, plan.npsn))).data, plan.npsn);
+    return picked ? { school: picked, notice: "" } : { school: null, notice: "Sekolah ini di luar cakupan akunmu." };
+  } catch { return NO_LANDING; }
+}
+
 /** Penanda demo untuk render server /hub (src/lib/frontend/session-hint.ts). */
 function writeDemoHint(on: boolean) {
   document.cookie = demoHintCookie(on, location.protocol === "https:");
@@ -71,6 +95,7 @@ export async function leaveEnvironment(): Promise<void> {
   clearDemoStorage();
   forgetAppearance();
   forgetResume();
+  readLoginOrigin(true);
   await endServerSession();
 }
 
@@ -166,10 +191,11 @@ function useLogout(state: SessionState): (reason?: LogoutReason) => Promise<void
       forgetResume(); // keluar = sesi kerja selesai: halaman terakhir tidak dilanjutkan
       const ended = demo ? true : await api("/auth/logout", { method: "POST" }).then(() => true, () => endServerSession());
       if (!demo) void forgetWebPush(); // N3: langganan browser, badge ikon & notifikasi tampil dilepas (tanpa menunggu)
+      const origin = readLoginOrigin(true); // sesi yang dimulai di /s/<npsn> berakhir di sana; demo selalu mulai dari /hub
       await covered;
       setDemo(false); setSchoolState(null); setMe(null);
       setLoginNotice(n => nextLoginNotice(n, { kind: "LOGOUT", reason, ended }));
-      router.replace("/hub", { scroll: false }); // posisi gulir diatur scroll-memory.ts
+      router.replace(demo ? "/hub" : logoutDestination(origin), { scroll: false }); // posisi gulir diatur scroll-memory.ts
     } finally {
       leaving.current = false;
     }
@@ -187,12 +213,16 @@ export function useHubSession(hint: SessionHint, demoEnabled = true): HubSession
     void loadSections(); // diunduh bersamaan dengan /auth/me & tirai splash
     clearDemoStorage();
     const identity = (await api("/auth/me")).data as Identity;
+    const landing = await landingFor(identity);
     await covered;
-    setDemo(false); setSchoolState(null); setMe(identity); setReady(true); setLoginNotice(n => nextLoginNotice(n, { kind: "LOGIN" }));
-  }, [setDemo, setLoginNotice, setMe, setReady, setSchoolState]);
+    if (landing.school) sessionStorage.setItem(SCHOOL_STORAGE_KEY, serializeSchoolRef(landing.school) ?? "");
+    setDemo(false); setSchoolState(landing.school); setMe(identity); setReady(true); setLoginNotice(n => nextLoginNotice(n, { kind: "LOGIN" }));
+    if (landing.notice) setNotice(landing.notice);
+  }, [setDemo, setLoginNotice, setMe, setNotice, setReady, setSchoolState]);
 
   const startDemo = useCallback((key: string, covered: Promise<void> = Promise.resolve()) => {
     void loadSections();
+    readLoginOrigin(true); // demo selalu dimulai dari halaman masuk umum
     void endServerSession(); // pastikan tidak ada sesi akun sungguhan yang tersisa di balik mode demo
     sessionStorage.setItem(DEMO_FLAG, "true"); sessionStorage.setItem(DEMO_ROLE, key); writeDemoHint(true);
     void covered.then(() => { setDemo(true); setSchoolState(null); setMe(demoIdentity(key)); setLoginNotice(n => nextLoginNotice(n, { kind: "DEMO" })); });

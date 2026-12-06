@@ -1,0 +1,19 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer pages {
+  /* /s/<npsn>: identitas sekolah dominan (logo, nama = LCP, tagline, kota), kredit platform kecil di bawah. */
+  .login-identity { display: grid; align-content: center; justify-items: start; gap: var(--space-3); padding: var(--space-12); }
+  .login-identity .school-logo { width: 96px; height: 96px; }
+  .login-identity img.school-logo { padding: var(--space-2); box-sizing: border-box; background: var(--n-0); }
+  .login-identity h1 { max-width: 18ch; font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .login-tagline { max-width: 36ch; font-size: var(--text-lg); line-height: var(--leading-lg); color: var(--on-banner-muted); }
+  .login-city { color: var(--on-banner-muted); font-weight: var(--weight-semibold); }
+  .login-identity .provider-credit { margin-top: var(--space-8); }
+  @media (min-width: 761px) { .login-identity { min-height: 100dvh; } }
+  @media (min-width: 961px) { .login-identity .school-logo { width: 128px; height: 128px; } .login-identity .school-logo.monogram { font-size: var(--text-4xl); } }
+  @media (max-width: 760px) {
+    .login-identity { justify-items: center; gap: var(--space-2); padding: calc(var(--space-8) + env(safe-area-inset-top)) var(--space-5) var(--space-6); border-radius: 0 0 var(--radius-lg) var(--radius-lg); text-align: center; }
+    .login-identity h1 { font-size: var(--text-3xl); line-height: var(--leading-3xl); }
+    .login-identity .provider-credit { margin-top: var(--space-3); }
+    .school-login .login-form-side { padding-top: var(--space-6); }
+  }
+}
