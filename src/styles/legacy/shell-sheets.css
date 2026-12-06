@@ -1,0 +1,16 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
+/* Sisa CSS lama yang dipakai kerangka/halaman masuk (selalu dimuat dari layout): lembar notifikasi & ajakan pasang, ikon cepat, banner "Masuk sebagai". Dipisah dari content.css/accounts.css agar keduanya boleh dimuat bersama fiturnya. */
+/* Lembar ajakan notifikasi HP (N3): di atas bar tab, tidak menutupi seluruh layar (bukan modal). */
+.push-sheet { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; transform: translateX(-50%); display: flex; gap: 14px; align-items: flex-start; width: min(440px, calc(100vw - 24px)); padding: 18px; background: var(--paper); border: 2px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--elev-3, 0 12px 40px rgb(11 18 32 / 22%)); }
+.push-sheet-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.push-sheet-body h2 { font-size: 1.05rem; }
+.push-sheet-body p, .push-sheet-body ol { color: var(--muted); }
+.push-sheet-body ol, .push-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.push-steps { color: var(--muted); }
+.push-sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 4px; }
+@media (max-width: 760px) { .push-sheet { bottom: calc(92px + env(safe-area-inset-bottom)); } }
+.quick-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); flex-shrink: 0; }
+.impersonation-banner { justify-content: space-between; }
+.impersonation-text { flex: 1 1 220px; min-width: 0; margin: 0; }
+}

@@ -1,4 +1,6 @@
 "use client";
+import "@/styles/legacy/school-charts.css";
+import "@/styles/legacy/charts.css";
 import type { DashboardSummaryDto } from "@/lib/dashboard/schemas";
 import { monthOf, schoolToday } from "@/lib/frontend/school-chart-rules";
 import { useHub } from "./context";

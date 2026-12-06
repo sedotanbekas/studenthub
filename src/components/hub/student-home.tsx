@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/student.css";
 import { HubLink as Link } from "./hub-link";
 import { useEffect, useState } from "react";
 import type { TodayDto } from "@/lib/attendance/student-schemas";

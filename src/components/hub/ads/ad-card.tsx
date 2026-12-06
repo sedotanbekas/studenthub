@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/ads.css";
 import { useState } from "react";
 import { initials } from "@/lib/frontend/format";
 import { Icon } from "../icon";

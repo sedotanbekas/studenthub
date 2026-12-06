@@ -1,4 +1,7 @@
 "use client";
+import "@/styles/legacy/monitor.css";
+import "@/styles/legacy/review.css";
+import "@/styles/legacy/student.css";
 import { useCallback, useState, type KeyboardEvent } from "react";
 import type { Module } from "@/lib/frontend/types";
 import { useHub } from "../context";

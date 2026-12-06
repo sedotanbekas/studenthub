@@ -1,4 +1,6 @@
 "use client";
+import "@/styles/legacy/academics.css";
+import "@/styles/legacy/wizards.css";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/frontend/api";
 import { checklistTermNotice } from "@/lib/frontend/academics-rules";

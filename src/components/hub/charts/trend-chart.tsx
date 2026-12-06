@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/charts.css";
 import { useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { areaPath, columnPath, compactNumber, dayLabel, integerAxisMax, linePath, nearestPosition, niceMax, shortDate, stackTotals, ticks, xLabelCount, xPositions } from "@/lib/frontend/chart-rules";
 import { ChartLegend } from "./legend";

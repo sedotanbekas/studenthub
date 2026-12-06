@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/campaigns.css";
 import { useState } from "react";
 import type { TopUpDto } from "@/lib/frontend/ad-types";
 import type { Module } from "@/lib/frontend/types";

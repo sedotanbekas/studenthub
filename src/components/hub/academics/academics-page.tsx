@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/academics.css";
 import { picksSchool } from "@/lib/frontend/modules";
 import { useState, type KeyboardEvent } from "react";
 import { currentYear, isSetupComplete, setupSteps, todayTermNotice } from "@/lib/frontend/academics-rules";

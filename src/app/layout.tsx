@@ -26,21 +26,12 @@ import "../styles/shell/tab-bar.css";
 import "../styles/shell/identity.css";
 import "../styles/shell/transitions.css";
 import "../styles/legacy/login.css";
-import "../styles/legacy/content.css";
-import "../styles/legacy/student.css";
-import "../styles/legacy/charts.css";
-import "../styles/legacy/ads.css";
-import "../styles/legacy/sponsor.css";
-import "../styles/legacy/spp.css";
-import "../styles/legacy/monitor.css";
-import "../styles/legacy/campaigns.css";
-import "../styles/legacy/review.css";
-import "../styles/legacy/accounts.css";
-import "../styles/legacy/school-charts.css";
-import "../styles/legacy/academics.css";
-import "../styles/legacy/wizards.css";
+// CSS fitur lama TIDAK diimpor di sini: dimuat bersama modul fiturnya yang lazy (hub-section & turunannya) agar tidak
+// menghambat render /hub tamu. Berkas: academics, accounts, ads, campaigns, charts, content, monitor, review, roles,
+// school-charts, sponsor, spp, student, wizards. Yang tetap di sini dipakai kerangka/halaman masuk: login, login-art,
+// splash, install, shell-sheets (lembar push/pasang, banner penyamaran). Aturan: docs/design/06-ui-ux.md §3.4.
 import "../styles/legacy/login-art.css";
-import "../styles/legacy/roles.css";
+import "../styles/legacy/shell-sheets.css";
 import "../styles/legacy/splash.css";
 import "../styles/legacy/install.css";
 import "../styles/print.css";

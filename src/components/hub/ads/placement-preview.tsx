@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/ads.css";
 import { AdCard, type AdCardData } from "./ad-card";
 
 /**

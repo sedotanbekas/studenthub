@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/roles.css";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "@/lib/frontend/api";
 import { number } from "@/lib/frontend/format";

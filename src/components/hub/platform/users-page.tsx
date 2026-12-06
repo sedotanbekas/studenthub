@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/accounts.css";
 import { useCallback, useEffect, useId, useState } from "react";
 import { groupSummary } from "@/lib/frontend/account-rules";
 import { api } from "@/lib/frontend/api";

@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/ads.css";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { AdDto } from "@/lib/frontend/ad-types";
 import { SUBMIT_BLOCKED, draftFromAd, emptyDraft, rebaseDraft, type CampaignDraft, type CampaignField } from "@/lib/frontend/campaign-rules";
