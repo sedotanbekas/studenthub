@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/campaigns.css";
 import { useCallback, useEffect, useState } from "react";
 import type { AdDto } from "@/lib/frontend/ad-types";
 import { bannerSrc } from "@/lib/frontend/ad-media";

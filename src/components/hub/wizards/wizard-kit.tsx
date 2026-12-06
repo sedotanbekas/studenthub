@@ -1,4 +1,7 @@
 "use client";
+import "@/styles/legacy/academics.css";
+import "@/styles/legacy/wizards.css";
+import "@/styles/legacy/campaigns.css";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { api, ApiError, scoped } from "@/lib/frontend/api";
 import { demoRows } from "@/lib/frontend/demo";

@@ -1,4 +1,7 @@
 "use client";
+import "@/styles/legacy/sponsor.css";
+import "@/styles/legacy/charts.css";
+import "@/styles/legacy/ads.css";
 import { useState } from "react";
 import type { AdDto, AdPerformanceDto, AnalyticsBreakdown, AnalyticsPeriod, AnalyticsPreset, AnalyticsSeries, AnalyticsSummary } from "@/lib/frontend/ad-types";
 import { bannerSrc } from "@/lib/frontend/ad-media";

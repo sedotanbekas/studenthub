@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/content.css";
 import { Fragment, type ReactNode } from "react";
 import { isKnownSection, isRestricted, resolveSection } from "@/lib/frontend/modules";
 import type { Module } from "@/lib/frontend/types";

@@ -83,15 +83,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
 .reminder-lead input { width: 7rem; }
 .reminder-form .error-message { flex-basis: 100%; margin: 0; }
 .reminder-reach { color: var(--muted); font-size: .9rem; }
-/* Lembar ajakan notifikasi HP (N3): di atas bar tab, tidak menutupi seluruh layar (bukan modal). */
-.push-sheet { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; transform: translateX(-50%); display: flex; gap: 14px; align-items: flex-start; width: min(440px, calc(100vw - 24px)); padding: 18px; background: var(--paper); border: 2px solid var(--line-soft); border-radius: var(--radius); box-shadow: var(--elev-3, 0 12px 40px rgb(11 18 32 / 22%)); }
-.push-sheet-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.push-sheet-body h2 { font-size: 1.05rem; }
-.push-sheet-body p, .push-sheet-body ol { color: var(--muted); }
-.push-sheet-body ol, .push-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
-.push-steps { color: var(--muted); }
-.push-sheet-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 4px; }
-@media (max-width: 760px) { .push-sheet { bottom: calc(92px + env(safe-area-inset-bottom)); } }
 .security-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; padding: 18px 20px; background: var(--paper); border: 2px solid var(--line-soft); border-radius: var(--radius); }
 .security-card.is-task { grid-column: 1 / -1; border-left: 6px solid var(--primary); }
 .security-card-head { display: flex; align-items: flex-start; gap: 14px; }
@@ -111,7 +102,6 @@ tbody tr:hover { background: color-mix(in srgb, var(--primary) 4%, #fff); }
 .task-steps { display: grid; gap: 12px; width: 100%; margin: 0; padding-left: 20px; }
 .task-steps li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 @media (max-width: 640px) { .security-form > .button, .security-card > .button { justify-self: stretch; align-self: stretch; } }
-.quick-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); flex-shrink: 0; }
 
 
 /* Kabar & kalender */

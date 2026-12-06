@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/sponsor.css";
 import { useState } from "react";
 import { SponsorOnboarding } from "./sponsor-onboarding";
 import type { AdDto, AdPerformanceDto, AnalyticsSeries, AnalyticsSummary, SponsorBalanceDto, SponsorDto } from "@/lib/frontend/ad-types";

@@ -1,4 +1,6 @@
 "use client";
+import "@/styles/legacy/review.css";
+import "@/styles/legacy/student.css";
 import { useCallback, useEffect, useState } from "react";
 import type { LateReasonDto } from "@/lib/attendance/late-reason-rules";
 import type { LateReasonResultDto } from "@/lib/attendance/late-reason-schemas";

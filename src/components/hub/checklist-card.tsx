@@ -1,4 +1,6 @@
 "use client";
+import "@/styles/legacy/academics.css";
+import "@/styles/legacy/wizards.css";
 import type { ChecklistStep } from "@/lib/frontend/onboarding-rules";
 import { HubLink } from "./hub-link";
 import { Icon } from "./icon";

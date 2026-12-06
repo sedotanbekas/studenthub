@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/legacy/review.css";
 import { useState } from "react";
 import type { LedgerEntryDto, PlatformTopUpDto } from "@/lib/frontend/ad-types";
 import { fileSrc } from "@/lib/frontend/ad-media";
