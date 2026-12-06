@@ -1,10 +1,12 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { api, scoped } from "@/lib/frontend/api";
 import { resolveSchema } from "@/lib/frontend/catalog";
 import type { Operation, Row, Schema } from "@/lib/frontend/types";
-import { ACTION_LABELS, isDangerAction } from "@/lib/frontend/workspace-rules";
-import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
+import { ACTION_LABELS, IMMEDIATE_SUCCESS, isDangerAction, isDirty, keepsResultView } from "@/lib/frontend/workspace-rules";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/field";
 import { affectsUnreadBadge } from "@/lib/frontend/badge-poll-rules";
 import { unreadBadge } from "@/lib/frontend/unread-badge";
 import { prefsSavedMessage } from "@/lib/frontend/notification-prefs-rules";
@@ -12,6 +14,7 @@ import type { AdminMutableCategory } from "@/lib/notifications/rules";
 import { useHub } from "./context";
 import { Fields, defaults } from "./fields";
 import { Details } from "./data-view";
+import { useDiscardGuard } from "./academics/form-kit";
 import { Icon } from "./icon";
 
 /** Teks tombol/judul yang menyebut objeknya (src/lib/frontend/workspace-rules.ts), cadangan: judul operasi. */
@@ -61,7 +64,7 @@ function makeBody(values: Row, op: Operation): BodyInit | undefined {
   for (const [key, value] of Object.entries(cleaned)) if (value !== undefined && value !== null) form.set(key, value instanceof File ? value : typeof value === "object" ? JSON.stringify(value) : String(value));
   return form;
 }
-interface DialogProps { op: Operation; initial?: Row; onClose: () => void; onDone: () => void }
+export interface ActionDialogProps { readonly op: Operation; readonly initial?: Row; readonly onClose: () => void; readonly onDone: () => void }
 /** Pesan sukses: pilihan kabar sekolah (N2) memakai kalimat sebab-akibat yang sama dengan kartu Notifikasi. */
 function successText(op: Operation, data: unknown): string {
   if (op.id === "updateSchoolAdminNotificationPreferences") {
@@ -71,37 +74,99 @@ function successText(op: Operation, data: unknown): string {
   return op.method === "GET" ? "Data berhasil dimuat." : "Perubahan berhasil disimpan.";
 }
 
-export function ActionDialog({ op, initial = {}, onClose, onDone }: DialogProps) {
+const DEMO_FORM_NOTICE = "Mode demo digunakan untuk menjelajahi formulir. Keluar dari demo dan masuk dengan akun untuk menyimpan data.";
+const DEMO_DIRECT_NOTICE = "Mode demo hanya untuk melihat-lihat, jadi tidak ada yang disimpan.";
+
+/** Aksi ringan (IMMEDIATE_ACTIONS) dijalankan tanpa dialog: tombol sibuk, sukses = toast sebab-akibat, galat = toast pesan server. */
+export function useRunDirect(onDone: () => void): { running: string | null; run: (op: Operation, initial?: Row) => Promise<void> } {
+  const { schoolId, demo, toast } = useHub();
+  const [running, setRunning] = useState<string | null>(null);
+  const run = async (op: Operation, initial: Row = {}) => {
+    if (demo) { toast(DEMO_DIRECT_NOTICE); return; }
+    setRunning(op.id);
+    try {
+      await api(scoped(buildPath(op, { ...defaults(parameterSchema(op)), ...initial }), schoolId), { method: op.method });
+      toast(IMMEDIATE_SUCCESS[op.id] ?? "Perubahan berhasil disimpan.");
+      if (affectsUnreadBadge(op.id)) unreadBadge.refresh();
+      onDone();
+    } catch (e) { toast(e instanceof Error ? e.message : "Permintaan gagal."); }
+    finally { setRunning(null); }
+  };
+  return { running, run };
+}
+
+/** Dialog formulir generik (katalog API): isi tampil sebagai Fields; hasil berisi rahasia/GET tetap terlihat, selain itu ditutup + toast. */
+export function ActionDialog({ op, initial = {}, onClose, onDone }: ActionDialogProps) {
   const { schoolId, demo, toast, reloadMe } = useHub();
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [values, setValues] = useState<Row>(() => defaults(op.body ?? {}, initial));
-  const [params, setParams] = useState<Row>(() => ({ ...defaults(parameterSchema(op)), ...initial }));
+  const [initialValues] = useState<Row>(() => defaults(op.body ?? {}, initial));
+  const [initialParams] = useState<Row>(() => ({ ...defaults(parameterSchema(op)), ...initial }));
+  const [values, setValues] = useState<Row>(initialValues);
+  const [params, setParams] = useState<Row>(initialParams);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<unknown>(undefined);
   const [errorDetails, setErrorDetails] = useState<unknown>(undefined);
-  const danger = isDangerAction(op);
-  useEffect(() => { dialog.current?.showModal(); const element = dialog.current; return () => element?.close(); }, []);
+  const guard = useDiscardGuard(isDirty(initialValues, values) || isDirty(initialParams, params), onClose);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setErrorDetails(undefined);
-    if (demo) { setError("Mode demo digunakan untuk menjelajahi formulir. Keluar dari demo dan masuk dengan akun untuk menyimpan data."); return; }
+    if (demo) { setError(DEMO_FORM_NOTICE); return; }
     setBusy(true);
     try {
       const response = await api(scoped(buildPath(op, params), schoolId), { method: op.method, body: makeBody(values, op) });
-      setResult(response.data ?? { message: "Perubahan berhasil disimpan." });
       onDone(); toast(successText(op, response.data));
       if (affectsUnreadBadge(op.id)) unreadBadge.refresh(); // N1: badge langsung turun, tanpa menunggu 30 detik
       if (op.path === "/auth/change-password" || op.path === "/me/totp/confirm") await reloadMe();
       if (op.path === "/auth/logout-all") window.dispatchEvent(new Event("studenthub:expired"));
+      if (keepsResultView(op, response.data)) setResult(response.data ?? { message: "Perubahan berhasil disimpan." });
+      else onClose();
     } catch (e) { setError(e instanceof Error ? e.message : "Permintaan gagal."); if (e && typeof e === "object" && "details" in e) setErrorDetails(e.details); }
     finally { setBusy(false); }
   }
   const editableParams = parameterSchema({ ...op, parameters: op.parameters.filter(p => !(p.in === "path" && initial[p.name])) });
-  return <dialog ref={dialog} className="action-dialog" onCancel={e => { if (!isOwnDialogCancel(e)) return; e.preventDefault(); if (!busy) onClose(); }}><div className="dialog-heading"><div><span className="eyebrow">{op.method === "GET" ? "LIHAT INFORMASI" : "KELOLA DATA"}</span><h2>{actionLabel(op)}</h2></div><button className="icon-button" aria-label="Tutup dialog" disabled={busy} onClick={onClose}><Icon name="close" /></button></div>
-    {result !== undefined ? <><div className="dialog-body"><div className="success-message"><Icon name="check" size={19} />{op.method === "GET" ? "Informasi berhasil dimuat." : "Berhasil. Perubahanmu sudah tersimpan."}</div><Details value={result} /></div><div className="dialog-footer"><button className="button secondary" onClick={() => window.print()}><Icon name="download" size={15} />Cetak / PDF</button><button className="button primary" onClick={onClose}>Selesai</button></div></> : <form onSubmit={submit}><div className="dialog-body">{demo && <div className="info-message">Kamu sedang melihat formulir demo. Masuk dengan akun untuk menyimpan data.</div>}{op.id === "importSchoolStudents" && <div className="info-message">Mulai dengan pratinjau untuk memeriksa berkas. Setelah hasilnya sesuai, nonaktifkan pratinjau untuk menyimpan.</div>}{op.id === "setupMyTotp" && <p>Siapkan aplikasi autentikator. Kunci rahasia akan ditampilkan satu kali; tambahkan kunci ke aplikasi, lalu gunakan tindakan “Konfirmasi pendaftaran TOTP” untuk memasukkan kodenya.</p>}
-      <Fields schema={editableParams} value={params} onChange={setParams} />{op.body && <Fields schema={op.body} value={values} onChange={setValues} />}
-      {!op.body && Object.keys(editableParams.properties ?? {}).length === 0 && <><p>Jalankan tindakan <strong>{actionLabel(op).toLowerCase()}</strong>{initial.name ? ` untuk ${String(initial.name)}` : ""}?</p>{ACTION_LABELS[op.id]?.hint && <p className="field-hint">{ACTION_LABELS[op.id]?.hint}</p>}</>}
-      {danger && <label className="check-field danger-confirm"><input type="checkbox" required /><span>Saya memahami dampaknya dan ingin melanjutkan tindakan ini.</span></label>}
-      {error && <div className="error-message" role="alert">{error}</div>}{errorDetails !== undefined && <Details value={errorDetails} />}</div><div className="dialog-footer"><button type="button" className="button secondary" disabled={busy} onClick={onClose}>Batal</button><button className={`button ${danger ? "danger" : "primary"}`} disabled={busy}>{busy ? "Memproses…" : op.method === "GET" ? "Tampilkan" : "Simpan & lanjutkan"}<Icon name="arrow" size={16} /></button></div></form>}
-  </dialog>;
+  return <Dialog title={actionLabel(op)} eyebrow={op.method === "GET" ? "LIHAT INFORMASI" : "KELOLA DATA"} closeLabel="Tutup dialog" busy={busy} onClose={result === undefined ? guard.request : onClose}>
+    {result !== undefined ? <ResultView op={op} result={result} onClose={onClose} /> : <form onSubmit={submit}>
+      <DialogBody>
+        <ActionFields op={op} initial={initial} demo={demo} editableParams={editableParams} params={params} values={values} onParams={setParams} onValues={setValues} />
+        {error && <div className="error-message" role="alert">{error}</div>}{errorDetails !== undefined && <Details value={errorDetails} />}
+        {guard.notice}
+      </DialogBody>
+      <ActionFooter op={op} busy={busy} hasFields={Boolean(op.body) || Object.keys(editableParams.properties ?? {}).length > 0} onCancel={guard.request} />
+    </form>}
+  </Dialog>;
+}
+
+function ResultView({ op, result, onClose }: { op: Operation; result: unknown; onClose: () => void }) {
+  return <>
+    <DialogBody><div className="success-message"><Icon name="check" size={19} />{op.method === "GET" ? "Informasi berhasil dimuat." : "Berhasil. Perubahanmu sudah tersimpan."}</div><Details value={result} /></DialogBody>
+    <DialogFooter>
+      <Button icon="download" onClick={() => window.print()}>Cetak / PDF</Button>
+      <Button variant="primary" data-autofocus onClick={onClose}>Selesai</Button>
+    </DialogFooter>
+  </>;
+}
+
+interface ActionFieldsProps { op: Operation; initial: Row; demo: boolean; editableParams: Schema; params: Row; values: Row; onParams: (value: Row) => void; onValues: (value: Row) => void }
+
+function ActionFields({ op, initial, demo, editableParams, params, values, onParams, onValues }: ActionFieldsProps) {
+  const noFields = !op.body && Object.keys(editableParams.properties ?? {}).length === 0;
+  return <>
+    {demo && <div className="info-message">Kamu sedang melihat formulir demo. Masuk dengan akun untuk menyimpan data.</div>}
+    {op.id === "importSchoolStudents" && <div className="info-message">Mulai dengan pratinjau untuk memeriksa berkas. Setelah hasilnya sesuai, nonaktifkan pratinjau untuk menyimpan.</div>}
+    {op.id === "setupMyTotp" && <p>Siapkan aplikasi autentikator. Kunci rahasia akan ditampilkan satu kali; tambahkan kunci ke aplikasi, lalu gunakan tindakan “Konfirmasi pendaftaran TOTP” untuk memasukkan kodenya.</p>}
+    <Fields schema={editableParams} value={params} onChange={onParams} />{op.body && <Fields schema={op.body} value={values} onChange={onValues} />}
+    {noFields && <><p>Jalankan tindakan <strong>{actionLabel(op).toLowerCase()}</strong>{initial.name ? ` untuk ${String(initial.name)}` : ""}?</p>{ACTION_LABELS[op.id]?.hint && <p className="field-hint">{ACTION_LABELS[op.id]?.hint}</p>}</>}
+    {isDangerAction(op) && <div className="danger-confirm"><Checkbox required label="Saya memahami dampaknya dan ingin melanjutkan tindakan ini." /></div>}
+  </>;
+}
+
+function ActionFooter({ op, busy, hasFields, onCancel }: { op: Operation; busy: boolean; hasFields: boolean; onCancel: () => void }) {
+  const danger = isDangerAction(op);
+  // Tanpa isian: fokus awal di tombol aman (Batal untuk aksi bahaya, tombol utama untuk konfirmasi biasa).
+  const focusCancel = !hasFields && danger;
+  const focusSubmit = !hasFields && !danger;
+  const label = danger ? actionLabel(op) : op.method === "GET" ? "Tampilkan" : "Simpan & lanjutkan";
+  return <DialogFooter>
+    <Button disabled={busy} onClick={onCancel} data-autofocus={focusCancel || undefined}>Batal</Button>
+    <Button type="submit" variant={danger ? "danger" : "primary"} busy={busy} iconEnd="arrow" data-autofocus={focusSubmit || undefined}>{label}</Button>
+  </DialogFooter>;
 }
