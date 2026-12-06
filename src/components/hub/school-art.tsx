@@ -1,8 +1,8 @@
 /**
- * Ilustrasi gedung sekolah beranimasi untuk halaman masuk (permintaan pemilik 2026-10-07): menara jam,
+ * Ilustrasi gedung sekolah untuk halaman masuk (permintaan pemilik 2026-10-07; kini diam demi PageSpeed): menara jam,
  * serambi berpilar, dua sayap gedung, halaman berumput. SVG sebaris (tanpa unduhan gambar, ramah
- * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS dan gerakannya diatur
- * src/styles/pages/login.css (mati sendiri bila prefers-reduced-motion). Gerak dibatasi: awan, bendera, jendela menyala.
+ * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS (src/styles/pages/login.css). Tanpa animasi: gerak elemen SVG
+ * dilukis ulang tiap bingkai (TBT /hub di HP 1,3 dtk -> 0,14 dtk setelah dimatikan).
  *
  * Gedung selalu utuh ("meet", rata bawah); rumput & jalan dilukis jauh melewati viewBox ke kiri-kanan
  * sehingga halaman tetap memenuhi lebar panel apa pun (kelebihannya dipotong panel cerita).
@@ -60,7 +60,7 @@ function Wing({ side, x }: { side: "l" | "r"; x: number }) {
     <rect className="sh-trim" x={x} y="246" width="220" height="3" />
     {[0, 1].map(row => WING_COLUMNS.map(col => {
       const key = `${side}-${row}-${col}`;
-      return <use key={key} href="#sh-win" className={LIT.has(key) ? "sh-window sh-lit" : "sh-window"} x={x + 12 + col * 26} y={row === 0 ? 214 : 260} style={LIT.has(key) ? { animationDelay: `${(col % 4) * 1.3}s` } : undefined} />;
+      return <use key={key} href="#sh-win" className={LIT.has(key) ? "sh-window sh-lit" : "sh-window"} x={x + 12 + col * 26} y={row === 0 ? 214 : 260} />;
     }))}
   </g>;
 }

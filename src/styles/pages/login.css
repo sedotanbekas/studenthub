@@ -26,19 +26,20 @@
   .login-notice small { display: block; margin-top: 2px; font-weight: var(--weight-semibold); }
 
   /* Ilustrasi gedung sekolah (school-art.tsx); warna ikut tema. Hanya transform/opacity/fill yang bergerak. */
-  .sh-art { --sh-wall: color-mix(in srgb, var(--primary) 13%, var(--n-0)); --sh-wall-2: color-mix(in srgb, var(--primary) 20%, var(--n-0)); --sh-tower: color-mix(in srgb, var(--primary) 30%, var(--n-0)); --sh-edge: color-mix(in srgb, var(--primary) 22%, var(--n-0)); --sh-window: color-mix(in srgb, var(--banner) 82%, var(--n-950)); display: block; overflow: visible; animation: sh-rise 0.9s var(--ease-out) both; }
+  .sh-art { --sh-wall: color-mix(in srgb, var(--primary) 13%, var(--n-0)); --sh-wall-2: color-mix(in srgb, var(--primary) 20%, var(--n-0)); --sh-tower: color-mix(in srgb, var(--primary) 30%, var(--n-0)); --sh-edge: color-mix(in srgb, var(--primary) 22%, var(--n-0)); --sh-window: color-mix(in srgb, var(--banner) 82%, var(--n-950)); display: block; overflow: visible; }
   .sh-stop-roof-a { stop-color: var(--brand-hub); } .sh-stop-roof-b { stop-color: var(--primary); }
   .sh-stop-lawn-a { stop-color: color-mix(in srgb, var(--secondary) 28%, var(--art-lawn-top)); } .sh-stop-lawn-b { stop-color: color-mix(in srgb, var(--secondary) 45%, var(--art-lawn-bottom)); }
   .sh-roof { fill: url(#sh-roof); }
   .sh-trim, .sh-clock, .sh-pole { fill: var(--n-0); }
   .sh-trim { stroke: var(--sh-edge); }
   .sh-wall, .sh-wall-2, .sh-tower { stroke: var(--sh-edge); }
-  .sh-shadow { fill: var(--banner); opacity: 0.16; filter: blur(7px); }
+  .sh-shadow { fill: var(--banner); opacity: 0.12; }
   .sh-grass { fill: color-mix(in srgb, var(--secondary) 70%, var(--art-grass)); }
   .sh-wall { fill: var(--sh-wall); } .sh-wall-2 { fill: var(--sh-wall-2); } .sh-tower { fill: var(--sh-tower); }
   .sh-tower-shade { fill: color-mix(in srgb, var(--primary) 40%, var(--n-0)); }
   .sh-pediment { fill: color-mix(in srgb, var(--primary) 10%, var(--n-0)); }
   .sh-window { fill: var(--sh-window); stroke: var(--n-0); stroke-width: 2; }
+  .sh-lit { fill: var(--art-lit); }
   .sh-door { fill: var(--sh-window); }
   .sh-door-glow, .sh-flag { fill: var(--animation); } .sh-door-glow { opacity: 0.18; }
   .sh-step { fill: var(--art-step); } .sh-step-2 { fill: var(--art-step-2); }
@@ -49,16 +50,6 @@
   .sh-pole { stroke: var(--n-0); stroke-width: 2; }
   .sh-sun { fill: color-mix(in srgb, var(--animation) 55%, var(--n-0)); opacity: 0.3; }
   .sh-cloud { fill: var(--n-0); opacity: 0.85; }
-  .sh-cloud-a { animation: sh-drift 28s ease-in-out infinite alternate; }
-  .sh-cloud-b { animation: sh-drift 22s ease-in-out -6s infinite alternate-reverse; }
-  .sh-cloud-c { animation: sh-drift 30s ease-in-out -12s infinite alternate; }
-  .sh-flag { transform-box: fill-box; transform-origin: 0 50%; animation: sh-wave 1.4s ease-in-out infinite alternate; }
-  .sh-lit { animation: sh-light 5.2s ease-in-out infinite; }
-  @keyframes sh-rise { from { opacity: 0; transform: translateY(18px); } }
-  @keyframes sh-drift { from { transform: translateX(-24px); } to { transform: translateX(36px); } }
-  @keyframes sh-wave { to { transform: skewY(-8deg) scaleX(0.86); } }
-  @keyframes sh-light { 0%, 40%, 100% { fill: var(--sh-window); } 55%, 85% { fill: var(--art-lit); } }
-  @media (prefers-reduced-motion: reduce) { .sh-art, .sh-art * { animation: none; } }
 
   @media (min-width: 761px) { .login-story { position: sticky; top: 0; align-self: start; height: 100dvh; } }
   @media (max-width: 760px) {
