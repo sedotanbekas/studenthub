@@ -2,6 +2,8 @@
 import { picksSchool } from "@/lib/frontend/modules";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { display, number } from "@/lib/frontend/format";
+import { IconButton } from "@/components/ui/icon-button";
+import { EmptyState, ErrorState, Skeleton } from "@/components/ui/state";
 import { useHub } from "../context";
 import { Icon } from "../icon";
 import { MonitorFilters, type MonitorFilterValue } from "./monitor-filters";
@@ -34,10 +36,10 @@ export function MonitorView({ filter, onFilter }: MonitorViewProps) {
   const className = classes.find(c => c.id === filter.classId)?.name ?? null;
   const { data, loading, error } = useMonitorMap({ date: filter.date, classId: filter.classId, className }, version, !needsSchool);
   const today = useMemo(() => todayLocal(new Date(), me.school?.timezone), [me.school?.timezone]);
-  if (needsSchool) return <Empty icon="school" title="Pilih sekolah untuk memulai" text="Gunakan pemilih sekolah di atas untuk membuka peta kehadiran sekolah." />;
+  if (needsSchool) return <div className="panel"><EmptyState icon="school" title="Pilih sekolah untuk memulai" text="Gunakan pemilih sekolah di atas untuk membuka peta kehadiran sekolah." /></div>;
   return <div className="monitor-view">
     <MonitorFilters value={filter} onChange={onFilter} classes={classes} counts={data?.counts ?? null} maxDate={today} />
-    {error && !data ? <div className="panel"><div className="empty-state"><span className="empty-icon"><Icon name="refresh" size={28} /></span><h3>Data kehadiran belum berhasil dimuat</h3><p role="alert">{error}</p><button className="button secondary" onClick={() => setVersion(v => v + 1)}>Coba lagi</button></div></div>
+    {error && !data ? <div className="panel"><ErrorState size="page" title="Data kehadiran belum berhasil dimuat" message={error} onRetry={() => setVersion(v => v + 1)} /></div>
       : data ? <MonitorContent data={data} filter={filter} loading={loading} onChanged={() => setVersion(v => v + 1)} />
       : <MonitorSkeleton />}
   </div>;
@@ -67,7 +69,7 @@ function MonitorContent({ data, filter, loading, onChanged }: { data: MonitorDat
         <div className="monitor-panel-head">
           <div><h2 id="monitor-map-title">Peta lokasi absen</h2><small>{display(data.date)} · {number(shown.points.length)} titik ditampilkan</small></div>
           {loading && <span className="monitor-loading" role="status"><span className="loader" aria-hidden="true" />Memperbarui…</span>}
-          <button type="button" className="icon-button" aria-label="Tampilkan seluruh area sekolah" title="Tampilkan seluruh area sekolah" onClick={() => mapHandle.current?.fitAll()}><Icon name="location" size={19} /></button>
+          <IconButton label="Tampilkan seluruh area sekolah" icon="location" onClick={() => mapHandle.current?.fitAll()} />
         </div>
         <div className="monitor-map-box" ref={mapBox} role="region" aria-label="Peta lokasi absen siswa">
           <MonitorMap school={data.school} points={shown.points} onSelect={setSelectedId} onDetail={openDetail} handle={mapHandle} />
@@ -89,11 +91,7 @@ function Notices({ data }: { data: MonitorData }) {
 
 function MonitorSkeleton() {
   return <div className="monitor-layout" role="status" aria-label="Memuat peta kehadiran">
-    <div className="panel monitor-map-panel"><div className="skeleton monitor-skeleton-map" /><div className="skeleton" /></div>
-    <div className="panel monitor-list-panel">{[1, 2, 3, 4, 5, 6].map(i => <div className="skeleton monitor-skeleton-row" key={i} />)}</div>
+    <div className="panel monitor-map-panel"><div className="skeleton monitor-skeleton-map" /></div>
+    <div className="panel monitor-list-panel"><Skeleton lines={6} /></div>
   </div>;
-}
-
-function Empty({ icon, title, text }: { icon: string; title: string; text: string }) {
-  return <div className="panel"><div className="empty-state"><span className="empty-icon"><Icon name={icon} size={30} /></span><h3>{title}</h3><p>{text}</p></div></div>;
 }

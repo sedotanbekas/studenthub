@@ -1,10 +1,12 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { lateReasonAdminView } from "@/lib/attendance/late-reason-rules";
 import type { RecordDetailDto } from "@/lib/attendance/monitor-schemas";
 import { display, initials } from "@/lib/frontend/format";
-import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
 import { useHub } from "../context";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
+import { ErrorState, Skeleton } from "@/components/ui/state";
 import { Icon } from "../icon";
 import { AnomalyReviewPanel } from "./anomaly-review-panel";
 import { AttPill } from "./att-pill";
@@ -30,23 +32,17 @@ interface DetailDialogProps {
 }
 
 export function RecordDetailDialog({ target, date, onClose, onReviewed, onCorrect }: DetailDialogProps) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const [retry, setRetry] = useState(0);
   const { data, error } = useRecordDetail(target.id, date, retry);
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    return () => element?.close();
-  }, []);
-  return <dialog ref={dialog} className="action-dialog detail-dialog monitor-detail" aria-labelledby="monitor-detail-title" onCancel={e => { if (!isOwnDialogCancel(e)) return; e.preventDefault(); onClose(); }}>
-    <div className="dialog-heading"><div><span className="eyebrow">Detail kehadiran</span><h2 id="monitor-detail-title">{target.name}</h2>{data && <small className="muted">{[data.className ?? "Tanpa kelas", `NIS ${data.student.nis}`, display(data.date)].join(" · ")}</small>}</div><button className="icon-button" aria-label="Tutup detail" onClick={onClose}><Icon name="close" /></button></div>
-    <div className="dialog-body">
-      {error ? <div className="error-message" role="alert">{error}<button className="text-button" onClick={() => setRetry(v => v + 1)}>Coba lagi</button></div>
+  return <Dialog variant="sheet" className="detail-dialog monitor-detail" eyebrow="Detail kehadiran" title={target.name} closeLabel="Tutup detail" onClose={onClose}>
+    <DialogBody>
+      {data && <p className="monitor-detail-sub">{[data.className ?? "Tanpa kelas", `NIS ${data.student.nis}`, display(data.date)].join(" · ")}</p>}
+      {error ? <ErrorState message={error} onRetry={() => setRetry(v => v + 1)} />
         : data ? <DetailBody data={data} review={<AnomalyReviewPanel data={data} onReviewed={() => { setRetry(v => v + 1); onReviewed?.(); }} onCorrect={() => onCorrect?.(data)} />} />
-        : <div role="status" aria-label="Memuat detail">{[1, 2, 3, 4].map(i => <div className="skeleton" key={i} />)}</div>}
-    </div>
-    <div className="dialog-footer"><button className="button primary small-button" onClick={onClose}>Selesai</button></div>
-  </dialog>;
+        : <Skeleton label="Memuat detail" lines={4} />}
+    </DialogBody>
+    <DialogFooter><Button variant="primary" onClick={onClose}>Selesai</Button></DialogFooter>
+  </Dialog>;
 }
 
 function DetailBody({ data, review }: { data: RecordDetailDto; review: ReactNode }) {

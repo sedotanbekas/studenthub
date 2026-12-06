@@ -1,0 +1,18 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer tokens {
+  :root {
+    /* Peta pemantauan kehadiran: warna khusus pin/klaster (di atas peta, bukan permukaan antarmuka). */
+    --monitor-map-height: clamp(420px, 62vh, 620px);
+    --monitor-map-bg: #e6ecf3;
+    --monitor-pin-edge: var(--n-0);
+    --monitor-pin-ink: var(--n-0);
+    --monitor-pin-shadow: 0 2px 6px rgb(15 23 42 / 0.35), 0 0 0 1px rgb(15 23 42 / 0.12);
+    --monitor-pin-halo: rgb(255 255 255 / 0.85);
+    --monitor-pin-lift: 0 6px 14px rgb(15 23 42 / 0.35);
+    --monitor-cluster-shadow: 0 6px 16px -4px rgb(15 23 42 / 0.45);
+    --monitor-cluster-inset: inset 0 0 0 1px rgb(15 23 42 / 0.08);
+    --monitor-school-shadow: 0 3px 10px rgb(15 23 42 / 0.35);
+    --monitor-leg: rgb(15 23 42 / 0.55);
+    --monitor-attribution: rgb(255 255 255 / 0.8);
+  }
+}

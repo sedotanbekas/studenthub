@@ -1,11 +1,12 @@
 "use client";
-import "@/styles/legacy/monitor.css";
+import "@/styles/tokens/domain-monitor.css";
+import "@/styles/pages/monitor.css";
 import "@/styles/legacy/review.css";
-import "@/styles/legacy/student.css";
-import { useCallback, useState, type KeyboardEvent } from "react";
+import { useCallback, useState } from "react";
 import type { Module } from "@/lib/frontend/types";
 import { useHub } from "../context";
-import { Icon } from "../icon";
+import { PageHeader } from "@/components/ui/page-header";
+import { Tabs, type TabOption } from "@/components/ui/tabs";
 import { Workspace } from "../workspace";
 import type { MonitorFilterValue } from "./monitor-filters";
 import { attendanceTargetOf, todayLocal } from "./monitor-rules";
@@ -21,7 +22,7 @@ import { useUrlDateIntent } from "../use-url-intent";
  */
 
 type Tab = "map" | "recap" | "data";
-const TABS: readonly (readonly [Tab, string, string, string])[] = [["map", "Peta & daftar", "Peta", "location"], ["recap", "Rekap bulanan", "Rekap", "calendar"], ["data", "Data lengkap", "Data", "report"]];
+const TAB_OPTIONS: readonly TabOption<Tab>[] = [{ value: "map", label: "Peta & daftar" }, { value: "recap", label: "Rekap bulanan" }, { value: "data", label: "Data lengkap" }];
 
 export function AttendanceMonitorPage({ module }: { module: Module }) {
   const { me, schoolId } = useHub();
@@ -37,8 +38,8 @@ export function AttendanceMonitorPage({ module }: { module: Module }) {
   }, [timezone]);
   useUrlDateIntent("tanggal", openDate);
   return <div className="workspace-page monitor-page">
-    <div className="page-heading"><div><h1>{module.title}</h1><p>{module.description}</p></div></div>
-    <MonitorTabs tab={tab} onChange={setTab} />
+    <PageHeader title={module.title} description={module.description} />
+    <Tabs label="Tampilan kehadiran" options={TAB_OPTIONS} value={tab} onChange={setTab} idPrefix="monitor-tab" panelId={`monitor-panel-${tab}`} />
     <div role="tabpanel" id={`monitor-panel-${tab}`} aria-labelledby={`monitor-tab-${tab}`} className="monitor-tabpanel">
       {tab === "map" ? <MonitorView filter={filter} onFilter={setFilter} />
         // Ganti sekolah (super admin) -> pasang ulang agar kelas sekolah lama tidak pernah dikirim ke sekolah baru.
@@ -49,22 +50,5 @@ export function AttendanceMonitorPage({ module }: { module: Module }) {
         return target && <RecordHost target={target} date={target.date ?? todayLocal(new Date(), me.school?.timezone)} onClose={onClose} onChanged={onChanged} />;
       }} />}
     </div>
-  </div>;
-}
-
-function MonitorTabs({ tab, onChange }: { tab: Tab; onChange: (tab: Tab) => void }) {
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const index = TABS.findIndex(([key]) => key === tab);
-    const next = event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : (index + (event.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
-    const target = TABS[next]?.[0] ?? "map";
-    onChange(target);
-    document.getElementById(`monitor-tab-${target}`)?.focus();
-  };
-  return <div className="monitor-tabs" role="tablist" aria-label="Tampilan kehadiran" onKeyDown={onKeyDown}>
-    {TABS.map(([key, label, short, icon]) => <button key={key} type="button" role="tab" id={`monitor-tab-${key}`} className="monitor-tab" aria-label={label} aria-selected={tab === key} aria-controls={tab === key ? `monitor-panel-${key}` : undefined} tabIndex={tab === key ? 0 : -1} onClick={() => onChange(key)}>
-      <Icon name={icon} size={17} /><span className="tab-long">{label}</span><span className="tab-short" aria-hidden="true">{short}</span>
-    </button>)}
   </div>;
 }
