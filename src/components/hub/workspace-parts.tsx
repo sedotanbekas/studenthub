@@ -5,6 +5,7 @@ import "@/styles/patterns/data-table.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { ActiveFilters, FilterChips, type ActiveFilter } from "@/components/ui/filter-chips";
+import { quickChipOptions } from "./workspace-view-rules";
 import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/field";
 import { Tabs } from "@/components/ui/tabs";
@@ -159,6 +160,7 @@ export function ViewToolbar({ view, query, loading, canFilter, filterOpen, onQue
 interface FilterBarProps {
   readonly quick: QuickFilter | null;
   readonly quickValue: string;
+  readonly baselineValue: unknown;
   readonly active: readonly ActiveFilter[];
   readonly onQuick: (value: string) => void;
   readonly onRemove: (key: string) => void;
@@ -166,9 +168,9 @@ interface FilterBarProps {
 }
 
 /** Status ber-enum kecil sebagai chip di atas tabel + filter aktif sebagai chip yang bisa dihapus. */
-export function FilterBar({ quick, quickValue, active, onQuick, onRemove, onClear }: FilterBarProps) {
+export function FilterBar({ quick, quickValue, baselineValue, active, onQuick, onRemove, onClear }: FilterBarProps) {
   if (!quick && active.length === 0) return null;
-  const options = quick ? [{ value: "", label: "Semua" }, ...quick.options] : [];
+  const options = quick ? quickChipOptions(quick, baselineValue) : [];
   return <div className="filter-bar">
     {quick && <FilterChips label={label(quick.param)} options={options} value={quickValue} onChange={onQuick} />}
     <ActiveFilters filters={active} onRemove={onRemove} onClear={onClear} />

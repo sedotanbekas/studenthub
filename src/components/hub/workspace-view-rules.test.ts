@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { Operation } from "@/lib/frontend/types";
-import { activeFilters, cleanFilterPatch, partitionRowActions, rowTitle, stepProgress } from "./workspace-view-rules";
+import { activeFilters, cleanFilterPatch, partitionRowActions, quickChipOptions, rowTitle, stepProgress } from "./workspace-view-rules";
 
 const op = (id: string, method: string, path: string, params: Operation["parameters"] = []): Operation => ({ id, method, path, title: id, action: "", parameters: params, multipart: false });
 const query = (name: string, schema: Operation["parameters"][number]["schema"] = {}) => ({ name, in: "query", schema });
@@ -63,4 +63,36 @@ test("kemajuan langkah wizard: 'Langkah n dari N · nama' dan persen bilah", () 
   assert.deepEqual(stepProgress(steps, 3), { text: "Langkah 4 dari 4 · Selesai", percent: 100 });
   assert.deepEqual(stepProgress(steps, 9), { text: "Langkah 4 dari 4 · Selesai", percent: 100 });
   assert.deepEqual(stepProgress([], 0), { text: "", percent: 0 });
+});
+
+const opt = (value: string, label = value) => ({ value, label });
+const quickOf = (...values: string[]) => ({ param: "status", options: values.map(v => opt(v, v === "ALL" || v.startsWith("ALL_") ? "Semua" : v)) });
+
+test("chip pintas: tanpa bawaan & tanpa ALL (pengajuan izin sendiri) -> 'Semua' kosong di depan", () => {
+  const chips = quickChipOptions(quickOf("PENDING", "APPROVED", "REJECTED"), "");
+  assert.deepEqual(chips[0], { value: "", label: "Semua" });
+  assert.equal(chips.length, 4);
+});
+
+test("chip pintas: bawaan PENDING + nilai ALL (izin sekolah) -> tanpa '' dan ALL paling depan, label unik", () => {
+  const chips = quickChipOptions(quickOf("PENDING", "APPROVED", "ALL"), "PENDING");
+  assert.equal(chips.some(c => c.value === ""), false);
+  assert.equal(chips[0]!.value, "ALL");
+  assert.equal(new Set(chips.map(c => c.label)).size, chips.length);
+  assert.equal(chips.filter(c => c.label === "Semua").length, 1);
+});
+
+test("chip pintas: bawaan PENDING tanpa ALL (isi saldo) -> tanpa ''", () => {
+  const chips = quickOf("PENDING", "APPROVED", "REJECTED");
+  assert.equal(quickChipOptions(chips, "PENDING").some(c => c.value === ""), false);
+});
+
+test("chip pintas: bawaan UNREVIEWED + ALL_ANOMALIES -> tanpa '' dan ALL_ANOMALIES paling depan", () => {
+  const chips = quickChipOptions(quickOf("UNREVIEWED", "REVIEWED", "ALL_ANOMALIES"), "UNREVIEWED");
+  assert.equal(chips.some(c => c.value === ""), false);
+  assert.equal(chips[0]!.value, "ALL_ANOMALIES");
+});
+
+test("chip pintas: ALL tanpa bawaan -> tanpa '' (tidak ada chip 'Semua' ganda)", () => {
+  assert.equal(quickChipOptions(quickOf("PENDING", "ALL"), "").some(c => c.value === ""), false);
 });
