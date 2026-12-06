@@ -41,6 +41,8 @@ test("403 CHECKIN_MOBILE_ONLY: arahan 'Absen lewat HP' tampil", async ({ page })
 });
 
 test("demo Citra terlambat tanpa alasan: tombol 'Isi alasan' di beranda membuka formulir lewat ?alasan=1", async ({ page }) => {
+  // Jendela isi alasan bergantung jam: kunci ke Senin 08:00 WIB agar tes sama di jam berapa pun.
+  await page.clock.setFixedTime(new Date("2026-12-07T01:00:00Z"));
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Citra" }).click();
   await page.getByRole("link", { name: "Isi alasan" }).click();
