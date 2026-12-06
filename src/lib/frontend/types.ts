@@ -1,7 +1,7 @@
 import type { MeSchoolIdentityDto } from "@/lib/schools/identity-schemas";
 import type { SchoolThemeDto } from "@/lib/schools/theme-schemas";
 import type { ImpersonationView } from "./impersonation-view";
-/** Tema sekolah seperti dikirim API (SchoolTheme) — tipe dari kontrak backend. */
+/** Warna sekolah seperti dikirim API (SchoolTheme) — tipe dari kontrak backend. */
 export type { MeSchoolIdentityDto, SchoolThemeDto };
 export type Row = Record<string, unknown>;
 export type Role = "SCHOOL_ADMIN" | "SUPER_ADMIN" | "SPONSOR" | "STUDENT" | "REGION_ADMIN";

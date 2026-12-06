@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 import { appTitle, DEFAULT_APP_NAME, splitBrandName } from "@/lib/app-settings/rules";
 
 /**
- * Identitas aplikasi (nama & logo dari menu Pengaturan aplikasi). Nilai awal dibaca server di app/hub/layout.tsx
+ * Identitas aplikasi (nama & logo dari menu Pengaturan aplikasi). Nilai awal dibaca server di app/(shell)/layout.tsx
  * sehingga logo & nama benar sejak HTML pertama (tanpa kedip); halaman Pengaturan aplikasi memperbaruinya
  * langsung setelah disimpan (sidebar, topbar, dan judul tab ikut berganti tanpa muat ulang).
  */

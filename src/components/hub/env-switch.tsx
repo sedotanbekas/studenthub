@@ -9,7 +9,7 @@ import { leaveEnvironment } from "./use-session";
  * Jalan antarlingkungan (aturan: envSwitchMode di src/lib/frontend/app-env.ts). Produksi bersih untuk klien:
  * hanya super admin yang melihat tautan ke staging. Staging selalu punya tombol "Kembali ke Produksi" yang
  * sekaligus MENGAKHIRI sesi staging (demo maupun akun). Akun, sesi, dan data tiap lingkungan terpisah.
- * `env` dihitung server dari header Host (app/hub/layout.tsx) agar HTML awal sudah memuatnya (tanpa geser tata letak).
+ * `env` dihitung server dari header Host (app/(shell)/layout.tsx) agar HTML awal sudah memuatnya (tanpa geser tata letak).
  */
 export function EnvSwitch({ env, role = null, className = "" }: { env: AppEnv | null; role?: Role | null; className?: string }) {
   const mode = envSwitchMode(env, role);

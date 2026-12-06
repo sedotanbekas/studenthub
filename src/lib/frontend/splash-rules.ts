@@ -8,7 +8,7 @@ import { scrollKey } from "./scroll-memory-rules";
  * - menekan Masuk / Coba demo (1 tirai dari tombol -> 2 logo -> 3 masker logo menyingkap beranda);
  * - keluar = kebalikannya (3 masker menutup jadi logo -> 2 logo -> 1 tirai menyusut ke tombol Masuk).
  * Pelaksana DOM: src/components/hub/splash.ts. Keputusan saat halaman dimuat dijalankan SEBELUM
- * lukisan pertama oleh skrip boot (splashBootScript) di app/hub/layout.tsx, agar halaman tidak sempat
+ * lukisan pertama oleh skrip boot (splashBootScript) di app/(shell)/layout.tsx, agar halaman tidak sempat
  * berkedip tampil sebelum splash menutupinya.
  */
 export const PRESENCE_KEY = "studenthub_presence";
