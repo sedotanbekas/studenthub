@@ -1,6 +1,6 @@
 "use client";
 import "@/styles/pages/spp.css";
-import "@/styles/legacy/sponsor.css";
+import "@/styles/patterns/insights.css";
 import { useState } from "react";
 import type { Module } from "@/lib/frontend/types";
 import { drillDown, INITIAL_FILTER, scopeOptions, type ChildLevel, type SppFilter } from "@/lib/frontend/spp-analytics-rules";

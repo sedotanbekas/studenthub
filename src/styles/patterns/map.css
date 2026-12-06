@@ -1,0 +1,12 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  /* Kanvas peta Leaflet + legenda: attendance-map.tsx, check-in-flow.tsx, wizards/location-picker.tsx. */
+  .attendance-map { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .map-canvas { height: min(46vh, 420px); min-height: 260px; border-radius: var(--radius-lg); border: var(--border-w) solid var(--border-2); overflow: hidden; background: var(--surface-2); z-index: 0; }
+  .map-canvas.placeholder { display: grid; place-items: center; font-weight: var(--weight-bold); color: var(--text-3); }
+  .attendance-map figcaption { display: flex; gap: var(--space-4); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+  .attendance-map figcaption span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .legend { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--n-0); box-shadow: 0 0 0 1px var(--border-2); }
+  .legend.school { background: var(--att-izin); }
+  .legend.student { background: var(--status-warning-solid); }
+}

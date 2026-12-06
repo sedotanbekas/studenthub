@@ -1,5 +1,4 @@
 "use client";
-import "@/styles/legacy/review.css";
 import "@/styles/pages/attendance.css";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";

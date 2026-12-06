@@ -1,5 +1,6 @@
 "use client";
 import { useId } from "react";
+import "@/styles/patterns/checklist.css";
 import { LinkButton } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { setupProgress } from "@/lib/frontend/home-rules";

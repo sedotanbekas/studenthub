@@ -14,8 +14,7 @@
   .wizard-steps-bar button:disabled { opacity: 0.5; }
   .step-mark { display: grid; flex: none; place-items: center; width: 30px; height: 30px; border: 2px solid var(--border-2); border-radius: 50%; background: var(--surface-1); color: var(--text-2); font-size: var(--text-sm); font-weight: var(--weight-heavy); }
   .wizard-step.current .step-mark, .wizard-steps-bar button.current .step-mark { border-color: var(--primary); color: var(--primary-ink); }
-  .wizard-step.done .step-mark, .wizard-steps-bar button.done .step-mark, .checklist-step.done .step-mark { border-color: var(--status-success-solid); background: var(--status-success-solid); color: var(--text-on-status); }
-  .checklist-step.waiting .step-mark { border-color: var(--status-warning-solid); color: var(--status-warning-ink); }
+  .wizard-step.done .step-mark, .wizard-steps-bar button.done .step-mark { border-color: var(--status-success-solid); background: var(--status-success-solid); color: var(--text-on-status); }
   .wizard-step-intro { display: flex; flex-direction: column; gap: var(--space-2); }
   .wizard-step-intro h3 { font-size: var(--text-xl); line-height: var(--leading-xl); }
   .wizard-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); }

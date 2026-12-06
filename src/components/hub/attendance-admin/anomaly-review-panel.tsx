@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/choice-chips.css";
 import { useId, useState } from "react";
 import { invalidBlockedByWindow, REVIEW_NOTE_MAX, reviewNoteProblem, type ReviewDecision } from "@/lib/attendance/anomaly-review-rules";
 import type { AnomalyReviewResultDto } from "@/lib/attendance/anomaly-review-schemas";

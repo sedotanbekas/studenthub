@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/insights.css";
 import { useId } from "react";
 import { number, rupiah } from "@/lib/frontend/format";
 import { CHILD_TITLES, overdueShare, percentText, periodLabel, SPP_CATEGORIES, trendSeries, type ChildLevel, type SppAnalytics } from "@/lib/frontend/spp-analytics-rules";

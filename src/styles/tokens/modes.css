@@ -1,7 +1,7 @@
 @layer reset, tokens, base, components, patterns, shell, pages, overrides;
 @layer tokens {
   :root[data-contrast="more"], :root[data-contrast="more"] [data-identity-scope] {
-    --border-w: 2px; --border-1: var(--n-500); --border-2: var(--n-700); --line: var(--n-500);
+    --border-w: 2px; --border-1: var(--n-500); --border-2: var(--n-700);
     --text-2: var(--n-800); --text-3: var(--n-700); --surface-canvas: var(--n-0);
     --shadow-1: 0 0 #0000; --shadow-2: 0 0 #0000; --shadow-3: 0 0 #0000; --shadow-4: 0 0 #0000;
     --focus-w: 4px; --focus-color: var(--n-900); --link-decoration: underline;
@@ -9,7 +9,7 @@
   /* Salinan blok di atas: media query tidak bisa di-OR dengan selektor atribut. */
   @media (prefers-contrast: more) {
     :root, [data-identity-scope] {
-      --border-w: 2px; --border-1: var(--n-500); --border-2: var(--n-700); --line: var(--n-500);
+      --border-w: 2px; --border-1: var(--n-500); --border-2: var(--n-700);
       --text-2: var(--n-800); --text-3: var(--n-700); --surface-canvas: var(--n-0);
       --shadow-1: 0 0 #0000; --shadow-2: 0 0 #0000; --shadow-3: 0 0 #0000; --shadow-4: 0 0 #0000;
       --focus-w: 4px; --focus-color: var(--n-900); --link-decoration: underline;

@@ -1,8 +1,0 @@
-@layer reset, tokens, base, components, patterns, shell, pages, overrides;
-@layer base {
-/* Sisa dipakai modul di luar C1 (D1 attendance-monitor-page/monthly-recap-view, D2 location-picker); salinan C1: pages/attendance.css. Hapus saat D1/D2 memigrasi. */
-.attendance-map { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.map-canvas { height: min(46vh, 420px); min-height: 260px; border-radius: var(--radius); border: 2px solid var(--line); overflow: hidden; background: var(--line-soft); z-index: 0; }
-.attendance-map figcaption { display: flex; gap: 18px; font-size: 15px; font-weight: 700; }
-.month-nav { display: flex; gap: 4px; }
-}

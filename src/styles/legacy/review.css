@@ -1,9 +1,0 @@
-@layer reset, tokens, base, components, patterns, shell, pages, overrides;
-@layer base {
-/* Sisa dipakai absensi: chip alasan terlambat (late-reason-form) & panel tinjauan anomali (anomaly-review-panel). Halaman tinjauan platform → pages/review.css. */
-.review-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.review-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
-.review-chip:hover { border-color: var(--ink-2); }
-.review-chip[aria-pressed="true"] { border-color: var(--primary-line); background: var(--primary-soft); color: var(--primary-ink); }
-.review-chip:focus-visible { outline: 3px solid var(--primary-line); outline-offset: 2px; }
-}

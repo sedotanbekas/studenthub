@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/insights.css";
 import "@/styles/pages/sponsor.css";
 import { useState } from "react";
 import { LinkButton } from "@/components/ui/button";

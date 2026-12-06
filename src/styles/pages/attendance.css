@@ -62,14 +62,6 @@
   .access-row.blocked b { background: var(--status-danger-soft); color: var(--status-danger-ink); }
   .help-box { padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-1); border: var(--border-w) solid var(--status-warning-solid); }
   .help-box ol { margin: var(--space-3) 0 0; padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
-  .attendance-map { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
-  .map-canvas { height: min(46vh, 420px); min-height: 260px; border-radius: var(--radius-lg); border: var(--border-w) solid var(--border-2); overflow: hidden; background: var(--surface-2); z-index: 0; }
-  .map-canvas.placeholder { display: grid; place-items: center; font-weight: var(--weight-bold); color: var(--text-3); }
-  .attendance-map figcaption { display: flex; gap: var(--space-4); font-size: var(--text-sm); font-weight: var(--weight-bold); }
-  .attendance-map figcaption span { display: inline-flex; align-items: center; gap: var(--space-2); }
-  .legend { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--n-0); box-shadow: 0 0 0 1px var(--border-2); }
-  .legend.school { background: var(--att-izin); }
-  .legend.student { background: var(--status-warning-solid); }
   .location-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-2); margin: 0; }
   .location-facts div { padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-1); border: var(--border-w) solid var(--border-1); }
   .location-facts dt { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--text-3); }

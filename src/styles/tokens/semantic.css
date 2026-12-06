@@ -22,20 +22,5 @@
     --att-pending-soft: #eef0f3; --att-pending-ink: #5b6070;
     --att-unclosed-soft: #fff5cc; --att-unclosed-ink: #6e5200;
     --att-none-soft: #fafbfc; --att-none-ink: #80869a;
-    /* ALIAS LAMA — hanya untuk src/styles/legacy/**; dilarang di berkas baru (css-rules.test); dihapus penutup fase 4. */
-    --bg: var(--surface-canvas); --paper: var(--surface-1); --ink: var(--text-1); --ink-2: var(--text-2);
-    --muted: var(--text-3); --line: var(--n-300); --line-soft: var(--border-1);
-    --radius: var(--radius-lg); --radius-bar: var(--radius-lg); --shadow: var(--shadow-1);
-    --elev-1: 0 0 #0000; --elev-2: var(--shadow-2); --elev-3: var(--shadow-4);
-    --focus: var(--focus-color); --focus-glow: transparent; --primary-glow: transparent; --animation-glow: transparent;
-    --success: var(--status-success-solid); --success-ink: var(--status-success-ink); --success-soft: var(--status-success-soft);
-    --warning: var(--status-warning-solid); --warning-ink: var(--status-warning-ink); --warning-soft: var(--status-warning-soft);
-    --danger: var(--status-danger-solid); --danger-ink: var(--status-danger-ink); --danger-soft: var(--status-danger-soft);
-    --font: var(--font-body); --font-sans: var(--font-body); --page-duration: var(--dur-page);
-    --glass-filter: none; --glass-bar: var(--surface-1); --glass-thick: var(--surface-1); --glass-card: var(--surface-1);
-    --glass-drawer: var(--surface-1); --surface-strong: var(--surface-1); --glass-border: var(--border-1);
-    --glass-edge: transparent; --glass-rim: 0 0 #0000; --glass-sheen: none;
-    --canvas: none; --grid: none; --grid-line: transparent; --grid-size: 28px;
-    --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
   }
 }

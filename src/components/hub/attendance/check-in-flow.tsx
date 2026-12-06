@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/map.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CheckInResultDto, CheckOutResultDto, PrecheckResultDto, TodayDto } from "@/lib/attendance/student-schemas";
 import { ACCURACY_TOLERANCE_CAP_M } from "@/lib/attendance/constants";

@@ -1,4 +1,5 @@
 "use client";
+import "@/styles/patterns/choice-chips.css";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   LATE_REASON_CATEGORIES,

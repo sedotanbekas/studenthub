@@ -10,4 +10,5 @@
   .pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border-radius: var(--radius-badge); background: var(--surface-2); color: var(--text-2); font-size: var(--text-sm); line-height: var(--leading-sm); font-weight: var(--weight-semibold); }
   .count-badge { margin-left: auto; min-width: 26px; padding: 2px var(--space-2); border-radius: var(--radius-badge); background: var(--status-danger-solid); color: var(--text-on-status); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; text-align: center; }
   .badge-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--status-danger-solid); }
+  .step-optional { padding: 2px var(--space-2); border-radius: var(--radius-badge); background: var(--surface-3); color: var(--text-3); font-size: var(--text-xs); font-style: normal; font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 }

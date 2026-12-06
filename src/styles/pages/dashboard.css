@@ -32,27 +32,6 @@
   .home-news strong { font-size: var(--text-md); }
   .home-news small { color: var(--text-3); font-weight: var(--weight-semibold); }
 
-  /* Kartu persiapan ("Siapkan sekolahmu", "Langkah sampai kampanye tayang") */
-  .checklist-card { display: flex; flex-direction: column; gap: var(--stack-gap); }
-  .checklist-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-  .checklist-head h2 { margin-top: var(--space-1); }
-  .checklist-head p { max-width: 62ch; margin-top: var(--space-2); color: var(--text-2); }
-  .checklist-progress { flex: 0 1 260px; display: flex; flex-direction: column; gap: var(--space-2); }
-  .checklist-progress strong { font-size: var(--text-sm); color: var(--text-2); }
-  .progress-bar { height: 10px; overflow: hidden; border-radius: var(--radius-sm); background: var(--surface-3); }
-  .progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width var(--dur-page) var(--ease-out); }
-  .checklist-steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-  .checklist-step { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) 14px; border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); }
-  .checklist-step.is-next { border-color: var(--primary-line); }
-  .checklist-mark { display: grid; flex: none; place-items: center; width: 28px; height: 28px; margin-top: 2px; border: 2px solid var(--border-2); border-radius: 50%; background: var(--surface-1); color: var(--text-2); font-size: var(--text-sm); font-weight: var(--weight-heavy); }
-  .checklist-step.done .checklist-mark { border-color: var(--status-success-solid); background: var(--status-success-solid); color: var(--text-on-status); }
-  .checklist-step.waiting .checklist-mark { border-color: var(--status-warning-solid); color: var(--status-warning-ink); }
-  .checklist-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
-  .checklist-text strong { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-  .checklist-text small { color: var(--text-2); font-size: var(--text-sm); }
-  .checklist-why { margin: 2px 0 0; color: var(--text-3); font-size: var(--text-xs); }
-  .checklist-action { flex: none; align-self: center; }
-  .step-optional { padding: 2px var(--space-2); border-radius: var(--radius-sm); background: var(--surface-3); color: var(--text-3); font-size: var(--text-xs); font-style: normal; font-weight: var(--weight-heavy); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
 
   @media (max-width: 1100px) {
     .home-top { grid-template-columns: minmax(0, 1fr); }
@@ -62,8 +41,5 @@
     .stat-grid.is-three { grid-template-columns: minmax(0, 1fr); }
     .home-row { flex-wrap: wrap; }
     .home-row-action { flex: 1 1 100%; }
-    .checklist-step { flex-wrap: wrap; }
-    .checklist-action { flex: 1 1 100%; }
-    .checklist-progress { flex-basis: 100%; }
   }
 }

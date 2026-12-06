@@ -1,7 +1,6 @@
 "use client";
 import "@/styles/tokens/domain-monitor.css";
 import "@/styles/pages/monitor.css";
-import "@/styles/legacy/review.css";
 import { useCallback, useState } from "react";
 import type { Module } from "@/lib/frontend/types";
 import { useHub } from "../context";
