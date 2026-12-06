@@ -1,12 +1,16 @@
 /**
- * Ilustrasi gedung sekolah untuk halaman masuk (permintaan pemilik 2026-10-07; kini diam demi PageSpeed): menara jam,
+ * Ilustrasi gedung sekolah untuk halaman masuk (permintaan pemilik 2026-10-07): menara jam,
  * serambi berpilar, dua sayap gedung, halaman berumput. SVG sebaris (tanpa unduhan gambar, ramah
- * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS (src/styles/pages/login.css). Tanpa animasi: gerak elemen SVG
+ * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS (src/styles/pages/login.css). Animasi ringan (pilihan
+ * pemilik): hanya awan & bendera, murni CSS transform; jendela/rumput/bayangan diam karena animasi fill/filter
  * dilukis ulang tiap bingkai (TBT /hub di HP 1,3 dtk -> 0,14 dtk setelah dimatikan).
  *
  * Gedung selalu utuh ("meet", rata bawah); rumput & jalan dilukis jauh melewati viewBox ke kiri-kanan
  * sehingga halaman tetap memenuhi lebar panel apa pun (kelebihannya dipotong panel cerita).
  */
+"use client";
+import { useEffect, useRef, type RefObject } from "react";
+
 const WING_COLUMNS = [0, 1, 2, 3, 4, 5, 6, 7];
 /** Jendela yang sesekali menyala (indeks baris-kolom) -- tampak hidup tanpa terlalu ramai. */
 const LIT = new Set(["l-0-2", "l-1-5", "r-0-4", "r-1-1", "r-0-7"]);
@@ -18,8 +22,33 @@ const GRASS: [number, number, number][] = [
   [648, 324, 1], [700, 360, 1.2], [756, 330, 0.9], [820, 352, 1.1], [880, 322, 1], [530, 374, 1.3],
 ];
 
+const IDLE_FALLBACK_MS = 1200;
+
+/** Menyalakan animasi (kelas is-live) hanya setelah `load` + saat senggang, agar tidak membebani cat pertama/LCP. */
+function useDeferredLive(ref: RefObject<SVGSVGElement | null>) {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let idleId = 0;
+    let timerId = 0;
+    const go = () => ref.current?.classList.add("is-live");
+    const onLoad = () => {
+      if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(go, { timeout: IDLE_FALLBACK_MS * 2 });
+      else timerId = window.setTimeout(go, IDLE_FALLBACK_MS);
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      window.removeEventListener("load", onLoad);
+      if (idleId) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, [ref]);
+}
+
 export function SchoolArt({ className }: { className?: string }) {
-  return <svg className={`sh-art ${className ?? ""}`} viewBox="0 -24 600 404" preserveAspectRatio="xMidYMax meet" role="presentation" focusable="false">
+  const ref = useRef<SVGSVGElement>(null);
+  useDeferredLive(ref);
+  return <svg ref={ref} className={`sh-art ${className ?? ""}`} viewBox="0 -24 600 404" preserveAspectRatio="xMidYMax meet" role="presentation" focusable="false">
     <ArtDefs />
     <Sky />
     <ellipse className="sh-shadow" cx="300" cy="302" rx="310" ry="12" />
