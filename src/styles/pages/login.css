@@ -50,6 +50,17 @@
   .sh-pole { stroke: var(--n-0); stroke-width: 2; }
   .sh-sun { fill: color-mix(in srgb, var(--animation) 55%, var(--n-0)); opacity: 0.3; }
   .sh-cloud { fill: var(--n-0); opacity: 0.85; }
+  /* Animasi ringan (pilihan pemilik): HANYA awan melayang & bendera berkibar, murni transform (lapisan compositor).
+     Jendela, rumput, bayangan tetap diam. Mati bila reduced-motion; will-change hanya selama bergerak. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sh-cloud, .sh-flag { will-change: transform; animation-timing-function: var(--ease-in-out); animation-iteration-count: infinite; animation-direction: alternate; }
+    .sh-cloud-a { animation-name: sh-drift; animation-duration: 52s; }
+    .sh-cloud-b { animation-name: sh-drift; animation-duration: 44s; animation-delay: -14s; animation-direction: alternate-reverse; }
+    .sh-cloud-c { animation-name: sh-drift; animation-duration: 60s; animation-delay: -28s; }
+    .sh-flag { transform-box: fill-box; transform-origin: 0 50%; animation-name: sh-wave; animation-duration: 3.5s; }
+    @keyframes sh-drift { from { transform: translateX(-24px); } to { transform: translateX(36px); } }
+    @keyframes sh-wave { from { transform: skewY(2deg) scaleX(1); } to { transform: skewY(-6deg) scaleX(0.9); } }
+  }
 
   @media (min-width: 761px) { .login-story { position: sticky; top: 0; align-self: start; height: 100dvh; } }
   @media (max-width: 760px) {

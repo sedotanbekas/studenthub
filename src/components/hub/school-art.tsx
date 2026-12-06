@@ -1,7 +1,8 @@
 /**
- * Ilustrasi gedung sekolah untuk halaman masuk (permintaan pemilik 2026-10-07; kini diam demi PageSpeed): menara jam,
+ * Ilustrasi gedung sekolah untuk halaman masuk (permintaan pemilik 2026-10-07): menara jam,
  * serambi berpilar, dua sayap gedung, halaman berumput. SVG sebaris (tanpa unduhan gambar, ramah
- * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS (src/styles/pages/login.css). Tanpa animasi: gerak elemen SVG
+ * PageSpeed); warnanya ikut tema sekolah lewat variabel CSS (src/styles/pages/login.css). Animasi ringan (pilihan
+ * pemilik): hanya awan & bendera, murni CSS transform; jendela/rumput/bayangan diam karena animasi fill/filter
  * dilukis ulang tiap bingkai (TBT /hub di HP 1,3 dtk -> 0,14 dtk setelah dimatikan).
  *
  * Gedung selalu utuh ("meet", rata bawah); rumput & jalan dilukis jauh melewati viewBox ke kiri-kanan
