@@ -141,12 +141,36 @@ test("perubahan belum tersimpan: tautan keluar meminta konfirmasi 'Buang perubah
   await page.locator('a[href="/hub"]:visible').first().click();
   const dialog = page.getByRole("alertdialog", { name: "Buang perubahan?" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Kembali mengisi" })).toBeFocused();
   await dialog.getByRole("button", { name: "Kembali mengisi" }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveURL(/\/hub\/school-theme$/);
   await page.locator('a[href="/hub"]:visible').first().click();
   await page.getByRole("alertdialog").getByRole("button", { name: "Buang perubahan" }).click();
   await expect(page).toHaveURL(/\/hub$/);
+});
+
+test("Cari menu (Ctrl+K, Enter) tidak melewati penjaga perubahan belum tersimpan", async ({ page, baseURL }) => {
+  await mockAdmin(page, baseURL);
+  await page.goto("/hub/school-theme");
+  await page.getByLabel("Tagline").fill("Belum disimpan");
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("combobox")).toBeFocused();
+  await page.keyboard.type("beranda");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("alertdialog", { name: "Buang perubahan?" })).toBeVisible();
+  await expect(page).toHaveURL(/\/hub\/school-theme$/);
+});
+
+test("nama singkat bawaan tampil sebagai placeholder dan tidak membeku saat nama tampilan diubah", async ({ page, baseURL }) => {
+  const calls = await mockAdmin(page, baseURL);
+  await page.goto("/hub/school-theme");
+  const short = page.getByLabel("Nama singkat");
+  await expect(short).toHaveValue("");
+  await expect(short).toHaveAttribute("placeholder", /\S/);
+  await page.getByLabel("Nama tampilan").fill("SMANSA Bandung");
+  await page.getByRole("button", { name: "Simpan identitas" }).click();
+  await expect.poll(() => (calls.identityBody as { shortName?: unknown } | undefined)?.shortName).toBeNull();
 });
 
 test("super admin tanpa sekolah terpilih: ajakan memilih sekolah membuka pengalih sekolah", async ({ page, baseURL }) => {
@@ -159,6 +183,6 @@ test("super admin tanpa sekolah terpilih: ajakan memilih sekolah membuka pengali
   await page.goto("/hub/school-theme");
   await expect(page.getByRole("heading", { name: "Pilih sekolah untuk mengatur identitasnya" })).toBeVisible();
   await page.evaluate(() => { (window as unknown as { __opened: number }).__opened = 0; window.addEventListener("studenthub:open-school-switcher", () => { (window as unknown as { __opened: number }).__opened += 1; }); });
-  await page.getByRole("button", { name: "Pilih sekolah" }).click();
+  await page.getByRole("main").getByRole("button", { name: "Pilih sekolah", exact: true }).click();
   expect(await page.evaluate(() => (window as unknown as { __opened: number }).__opened)).toBe(1);
 });

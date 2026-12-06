@@ -1,12 +1,13 @@
 "use client";
-import { useMemo, useState, type KeyboardEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { usePathname } from "next/navigation";
 import { Dialog, DialogBody } from "@/components/ui/dialog";
 import { Field, Input } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { asIconName } from "@/components/ui/icon-paths";
 import { searchModules, type NavGroup, type NavItem } from "@/lib/frontend/nav-rules";
-import { capturePage } from "../page-slide";
+import { HubLink } from "../hub-link";
+import "@/styles/patterns/menu-search.css";
 
 const LIST_ID = "menu-search-list";
 const MAX_RESULTS = 12;
@@ -24,16 +25,19 @@ function entriesFor(query: string, groups: readonly NavGroup[]): Entry[] {
 
 /** Palet "Cari menu" (Ctrl/⌘K); dimuat malas saat pertama dibuka (bukan bagian bundel awal). */
 export default function MenuSearch({ groups, onClose }: MenuSearchProps) {
-  const router = useRouter();
+  const pathname = usePathname();
+  const firstPath = useRef(pathname);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const entries = useMemo(() => entriesFor(query, groups), [query, groups]);
   const current = entries[Math.min(active, entries.length - 1)];
+  // Pindah halaman (mis. setelah "Buang perubahan") menutup palet.
+  useEffect(() => { if (pathname !== firstPath.current) onClose(); }, [pathname, onClose]);
+  // Enter = klik tautan opsi: penjaga perubahan belum disimpan (klik tertangkap) ikut berlaku seperti klik biasa.
   const open = (entry: Entry | undefined) => {
     if (!entry) return;
+    document.getElementById(optionId(entry.item.key))?.querySelector("a")?.click();
     onClose();
-    capturePage("forward");
-    router.push(entry.item.href, { scroll: false });
   };
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -45,14 +49,14 @@ export default function MenuSearch({ groups, onClose }: MenuSearchProps) {
   return <Dialog title="Cari menu" variant="sheet" onClose={onClose}>
     <DialogBody>
       <Field label="Cari menu">
-        <Input role="combobox" aria-expanded="true" aria-controls={LIST_ID} aria-activedescendant={current ? optionId(current.item.key) : undefined} aria-autocomplete="list"
-          autoFocus autoComplete="off" placeholder="Ketik nama menu, mis. absen" value={query} onChange={event => { setQuery(event.target.value); setActive(0); }} onKeyDown={onKeyDown} />
+        <Input role="combobox" aria-expanded={entries.length > 0} aria-controls={LIST_ID} aria-activedescendant={current ? optionId(current.item.key) : undefined} aria-autocomplete="list"
+          data-autofocus autoComplete="off" placeholder="Ketik nama menu, mis. absen" value={query} onChange={event => { setQuery(event.target.value); setActive(0); }} onKeyDown={onKeyDown} />
       </Field>
       {entries.length === 0 && <div className="menu-search-empty" role="status"><strong>Tidak ada menu yang cocok.</strong><small>Coba kata lain, mis. absen, SPP, atau guru.</small></div>}
       <ul id={LIST_ID} className="menu-search-list" role="listbox" aria-label="Hasil pencarian menu" hidden={entries.length === 0}>
         {entries.map(entry => <li key={entry.item.key} id={optionId(entry.item.key)} role="option" aria-selected={entry === current} className="menu-search-option"
-          onMouseMove={() => setActive(entries.indexOf(entry))} onClick={() => open(entry)}>
-          <Icon name={asIconName(entry.item.icon)} size={20} /><span>{entry.item.label}</span><small>{entry.groupLabel}</small>
+          onMouseMove={() => setActive(entries.indexOf(entry))}>
+          <HubLink href={entry.item.href} tabIndex={-1} onClick={onClose}><Icon name={asIconName(entry.item.icon)} size={20} /><span>{entry.item.label}</span><small>{entry.groupLabel}</small></HubLink>
         </li>)}
       </ul>
     </DialogBody>

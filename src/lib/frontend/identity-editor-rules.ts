@@ -58,7 +58,8 @@ const squeeze = (value: string): string => value.replace(/\s+/g, " ").trim();
 export function draftFromDto(identity: IdentityFields, colors: SchoolThemeColors): IdentityDraft {
   return {
     displayName: identity.displayName,
-    shortName: identity.shortName,
+    // Nama singkat turunan bawaan = kosong (mengikuti nama tampilan; tidak membeku saat nama tampilan diubah).
+    shortName: identity.shortName === defaultShortName(identity.displayName) ? "" : identity.shortName,
     tagline: identity.tagline ?? "",
     shape: identity.shape,
     density: identity.density,

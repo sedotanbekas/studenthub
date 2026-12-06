@@ -29,7 +29,7 @@ function NameGroup({ editor }: GroupProps) {
       <Input value={draft.displayName} disabled={!canEdit} maxLength={TEXT_MAX_LENGTH} autoComplete="off" onChange={e => change({ displayName: e.target.value })} />
     </Field>
     <Field label="Nama singkat" error={fieldErrors.shortName ?? null} hint={withCounter(`Dipakai di menu dan layar kecil. 2–${SHORT_NAME_MAX} karakter.`, draft.shortName.length, SHORT_NAME_MAX)}>
-      <Input value={draft.shortName} disabled={!canEdit} maxLength={TEXT_MAX_LENGTH} autoComplete="off" onChange={e => change({ shortName: e.target.value })} />
+      <Input value={draft.shortName} placeholder={preview.shortName} disabled={!canEdit} maxLength={TEXT_MAX_LENGTH} autoComplete="off" onChange={e => change({ shortName: e.target.value })} />
     </Field>
     <Field label="Tagline" error={fieldErrors.tagline ?? null} hint={withCounter(`Satu baris, maksimal ${TAGLINE_MAX} karakter.`, draft.tagline.length, TAGLINE_MAX)}>
       <Input value={draft.tagline} disabled={!canEdit} maxLength={TEXT_MAX_LENGTH} autoComplete="off" onChange={e => change({ tagline: e.target.value })} />

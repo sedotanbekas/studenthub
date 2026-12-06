@@ -526,7 +526,9 @@ Perilaku (gabungan perilaku `ActionDialog`/`Modal`/`WizardDialog` sekarang):
    `e.preventDefault()`; bila `!busy` → `onClose()`.
 3. Event native `close` saat komponen masih terpasang (mis. Esc ganda Chrome): bila `busy` → `showModal()` lagi;
    selain itu `onClose()`.
-4. Fokus awal = elemen `[autofocus]` pertama, selain itu bawaan browser. Saat tutup, fokus dikembalikan ke pembuka
+4. Fokus awal = elemen `[data-autofocus]` pertama (diberi fokus tepat setelah `showModal()`), selain itu bawaan
+   browser. Di dalam Dialog pakai `data-autofocus`, JANGAN `autoFocus` (React hanya memfokus saat mount, sebelum
+   dialog terbuka, sehingga diabaikan). Saat tutup, fokus dikembalikan ke pembuka
    oleh langkah 1 (tidak mengandalkan bawaan `<dialog>`, yang hilang bila dialog di-unmount).
 5. CSS: radius `--radius-lg`, `--shadow-4`, `::backdrop` `var(--overlay)`, kepala & kaki sticky, animasi masuk
    `opacity`+`translateY(8px)` dalam `--dur-base`; `[data-variant="sheet"]` di ≤760px: menempel bawah, lebar penuh,
@@ -1548,6 +1550,14 @@ untuk tamu, h2 "Senang bertemu lagi.", demo picker di luar produksi, `LoginInsta
 ### 8.11 Gerak
 Umpan balik tekan `--dur-instant`; buka/tutup menu, chip, toggle `--dur-fast`; dialog/sheet/laci `--dur-base`;
 transisi halaman `--dur-page`; choreografi splash (`SPLASH_MS`) tetap. Semua dimatikan oleh reduced-motion (§3.2).
+
+
+### 8.12 Pola listener global
+Listener global (`document`/`window`: pintasan Ctrl+K, peristiwa antar-paket) dipasang SEKALI saat mount
+(`useEffect(..., [])`) dan membaca status terbaru lewat ref yang diisi di `useLayoutEffect` (mis. `enabledRef` di
+`use-menu-search.ts`). Jangan pasang-ulang listener pada setiap perubahan status: ada jendela tanpa listener saat efek
+bertukar, sehingga tombol yang ditekan tepat setelah kerangka muncul terlewat. Periksa `typeof event.key === "string"`
+(keydown autofill Chrome tidak membawa `key`).
 
 ---
 

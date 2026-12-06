@@ -1,0 +1,7 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .school-options { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .school-option { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); width: 100%; min-height: var(--tap-min); padding: var(--space-3) var(--space-4); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); text-align: left; }
+  .school-option:hover { background: var(--primary-soft); border-color: var(--primary-line); }
+  .school-option small { color: var(--text-3); font-size: var(--text-sm); }
+}
