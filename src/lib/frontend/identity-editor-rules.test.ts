@@ -101,3 +101,13 @@ test("previewIdentity: nilai tak sah jatuh ke nama resmi sehingga pratinjau tida
   assert.equal(custom.shortName, "SMANSA Bandung");
   assert.equal(custom.tagline, "Unggul");
 });
+
+test("draftFromDto: nama singkat turunan bawaan menjadi kosong (tidak membeku)", () => {
+  assert.equal(draftFromDto(dto, DEFAULT_THEME).shortName, "");
+  assert.equal(draftFromDto({ ...dto, shortName: "SMANSA" }, DEFAULT_THEME).shortName, "SMANSA");
+});
+
+test("identityBody: mengubah nama tampilan tanpa menyentuh nama singkat mengirim null (mengikuti)", () => {
+  const draft: IdentityDraft = { ...draftFromDto(dto, DEFAULT_THEME), displayName: "SMANSA Bandung" };
+  assert.equal(identityBody(draft, SCHOOL).shortName, null);
+});
