@@ -1,0 +1,19 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer base {
+/* Sisa isi halaman milik D3: ikon modul akun & Pengaturan aplikasi (identitas aplikasi, pengaturan iklan & absensi). */
+.module-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); }
+.app-identity { display: grid; gap: 16px; }
+.identity-preview { display: flex; align-items: center; min-height: 72px; padding: 14px 18px; border: 1px dashed var(--line); border-radius: 8px; background: var(--paper); overflow: hidden; }
+.identity-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.identity-block { display: grid; gap: 10px; align-content: start; }
+.identity-block .theme-actions { justify-content: flex-start; }
+.identity-logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.identity-logo-box { display: inline-grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.identity-logo-box .brand-logo { width: 48px; height: 48px; }
+.file-button.disabled { opacity: 0.55; pointer-events: none; }
+.app-settings-group { display: grid; gap: 12px; }
+.app-settings-subtitle { margin: 8px 0 0; font-size: 18px; }
+.theme-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+@media (max-width: 760px) { .identity-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .theme-actions, .theme-actions .button { width: 100%; } }
+}

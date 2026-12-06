@@ -1,0 +1,22 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .object-content { padding: var(--space-5); }
+  .details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
+  .detail-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+  .detail-label { color: var(--text-3); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+  .detail-value, .detail-text { color: var(--text-1); font-size: var(--text-md); font-weight: var(--weight-bold); overflow-wrap: anywhere; }
+  .sensitive-field .detail-value { padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--status-warning-soft); color: var(--status-warning-ink); font-family: ui-monospace, monospace; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  /* Tabel di dalam dialog memakai latar kartu (dulu glass.css). */
+  .dialog-body .table-scroll { background: var(--surface-1); }
+  .detail-dialog .dialog-footer { flex-wrap: wrap; align-items: center; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-right: auto; }
+  .detail-danger { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-left: var(--space-3); border-left: var(--border-w) solid var(--border-1); }
+  .detail-close { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  @media (max-width: 640px) {
+    .details-grid { grid-template-columns: minmax(0, 1fr); }
+    .detail-dialog .dialog-footer { flex-direction: column; align-items: stretch; }
+    .detail-actions, .detail-danger, .detail-close { flex-direction: column; margin-right: 0; padding-left: 0; border-left: 0; }
+    .detail-danger { padding-top: var(--space-3); border-top: var(--border-w) solid var(--border-1); }
+  }
+}

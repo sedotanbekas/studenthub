@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef, type ReactNode } from "react";
-import { isOwnDialogCancel } from "@/lib/frontend/dialog-events";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Dialog, DialogBody, DialogFooter } from "@/components/ui/dialog";
 import { Icon } from "../icon";
 
 /**
@@ -10,18 +10,13 @@ import { Icon } from "../icon";
 export type FormVariant = "dialog" | "inline";
 
 export function Modal({ eyebrow, title, onClose, busy = false, children }: { eyebrow: string; title: string; onClose: () => void; busy?: boolean; children: ReactNode }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { ref.current?.showModal(); const el = ref.current; return () => el?.close(); }, []);
-  return <dialog ref={ref} className="action-dialog acad-dialog" aria-labelledby="acad-dialog-title" onCancel={e => { if (!isOwnDialogCancel(e)) return; e.preventDefault(); if (!busy) onClose(); }}>
-    <div className="dialog-heading"><div><span className="eyebrow">{eyebrow}</span><h2 id="acad-dialog-title">{title}</h2></div><button type="button" className="icon-button" aria-label="Tutup" disabled={busy} onClick={onClose}><Icon name="close" /></button></div>
-    {children}
-  </dialog>;
+  return <Dialog eyebrow={eyebrow} title={title} onClose={onClose} busy={busy} className="acad-dialog">{children}</Dialog>;
 }
 
 export function FormFrame({ variant, onSubmit, children, footer }: { variant: FormVariant; onSubmit: () => void; children: ReactNode; footer: ReactNode }) {
   return <form className={`acad-form ${variant}`} noValidate onSubmit={e => { e.preventDefault(); onSubmit(); }}>
-    <div className={variant === "dialog" ? "dialog-body" : "acad-form-body"}>{children}</div>
-    <div className={variant === "dialog" ? "dialog-footer wrap" : "acad-form-footer"}>{footer}</div>
+    {variant === "dialog" ? <DialogBody>{children}</DialogBody> : <div className="acad-form-body">{children}</div>}
+    {variant === "dialog" ? <DialogFooter wrap>{footer}</DialogFooter> : <div className="acad-form-footer">{footer}</div>}
   </form>;
 }
 
@@ -61,4 +56,38 @@ export function DeleteButton({ label, busy, armed, onArm, onConfirm, blockedReas
   return armed
     ? <button type="button" className="button danger small-button" disabled={busy} onClick={onConfirm}>Ya, {label.toLowerCase()}</button>
     : <button type="button" className="button danger-outline small-button" disabled={busy} onClick={onArm}>{label}</button>;
+}
+
+interface CloseWarningProps {
+  readonly title: string;
+  readonly text: string;
+  readonly stayLabel: string;
+  readonly leaveLabel: string;
+  readonly onStay: () => void;
+  readonly onLeave: () => void;
+}
+
+/** Peringatan di dalam dialog sebelum menutup (fokus awal = tombol aman "kembali"). */
+export function CloseWarning({ title, text, stayLabel, leaveLabel, onStay, onLeave }: CloseWarningProps) {
+  const stay = useRef<HTMLButtonElement>(null);
+  const uid = useId();
+  useEffect(() => { stay.current?.focus(); }, []);
+  return <div className="danger-confirm wizard-close-warning" role="alertdialog" aria-labelledby={`${uid}-title`} aria-describedby={`${uid}-text`}>
+    <strong id={`${uid}-title`}>{title}</strong>
+    <p id={`${uid}-text`}>{text}</p>
+    <div className="confirm-buttons">
+      <button ref={stay} type="button" className="button secondary small-button" onClick={onStay}>{stayLabel}</button>
+      <button type="button" className="button danger small-button" onClick={onLeave}>{leaveLabel}</button>
+    </div>
+  </div>;
+}
+
+/** Penjaga tutup formulir kotor: tutup pertama memunculkan "Buang perubahan?" alih-alih menutup (generalisasi useCloseGuard). */
+export function useDiscardGuard(dirty: boolean, onClose: () => void): { request: () => void; notice: ReactNode } {
+  const [confirming, setConfirming] = useState(false);
+  const request = () => { if (dirty) setConfirming(true); else onClose(); };
+  const notice = confirming && dirty
+    ? <CloseWarning title="Buang perubahan?" text="Isian yang belum disimpan akan hilang." stayLabel="Kembali mengisi" leaveLabel="Buang perubahan" onStay={() => setConfirming(false)} onLeave={onClose} />
+    : null;
+  return { request, notice };
 }

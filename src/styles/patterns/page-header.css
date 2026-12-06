@@ -1,0 +1,26 @@
+@layer reset, tokens, base, components, patterns, shell, pages, overrides;
+@layer patterns {
+  .page-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+  .page-heading p { margin-top: var(--space-1); color: var(--text-2); font-size: var(--text-md); line-height: var(--leading-md); }
+  .page-heading.embedded { justify-content: flex-end; }
+  .heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+  /* Tombol sekunder header boleh membungkus teks (kalah dari components/button.css bila tanpa aturan ini). */
+  .heading-actions > .button.secondary { min-width: 0; padding-right: var(--space-3); padding-left: var(--space-3); white-space: normal; text-align: center; }
+  .action-menu { position: relative; }
+  .action-menu-toggle { gap: var(--space-2); }
+  .action-menu-list { position: absolute; top: calc(100% + var(--space-2)); right: 0; z-index: var(--z-topbar); display: flex; flex-direction: column; gap: var(--space-1); width: max-content; min-width: 260px; max-width: min(360px, calc(100vw - 32px)); margin: 0; padding: var(--space-2); border: var(--border-w) solid var(--border-1); border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--shadow-3); list-style: none; }
+  .action-menu-list button { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); width: 100%; min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--text-1); text-align: left; }
+  .action-menu-list button:hover, .action-menu-list button:focus-visible { background: var(--primary-soft); }
+  .action-menu-list strong { font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .action-menu-list small { color: var(--text-3); font-size: var(--text-xs); line-height: var(--leading-xs); font-weight: var(--weight-regular); }
+  @media (max-width: 900px) {
+    .action-menu { flex-basis: 100%; }
+    .action-menu-toggle { width: 100%; }
+    .action-menu-list { position: static; width: 100%; max-width: none; margin-top: var(--space-2); }
+  }
+  @media (max-width: 640px) {
+    .heading-actions, .heading-actions > * { width: 100%; }
+    .heading-actions:has(> .button.secondary + .button.secondary) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .heading-actions > .button.primary, .heading-actions > .action-menu { grid-column: 1 / -1; }
+  }
+}
