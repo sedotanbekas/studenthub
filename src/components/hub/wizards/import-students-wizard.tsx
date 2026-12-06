@@ -118,7 +118,7 @@ function PasswordsStep({ result, activate, onClose }: { result: ImportResult; ac
   const print = () => window.print();
   const count = result.created ?? credentials.length;
   return <>
-    <WizardOutcome title={`${count} siswa tersimpan`} next={[{ label: "Lihat daftar siswa", href: "/hub/students" }, { label: "Atur kelas dan mapel", href: "/hub/academics" }]}>
+    <WizardOutcome title={`${count} siswa tersimpan`} next={[{ label: "Lihat daftar siswa", href: "/hub/students" }, { label: "Atur kelas dan mapel", href: "/hub/academics" }]} onNavigate={onClose}>
       <p>{activate ? "Siswa aktif bisa langsung masuk dan absen." : "Siswa tersimpan sebagai draf; kata sandi dibuat saat siswa diaktifkan."}</p>
     </WizardOutcome>
     {credentials.length > 0 && <StepIntro title="Kata sandi awal" tone="warning" why={`Siswa masuk dengan NISN dan kata sandi awal ${DEFAULT_STUDENT_PASSWORD}; wajib diganti saat masuk pertama (berlaku 14 hari). Unduh atau cetak daftar bila perlu dibagikan.`} />}

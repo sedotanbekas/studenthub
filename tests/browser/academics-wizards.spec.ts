@@ -45,7 +45,6 @@ test("Akademik: tab roving dan penjaga Buang perubahan? di dialog", async ({ pag
   await expect(page.getByRole("heading", { level: 1, name: "Akademik" })).toBeVisible();
   const tabs = page.getByRole("tablist", { name: "Bagian akademik" });
   await expect(tabs.getByRole("tab")).toHaveText(["Tahun ajaran & semester", "Kelas", "Mata pelajaran"]);
-  await page.screenshot({ path: ".tmp-shots/d2-akademik-1280.png" });
   await tabs.getByRole("tab", { name: "Kelas" }).click();
   await page.keyboard.press("ArrowRight");
   await expect(tabs.getByRole("tab", { name: "Mata pelajaran" })).toHaveAttribute("aria-selected", "true");
@@ -54,6 +53,9 @@ test("Akademik: tab roving dan penjaga Buang perubahan? di dialog", async ({ pag
   await dialog.getByLabel("Kode").fill("IPA");
   await page.keyboard.press("Escape");
   const warning = dialog.getByRole("alertdialog", { name: "Buang perubahan?" });
+  await expect(warning).toBeVisible();
+  // Esc ganda tanpa klik/ketikan di antaranya: dialog tetap terbuka dan peringatan tetap tampil.
+  await page.keyboard.press("Escape");
   await expect(warning).toBeVisible();
   await warning.getByRole("button", { name: "Kembali mengisi" }).click();
   await expect(dialog.getByLabel("Kode")).toHaveValue("IPA");
@@ -65,7 +67,7 @@ test("Akademik: tab roving dan penjaga Buang perubahan? di dialog", async ({ pag
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("wizard tagihan massal berakhir di hasil, langkah berikutnya, dan Selesai", async ({ page }) => {
+test("wizard tagihan massal berakhir di hasil, dan langkah berikutnya yang menutup wizard", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await mockApi(page);
   await page.goto("/hub/billing");
@@ -81,8 +83,7 @@ test("wizard tagihan massal berakhir di hasil, langkah berikutnya, dan Selesai",
   await expect(outcome).toBeVisible();
   await expect(outcome.getByText("Langkah berikutnya")).toBeVisible();
   await expect(outcome.getByRole("link")).toHaveCount(2);
-  await page.screenshot({ path: ".tmp-shots/d2-wizard-outcome-1280.png" });
-  await dialog.getByRole("button", { name: "Selesai" }).click();
+  await outcome.getByRole("link").first().click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
@@ -93,5 +94,4 @@ test("Analitik SPP di HP: kepala halaman, kontrol segmen, tanpa luapan", async (
   await expect(page.getByRole("heading", { level: 1, name: "Analitik SPP" })).toBeVisible();
   await expect(page.getByRole("radiogroup", { name: "Rentang bulan tagihan" }).getByRole("radio")).toHaveCount(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: ".tmp-shots/d2-spp-390.png", fullPage: true });
 });

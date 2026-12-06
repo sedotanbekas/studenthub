@@ -148,7 +148,7 @@ function PublishStep({ termId, classId, readiness, onPublished, onBack, onClose 
     setPublished(result.publishedIds.length); onPublished(); toast(`${result.publishedIds.length} rapor terbit.`);
   });
   if (published !== null) return <>
-    <WizardOutcome title={`${published} rapor terbit`} next={[{ label: "Lihat daftar rapor", href: "/hub/reports" }, { label: "Kembali ke Akademik", href: "/hub/academics" }]}>
+    <WizardOutcome title={`${published} rapor terbit`} next={[{ label: "Lihat daftar rapor", href: "/hub/reports" }, { label: "Kembali ke Akademik", href: "/hub/academics" }]} onNavigate={onClose}>
       <p>Rapor kini bisa dilihat siswa. Nilai, KKM, dan rekap kehadiran dikunci saat terbit; tarik terbit bila perlu memperbaiki.</p>
     </WizardOutcome>
     <StepActions><button type="button" className="button primary" onClick={onClose}>Selesai</button></StepActions>

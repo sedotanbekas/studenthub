@@ -63,11 +63,11 @@ export function WizardDialog({ eyebrow, title, steps, index, reachable, lockedBe
 }
 
 /** Layar akhir wizard: hasil + "Langkah berikutnya" (1-2 tautan); tombol utama "Selesai" dipasang pemanggil di StepActions. */
-export function WizardOutcome({ title, children, next = [] }: { title: string; children?: ReactNode; next?: readonly { readonly label: string; readonly href: string }[] }) {
+export function WizardOutcome({ title, children, next = [], onNavigate }: { title: string; children?: ReactNode; next?: readonly { readonly label: string; readonly href: string }[]; onNavigate: () => void }) {
   return <div className="wizard-outcome" role="status">
     <strong>{title}</strong>
     {children}
-    {next.length > 0 && <><p>Langkah berikutnya</p><ul className="wizard-next">{next.slice(0, 2).map(item => <li key={item.href}><HubLink href={item.href}>{item.label}<Icon name="arrow" size={15} /></HubLink></li>)}</ul></>}
+    {next.length > 0 && <><p>Langkah berikutnya</p><ul className="wizard-next">{next.slice(0, 2).map(item => <li key={item.href}><HubLink href={item.href} onClick={event => { onNavigate(); if (item.href === window.location.pathname) event.preventDefault(); }}>{item.label}<Icon name="arrow" size={15} /></HubLink></li>)}</ul></>}
   </div>;
 }
 

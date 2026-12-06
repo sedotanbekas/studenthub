@@ -126,7 +126,7 @@ export function DoneLateReason({ attendance, draft }: { readonly attendance: Lat
   if (phase.kind === "saving") return <p className="muted" role="status">Menyimpan alasan…</p>;
   if (phase.kind === "saved") return <p className="success-message" role="status">Alasan: {lateReasonShort(phase.reason)} · tersimpan.</p>;
   if (phase.kind === "error") return <p className="error-message" role="alert">Alasan belum tersimpan: {phase.message}<button type="button" className="text-button" onClick={retry}>Coba lagi</button></p>;
-  if (phase.kind === "later") return <p className="muted">Alasan bisa diisi nanti di halaman Absensi, sampai jam sekolah usai.</p>;
+  if (phase.kind === "later") return <p className="muted">Alasan bisa diisi nanti di halaman Kehadiran, sampai jam sekolah usai.</p>;
   if (lateReasonNextStep(attendance, draft) !== "ASK") return null;
   return <section className="late-reason-done" aria-labelledby="late-reason-done-title">
     <h3 id="late-reason-done-title">Kenapa terlambat?</h3><p className="muted">Opsional · bisa diisi nanti, sampai jam sekolah usai.</p>

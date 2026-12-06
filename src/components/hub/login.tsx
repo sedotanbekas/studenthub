@@ -21,7 +21,7 @@ interface LoginProps { env: AppEnv | null; notice?: LoginNotice | null; onLogin:
  */
 export function Login({ env, notice, onLogin, onDemo }: LoginProps) {
   return <main className="login-page">
-    <section className="login-story" aria-hidden="true"><Brand /><div><h1>Sekolah dan siswa, dalam satu tempat.</h1><p>Absensi, rapor, tagihan, dan pengumuman sekolah.</p></div><SchoolArt className="login-art" /></section>
+    <section className="login-story" aria-hidden="true"><Brand /><div><h1>Sekolah dan siswa, dalam satu tempat.</h1><p>Kehadiran, rapor, tagihan, dan pengumuman sekolah.</p></div><SchoolArt className="login-art" /></section>
     <section className="login-form-side"><div className="login-box"><h2>Senang bertemu lagi.</h2><p>Masuk dengan NISN (siswa), NPSN (admin sekolah), atau email.</p>
       <LoginNoticeBox notice={notice} />
       <LoginForm onLogin={onLogin} identifierLabel="NISN, NPSN, atau email" autoFocus />

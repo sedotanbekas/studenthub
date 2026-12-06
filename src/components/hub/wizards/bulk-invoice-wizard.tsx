@@ -136,7 +136,7 @@ interface PublishProps { preview: BulkResult | null; result: BulkResult | null; 
 
 function PublishStep({ preview, result, notify, busy, onNotify, onPublish, onBack, onClose }: PublishProps) {
   if (result) return <>
-    <WizardOutcome title={`${result.created} tagihan terbit`} next={[{ label: "Lihat daftar tagihan", href: "/hub/billing" }, { label: "Buka analitik SPP", href: "/hub/spp-analytics" }]}>
+    <WizardOutcome title={`${result.created} tagihan terbit`} next={[{ label: "Lihat daftar tagihan", href: "/hub/billing" }, { label: "Buka analitik SPP", href: "/hub/spp-analytics" }]} onNavigate={onClose}>
       <p>{`Total ${rupiah(result.totalAmount)}${result.invoiceNoFrom ? `, nomor ${result.invoiceNoFrom} – ${result.invoiceNoTo}` : ""}. Tagihan sudah terlihat di aplikasi siswa.`}</p>
     </WizardOutcome>
     <StepActions><button type="button" className="button primary" onClick={onClose}>Selesai</button></StepActions>
