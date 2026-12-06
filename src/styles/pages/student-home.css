@@ -32,6 +32,11 @@
   .tile:hover { border-color: var(--border-2); }
   .tile:active { transform: scale(0.98); }
   .tile-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--primary-soft); color: var(--primary-ink); }
+  .news-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .news-list a { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-1); border-bottom: var(--border-w) solid var(--border-1); }
+  .news-list li:last-child a { border-bottom: 0; }
+  .news-list strong { font-size: var(--text-md); }
+  .news-list small { color: var(--text-3); font-weight: var(--weight-semibold); }
   .news-panel { padding-top: var(--space-2); padding-bottom: var(--space-2); }
   @media (min-width: 761px) {
     .tile-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }

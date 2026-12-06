@@ -26,6 +26,8 @@ async function goTab(page: Page, name: string, heading: string): Promise<void> {
 }
 
 export async function verifyScrollMemory(page: Page): Promise<void> {
+  // Layar pendek: Rapor siswa kini muat di 844px, jadi tinggi dikecilkan agar kedua halaman pasti bisa digulir.
+  await page.setViewportSize({ width: page.viewportSize()?.width ?? 390, height: 480 });
   await page.goto("/hub");
   await page.getByRole("button", { name: "Masuk demo sebagai Siswa · Alya" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Alya Putri Ramadhani" })).toBeVisible();
