@@ -25,7 +25,7 @@ export function InstallPage({ appName, iconUrl, qrSvg, pageUrl }: InstallPagePro
       {/* eslint-disable-next-line @next/next/no-img-element -- ikon aplikasi (logo unggahan berversi), tanpa optimasi Next. */}
       <img className="install-app-icon" src={iconUrl} alt="" width={88} height={88} />
       <h1>Pasang {appName}</h1>
-      <p className="install-lead">Absensi, rapor, tagihan, dan pengumuman sekolah — dibuka langsung dari layar utama HP seperti aplikasi biasa.</p>
+      <p className="install-lead">Kehadiran, rapor, tagihan, dan pengumuman sekolah — dibuka langsung dari layar utama HP seperti aplikasi biasa.</p>
       <InstallAction mode={mode} />
     </section>
     <ShareCard appName={appName} qrSvg={qrSvg} pageUrl={pageUrl} />

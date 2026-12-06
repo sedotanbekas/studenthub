@@ -90,7 +90,7 @@ function CampaignBoard({ data, srcOf, readOnly, onEdit, onUpsert, onRemove, onCr
   const open = openId ? data.ads.find(ad => ad.id === openId) ?? null : null;
   if (data.ads.length === 0) return <EmptyCampaigns readOnly={readOnly} onCreate={onCreate} />;
   return <>
-    <FilterChips label="Saring kampanye menurut status" options={chipOptions(filterCounts(data.ads))} value={filter} onChange={value => setFilter(value as CampaignFilter)} />
+    <FilterChips label="Saring kampanye menurut status" options={chipOptions(filterCounts(data.ads), filter)} value={filter} onChange={value => setFilter(value as CampaignFilter)} />
     {shown.length === 0
       ? <EmptyState icon="search" title="Tidak ada data yang cocok." text="Belum ada kampanye dengan status ini." action={<Button onClick={() => setFilter("ALL")}>Hapus filter</Button>} />
       : <ul className="campaign-grid" aria-label="Daftar kampanye">{shown.map(ad => <CampaignCard key={ad.id} ad={ad} src={srcOf(ad)} sponsorName={sponsorName} performance={data.performance[ad.id]} today={today} onOpen={() => setOpenId(ad.id)} />)}</ul>}
@@ -99,9 +99,9 @@ function CampaignBoard({ data, srcOf, readOnly, onEdit, onUpsert, onRemove, onCr
   </>;
 }
 
-/** Chip filter status; jumlah kampanye ikut dalam label ("Tayang (2)"). */
-function chipOptions(counts: Record<CampaignFilter, number>) {
-  return CAMPAIGN_FILTERS.map(f => ({ value: f.value, label: `${f.label} (${counts[f.value]})` }));
+/** Chip filter status; jumlah ikut dalam label ("Tayang (2)"). Status kosong disembunyikan, kecuali "Semua" dan yang sedang dipilih. */
+function chipOptions(counts: Record<CampaignFilter, number>, selected: CampaignFilter) {
+  return CAMPAIGN_FILTERS.filter(f => f.value === "ALL" || f.value === selected || counts[f.value] > 0).map(f => ({ value: f.value, label: `${f.label} (${counts[f.value]})` }));
 }
 
 function EmptyCampaigns({ readOnly, onCreate }: { readOnly: boolean; onCreate: () => void }) {
